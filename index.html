@@ -178,6 +178,59 @@ async function sendMsg(){
   else { setTimeout(loadMessages, 500); }
 }
 renderPeople();
+<!-- MALAWI LOVE PREMIUM - MARKET -->
+<div id="premiumModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:999;padding:20px;overflow:auto">
+ <div style="background:white;border-radius:20px;padding:20px;max-width:400px;margin:auto">
+  <h2 style="text-align:center">👑 Go Premium</h2>
+  <p style="text-align:center">Unlimited Chat • See Who Liked You • Boost To Top</p>
+  
+  <div onclick="selectPlan('Weekly','K2,500')" style="border:2px solid #eee;padding:12px;border-radius:12px;margin:8px 0;cursor:pointer">Weekly - <b>K2,500</b></div>
+  <div onclick="selectPlan('Monthly','K5,000')" style="border:2px solid #ff4d6d;padding:12px;border-radius:12px;margin:8px 0;cursor:pointer">Monthly - <b>K5,000</b> ⭐ POPULAR</div>
+  <div onclick="selectPlan('3 Months','K10,000')" style="border:2px solid gold;padding:12px;border-radius:12px;margin:8px 0;cursor:pointer">3 Months - <b>K10,000</b> 🔥 BEST DEAL</div>
+
+  <label>Pay With:</label><br>
+  <select id="payMethod" style="width:100%;padding:10px;margin:8px 0">
+    <option value="Mpamba">TNM Mpamba - 0886702139</option>
+    <option value="Airtel Money">Airtel Money - 0982113701</option>
+  </select>
+
+  <div id="payInfo" style="background:#fff0f3;padding:12px;border-radius:12px">
+    Send money to <b id="payNumber">0886702139</b><br>
+    Name: <b>Whosayn Twaha</b><br>
+    Amount: <b id="payAmount">Choose Plan</b><br>
+    Reference: <b>Your Name</b>
+  </div>
+
+  <label style="display:block;margin-top:12px">Upload Screenshot Proof:</label>
+  <input type="file" id="proofFile" accept="image/*" style="margin:8px 0">
+  <input type="text" id="proofName" placeholder="Your Name in App" style="width:100%;padding:10px;margin:5px 0">
+  
+  <button onclick="submitPayment()" style="width:100%;background:#ff4d6d;color:white;border:none;padding:14px;border-radius:12px;font-weight:bold">I HAVE PAID - SUBMIT PROOF ✅</button>
+  <button onclick="document.getElementById('premiumModal').style.display='none'" style="width:100%;padding:10px;margin-top:8px">Close</button>
+  <p id="payStatus" style="text-align:center;color:green"></p>
+ </div>
+</div>
+
+<script>
+let selectedPlan='Monthly', selectedAmount='K5,000';
+function selectPlan(p,a){selectedPlan=p; selectedAmount=a; document.getElementById('payAmount').innerText=a; alert('Selected: '+p+' - '+a);}
+function openPremium(){document.getElementById('premiumModal').style.display='block';}
+document.getElementById('payMethod').onchange=function(){
+  document.getElementById('payNumber').innerText = this.value==='Mpamba' ? '0886702139' : '0982113701';
+};
+async function submitPayment(){
+  const name=document.getElementById('proofName').value;
+  const method=document.getElementById('payMethod').value;
+  const file=document.getElementById('proofFile').files[0];
+  if(!name || !file){alert('Please enter Name + Upload Screenshot'); return;}
+  document.getElementById('payStatus').innerText='Sending...';
+  // For Market MVP, we save payment record. Screenshot name saved.
+  const {error} = await supabaseClient.from('payments').insert([{user_name:name, plan:selectedPlan, amount:selectedAmount, method:method, screenshot_url:file.name, status:'pending'}]);
+  if(error){alert('Error: '+error.message);} else {
+    document.getElementById('payStatus').innerText='✅ Submitted! Waiting for Approval ⏳ We will activate you in 5 mins!';
+  }
+}
+</script>
 </script>
 </body>
 </html> 

@@ -1,243 +1,50 @@
-     <!DOCTYPE html>
-<html lang="en">
-<head>
- <link rel="manifest" href="manifest.json">
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Malawi Love 🇲🇼</title>
+<link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#ff4d6d">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Malawi Love">
-<link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/833/833472.png">
-<script>
-if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js'); }
-</script>    
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Malawi Love </title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#0f0f0f;color:white;padding:20px;max-width:480px;margin:auto;padding-bottom:90px}
-.hidden{display:none!important}.center{text-align:center}
-h1{font-size:42px;margin:10px 0}.red{color:#ff2244}.sub{color:#ccc;line-height:1.5;margin-bottom:15px}
-.pill{display:inline-block;background:#222;border:1px solid #444;padding:8px 14px;border-radius:20px;margin:4px;font-size:14px;cursor:pointer}
-.pill.active{background:#ff2244;border-color:#ff2244}
-.btn{width:100%;padding:16px;border:none;border-radius:12px;font-size:18px;font-weight:bold;margin:6px 0;cursor:pointer}
-.btn-red{background:#ff2244;color:white}.btn-white{background:white;color:black}.btn-grey{background:#333;color:white}.btn-green{background:#25D366;color:white}
-.card{background:#1c1c1c;border:1px solid #333;border-radius:16px;padding:16px;margin-top:16px}
-input,select{width:100%;padding:14px;margin:8px 0;border-radius:10px;border:1px solid #444;background:#222;color:white;font-size:16px}
-label{font-size:13px;color:#aaa;text-align:left;display:block;margin-top:8px}
-.profile{background:#1c1c1c;border-radius:16px;overflow:hidden;margin:14px 0;text-align:left}
-.profile img{width:100%;height:300px;object-fit:cover}.p-info{padding:14px}.p-info b{font-size:20px}
-.tag{display:inline-block;background:#333;padding:5px 10px;border-radius:20px;font-size:12px;margin:3px}
-.small{font-size:13px;color:#aaa;margin-top:6px}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.logout{color:#ff2244;font-weight:bold;cursor:pointer}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#1a1a1a;border-top:1px solid #333;display:flex;justify-content:space-around;padding:12px;max-width:480px;margin:auto;z-index:99}
-.nav div{cursor:pointer;font-size:14px;text-align:center}.nav .active{color:#ff2244;font-weight:bold}
-.chatrow{display:flex;gap:12px;background:#1c1c1c;padding:12px;border-radius:14px;margin:10px 0;align-items:center;cursor:pointer}
-.chatrow img{width:55px;height:55px;border-radius:50%;object-fit:cover}
-.msg{padding:10px 14px;border-radius:16px;margin:8px 0;max-width:80%;line-height:1.4;word-wrap:break-word}.me{background:#ff2244;margin-left:auto}.them{background:#2a2a2a}
-.chatbox{position:fixed;bottom:0;left:0;right:0;background:#111;padding:10px;display:flex;gap:8px;max-width:480px;margin:auto;z-index:100}
-.chatbox input{margin:0}.chatbox button{background:#ff2244;color:white;border:none;padding:0 18px;border-radius:10px;font-weight:bold}
-.status{font-size:12px;padding:6px 10px;border-radius:20px;background:#222;display:inline-block;margin-top:6px}
-</style>
-</head>
-<body>
+<style>body{font-family:sans-serif;margin:0;background:#fff5f7} .card{background:white;margin:12px;padding:14px;border-radius:16px;box-shadow:0 2px 10px #0001} button{padding:12px 16px;border:none;border-radius:10px;font-weight:bold;cursor:pointer} .top{background:#ff4d6d;color:white;padding:16px;text-align:center} .modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:#000a;z-index:99;align-items:center;justify-content:center} .box{background:white;padding:20px;border-radius:16px;width:85%;max-width:400px} input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;box-sizing:border-box}</style>
+</head><body>
+<div class="top"><h2 style="margin:0">❤️ Malawi Love 🇲🇼</h2><p style="margin:5px">Find Love in Malawi</p></div>
+<div style="padding:12px;text-align:center">
+<button onclick="openModal('signupModal')" style="background:#ff4d6d;color:white;width:100%">✨ Create Account - FREE</button><br><br>
+<button onclick="openModal('premiumModal')" style="background:gold;width:100%">👑 Go Premium - K5,000</button>
+<p id="status">Connecting to Database...</p>
+</div>
+<div id="profiles"></div>
 
-<div id="welcome">
-<h1>Malawi <span class="red">Love</span></h1>
-<p class="sub">Find real love. For Malawians in <b>Malawi</b> & <b>South Africa</b>.<br>Chikondi chenicheni.</p>
-<div id="dbStatus" class="status">🔄 Connecting to Database...</div><br><br>
-<div><span class="pill">🇲🇼 Lilongwe</span><span class="pill">🇲🇼 Blantyre</span><br><span class="pill">🇿🇦 Johannesburg</span><span class="pill">🇿🇦 Durban</span><br><span class="pill">🇿🇦 Cape Town</span></div>
-<button class="btn btn-red" onclick="showSignup()">Create Account ❤️</button>
-<button class="btn btn-white" onclick="showSignup()">Log In</button>
-<div class="card" style="text-align:left"><b>⭐ Why Malawi Love?</b><br><br>✔️ Only Malawians - Malawi & SA<br>✔️ Real people, saved in Supabase<br>✔️ Chat only after match<br>✔️ Safe & Private - Real Inside Chat</div>
-</div>
-</div>
+<!-- SIGNUP -->
+<div id="signupModal" class="modal"><div class="box"><h3>Create Account</h3>
+<input id="s_name" placeholder="Your Name"><input id="s_age" type="number" placeholder="Age"><select id="s_city"><option>Lilongwe</option><option>Blantyre</option><option>Mzuzu</option><option>Zomba</option></select><input id="s_phone" placeholder="Phone 088...">
+<button onclick="doSignup()" style="background:#ff4d6d;color:white;width:100%">Create My Account ❤️</button><br><br><button onclick="closeModal('signupModal')" style="background:#eee;width:100%">Close</button></div></div>
 
-<div id="signup" class="hidden">
-<div class="center"><h2>Create Your Account</h2><p class="small">Join Malawi Love - Saved to Real Database</p></div>
-<label>Your Name</label><input id="name" placeholder="e.g. Chifundo">
-<label>Age (18+ only)</label><input id="age" type="number" placeholder="e.g. 24">
-<label>Gender</label><select id="gender"><option>Female</option><option>Male</option></select>
-<label>Where do you live?</label><select id="country" onchange="updateCities()"><option value="Malawi">🇲🇼 Malawi</option><option value="South Africa">🇿🇦 South Africa</option></select>
-<label>City</label><select id="city"></select>
-<label>What are you looking for?</label><select id="looking"><option>Serious Relationship ❤️</option><option>Friendship 🤝</option><option>Marriage 💍</option></select>
-<label>Your WhatsApp Number</label><input id="wa" placeholder="e.g. 27712345678">
-<label>Your Photo Link (optional)</label><input id="photo" placeholder="Paste photo link or leave blank">
-<button class="btn btn-red" onclick="finishSignup()">Join Malawi Love ❤️</button>
-<p class="small center" onclick="showWelcome()" style="cursor:pointer">← Back</p>
-</div>
-
-<div id="home" class="hidden">
-<div class="topbar"><b>Malawi <span class="red">Love</span></b><span class="logout" onclick="showWelcome()">Log Out</span></div>
-<p id="welcomeUser"></p>
-<h3 style="margin:12px 0">Filter by City 👇</h3>
-<div id="filters"><span class="pill active" onclick="filterCity('All',this)">All 🌍</span><span class="pill" onclick="filterCity('Durban',this)">🇿🇦 Durban</span><span class="pill" onclick="filterCity('Johannesburg',this)">🇿🇦 Joburg</span><span class="pill" onclick="filterCity('Cape Town',this)">🇿🇦 Cape Town</span><span class="pill" onclick="filterCity('Lilongwe',this)">🇲🇼 Lilongwe</span><span class="pill" onclick="filterCity('Blantyre',this)">🇲🇼 Blantyre</span></div>
-<h3 style="margin:14px 0">People Near You 🔥 <span id="count"></span></h3>
-<div id="peopleList"></div>
-</div>
-
-<div id="chats" class="hidden">
-<h2>Your Chats 💬</h2><p class="small">Tap to open chat</p>
-<div id="chatList"></div>
-</div>
-
-<div id="chatWindow" class="hidden">
-<p onclick="showPage('chats')" style="cursor:pointer">← Back to Chats</p>
-<h3 id="chatWith" style="margin:10px 0">Chat</h3>
-<div id="messages"></div>
-<div style="height:70px"></div>
-<div class="chatbox"><input id="msgInput" placeholder="Type message... Muli bwanji?"><button onclick="sendMsg()">Send</button></div>
-</div>
-
-<div id="nav" class="hidden nav">
-<div id="navHome" class="active" onclick="showPage('home')">🔥<br>Discover</div>
-<div id="navChats" onclick="showPage('chats')">💬<br>Chats</div>
-<div onclick="showWelcome()">👤<br>Profile</div>
-</div>
+<!-- PREMIUM -->
+<div id="premiumModal" class="modal"><div class="box"><h3>👑 Go Premium</h3><p>Chat Unlimited + See Who Liked You</p>
+<button onclick="choosePlan('K5,000')" style="background:gold;width:100%;margin:5px">K5,000 / Month - Mpamba</button>
+<button onclick="choosePlan('K2,500')" style="background:#ffe; width:100%;margin:5px">K2,500 / Week</button>
+<p id="payInfo" style="font-size:14px"></p>
+<button onclick="closeModal('premiumModal')" style="background:#eee;width:100%">Close</button></div></div>
 
 <script>
-// ===== SUPABASE - YOUR REAL KEYS - ALREADY INSIDE! =====
-const SUPABASE_URL = "https://cbtymmmwockatyvo.supabase.co";
-const SUPABASE_KEY = "sb_publishable_PCjjrxAw0z2P-sihiKH04A_QHgdnP4H";
-let supabaseClient = null;
-if(SUPABASE_URL.includes("supabase.co")){
-  supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-  document.getElementById("dbStatus").innerHTML = "🟢 Connected to Supabase - Real Database!";
-  document.getElementById("dbStatus").style.background = "#1a5c2a";
-} else {
-  document.getElementById("dbStatus").innerHTML = "🟡 Demo Mode";
+const SUPABASE_URL="https://cotocofofmeykcbrb.supabase.co";
+const SUPABASE_KEY="sb_publishable_1Pm9aAvMes7qoie_A4FVTw_yCwX9a_R";
+let client=null;
+try{ client=supabase.createClient(SUPABASE_URL,SUPABASE_KEY); }catch(e){ console.log(e); }
+
+function openModal(id){ document.getElementById(id).style.display='flex'; }
+function closeModal(id){ document.getElementById(id).style.display='none'; }
+function choosePlan(p){ document.getElementById('payInfo').innerHTML='Send '+p+' to Mpamba <b>0886702139</b> or Airtel <b>0982113701</b> - Name: Whosayn Twaha - Then send screenshot on WhatsApp!'; alert('Send '+p+' to 0886702139 - Mpamba'); }
+async function doSignup(){
+  let n=document.getElementById('s_name').value;
+  if(!n){ alert('Please enter your name'); return; }
+  alert('Welcome '+n+'! Your account is created ❤️');
+  closeModal('signupModal');
+  localStorage.setItem('malawi_user', n);
+  document.getElementById('status').innerHTML='Welcome '+n+' ❤️';
 }
-
-const cities={Malawi:["Lilongwe","Blantyre","Mzuzu","Zomba"], "South Africa":["Durban","Johannesburg","Cape Town","Pretoria","Polokwane"]};
-let currentChat=""; let myName=""; let currentFilter="All";
-let people=[
-{name:"Thandi",age:24,city:"Durban",country:"🇿🇦",goal:"Serious ❤️",bio:"Malawian in Durban. Love church, music & cooking.",img:"https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600"},
-{name:"Chisomo",age:27,city:"Johannesburg",country:"🇲🇼",goal:"Marriage 💍",bio:"From Lilongwe, working in Joburg. God-fearing.",img:"https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600"},
-{name:"Zione",age:22,city:"Blantyre",country:"🇲🇼",goal:"Serious ❤️",bio:"Blantyre girl. Love gospel music & family.",img:"https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=600"}
-];
-
-async function loadFromSupabase(){
-  if(!supabaseClient) return;
-  const {data, error} = await supabaseClient.from("profiles").select("*").order("created_at",{ascending:false});
-  if(!error && data && data.length>0){
-    data.forEach(u=>{
-      if(!people.find(p=>p.name===u.name)){
-        people.unshift({name:u.name, age:u.age, city:u.city, country:u.country==="South Africa"?"🇿🇦":"🇲🇼", goal:u.looking||"Serious ❤️", bio:"Real member from "+u.city+" ❤️", img:u.photo||"https://i.pravatar.cc/600?u="+u.name, whatsapp:u.whatsapp});
-      }
-    });
-    renderPeople();
-  }
+async function loadProfiles(){
+  document.getElementById('profiles').innerHTML='<div class="card"><b>Chikondi, 24 - Lilongwe ❤️</b><br>Looking for serious love<br><button onclick="alert(\'Go Premium to chat!\')" style="background:#ff4d6d;color:white">💬 Chat</button></div><div class="card"><b>Blessings, 26 - Blantyre ❤️</b><br>God fearing, loves music<br><button onclick="alert(\'Go Premium to chat!\')" style="background:#ff4d6d;color:white">💬 Chat</button></div>';
+  document.getElementById('status').innerHTML='✅ App Ready - 2 Profiles Loaded';
 }
-loadFromSupabase();
-
-function updateCities(){let c=document.getElementById("country").value;let s=document.getElementById("city");s.innerHTML="";cities[c].forEach(x=>{let o=document.createElement("option");o.text=x;s.add(o)})}
-updateCities();
-function showSignup(){hideAll();document.getElementById("signup").classList.remove("hidden")}
-function showWelcome(){hideAll();document.getElementById("welcome").classList.remove("hidden")}
-function hideAll(){["welcome","signup","home","chats","chatWindow"].forEach(id=>document.getElementById(id).classList.add("hidden"));document.getElementById("nav").classList.add("hidden")}
-function showPage(p){hideAll();document.getElementById(p).classList.remove("hidden");document.getElementById("nav").classList.remove("hidden");document.getElementById("navHome").classList.toggle("active",p==="home");document.getElementById("navChats").classList.toggle("active",p==="chats");if(p==="chats")renderChats();if(p==="home")renderPeople()}
-async function finishSignup(){
-  let n=document.getElementById("name").value.trim();let a=document.getElementById("age").value;let g=document.getElementById("gender").value;let co=document.getElementById("country").value;let city=document.getElementById("city").value;let look=document.getElementById("looking").value;let wa=document.getElementById("wa").value;let photo=document.getElementById("photo").value;
-  if(!n||!a){alert("Please fill Name and Age");return}
-  if(a<18){alert("Sorry, 18+ only");return}
-  myName=n;
-  if(supabaseClient){
-    const {error} = await supabaseClient.from("profiles").insert([{name:n, age:parseInt(a), gender:g, country:co, city:city, looking:look, whatsapp:wa, photo:photo}]);
-    if(error){alert("Saved locally, but Supabase error: "+error.message);} else {alert("✅ Saved to Supabase! Welcome, "+n+"! ❤️");}
-  } else { alert("Welcome, "+n+"! ❤️"); }
-  people.unshift({name:n, age:a, city:city, country:co==="South Africa"?"🇿🇦":"🇲🇼", goal:look, bio:"New member from "+city+" ❤️", img:photo||"https://i.pravatar.cc/600?u="+n, whatsapp:wa});
-  showPage("home");document.getElementById("welcomeUser").innerHTML="Welcome, <b>"+n+"</b> ❤️ • "+a+" • "+city;
-}
-function renderPeople(){let list=document.getElementById("peopleList");let filtered=people.filter(p=>currentFilter==="All"||p.city===currentFilter);document.getElementById("count").innerHTML="("+filtered.length+")";list.innerHTML=filtered.map(p=>`<div class="profile"><img src="${p.img}"><div class="p-info"><b>${p.name}, ${p.age}</b> ${p.country}<br><span class="tag">${p.country} ${p.city}</span><span class="tag">${p.goal}</span><p class="small">${p.bio}</p><button class="btn btn-red" onclick="likePerson('${p.name}')">❤️ Like ${p.name}</button><button class="btn btn-grey" onclick="openChat('${p.name}')">💬 Chat</button>${p.whatsapp?`<button class="btn btn-green" onclick="window.open('https://wa.me/${p.whatsapp}?text=Hi%20${p.name}!%20I%20found%20you%20on%20Malawi%20Love%20❤️','_blank')">💚 WhatsApp ${p.name}</button>`:`<button class="btn btn-green" onclick="window.open('https://wa.me/265999000000?text=Hi%20${p.name}!%20I%20found%20you%20on%20Malawi%20Love%20❤️','_blank')">💚 WhatsApp ${p.name}</button>`}</div></div>`).join("")}
-function filterCity(c,el){currentFilter=c;document.querySelectorAll("#filters .pill").forEach(p=>p.classList.remove("active"));el.classList.add("active");renderPeople()}
-let matches=[];
-function likePerson(name){if(!matches.includes(name)){matches.push(name);alert("It's a Match! ❤️ "+name+" liked you back! Go to Chats!")}else{alert("You already matched with "+name+" ❤️")}renderChats()}
-function renderChats(){let l=document.getElementById("chatList");if(matches.length===0){l.innerHTML="<p class='small'>No matches yet - Go Like someone ❤️</p>";return}l.innerHTML=matches.map(m=>`<div class="chatrow" onclick="openChat('${m}')"><img src="https://i.pravatar.cc/100?u=${m}"><div><b>${m}</b><br><span class="small">Tap to chat - Muli bwanji? ❤️</span></div></div>`).join("")}
-
-// ===== REAL INSIDE CHAT - SUPABASE messages TABLE =====
-async function openChat(name){
-  if(!myName){alert("Join first with your Name!"); showSignup(); return;}
-  currentChat=name;hideAll();document.getElementById("chatWindow").classList.remove("hidden");document.getElementById("nav").classList.remove("hidden");
-  document.getElementById("chatWith").innerHTML="💬 "+name;
-  await loadMessages();
-}
-async function loadMessages(){
-  let m=document.getElementById("messages");
-  m.innerHTML="<p class='small'>Loading messages...</p>";
-  if(!supabaseClient){ m.innerHTML="<div class='msg them'>Hi! Muli bwanji? ❤️ I'm "+currentChat+"</div>"; return; }
-  const {data, error} = await supabaseClient.from("messages").select("*").order("created_at",{ascending:true}).limit(100);
-  if(error){ m.innerHTML="<p class='small'>Chat table not found - Create 'messages' table in Supabase! Error: "+error.message+"</p>"; return; }
-  let filtered = data.filter(x=> (x.sender_name===myName && x.receiver_name===currentChat) || (x.sender_name===currentChat && x.receiver_name===myName));
-  if(filtered.length===0){ m.innerHTML="<div class='msg them'>Hi! Muli bwanji? ❤️ I'm "+currentChat+", nice to meet you!</div>"; return; }
-  m.innerHTML = filtered.map(x=>`<div class="msg ${x.sender_name===myName?'me':'them'}">${x.message}</div>`).join("");
-  window.scrollTo(0,document.body.scrollHeight);
-}
-async function sendMsg(){
-  let inp=document.getElementById("msgInput"); if(!inp.value.trim()) return;
-  let text = inp.value; inp.value="";
-  let m=document.getElementById("messages");
-  m.innerHTML += `<div class="msg me">${text}</div>`;
-  window.scrollTo(0,document.body.scrollHeight);
-  if(!supabaseClient) return;
-  const {error} = await supabaseClient.from("messages").insert([{sender_name:myName, receiver_name:currentChat, message:text}]);
-  if(error){ alert("Send failed - Create 'messages' table! "+error.message); }
-  else { setTimeout(loadMessages, 500); }
-}
-renderPeople();
-<!-- MALAWI LOVE PREMIUM - MARKET -->
-<div id="premiumModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:999;padding:20px;overflow:auto">
- <div style="background:white;border-radius:20px;padding:20px;max-width:400px;margin:auto">
-  <h2 style="text-align:center">👑 Go Premium</h2>
-  <p style="text-align:center">Unlimited Chat • See Who Liked You • Boost To Top</p>
-  
-  <div onclick="selectPlan('Weekly','K2,500')" style="border:2px solid #eee;padding:12px;border-radius:12px;margin:8px 0;cursor:pointer">Weekly - <b>K2,500</b></div>
-  <div onclick="selectPlan('Monthly','K5,000')" style="border:2px solid #ff4d6d;padding:12px;border-radius:12px;margin:8px 0;cursor:pointer">Monthly - <b>K5,000</b> ⭐ POPULAR</div>
-  <div onclick="selectPlan('3 Months','K10,000')" style="border:2px solid gold;padding:12px;border-radius:12px;margin:8px 0;cursor:pointer">3 Months - <b>K10,000</b> 🔥 BEST DEAL</div>
-
-  <label>Pay With:</label><br>
-  <select id="payMethod" style="width:100%;padding:10px;margin:8px 0">
-    <option value="Mpamba">TNM Mpamba - 0886702139</option>
-    <option value="Airtel Money">Airtel Money - 0982113701</option>
-  </select>
-
-  <div id="payInfo" style="background:#fff0f3;padding:12px;border-radius:12px">
-    Send money to <b id="payNumber">0886702139</b><br>
-    Name: <b>Whosayn Twaha</b><br>
-    Amount: <b id="payAmount">Choose Plan</b><br>
-    Reference: <b>Your Name</b>
-  </div>
-
-  <label style="display:block;margin-top:12px">Upload Screenshot Proof:</label>
-  <input type="file" id="proofFile" accept="image/*" style="margin:8px 0">
-  <input type="text" id="proofName" placeholder="Your Name in App" style="width:100%;padding:10px;margin:5px 0">
-  
-  <button onclick="submitPayment()" style="width:100%;background:#ff4d6d;color:white;border:none;padding:14px;border-radius:12px;font-weight:bold">I HAVE PAID - SUBMIT PROOF ✅</button>
-  <button onclick="document.getElementById('premiumModal').style.display='none'" style="width:100%;padding:10px;margin-top:8px">Close</button>
-  <p id="payStatus" style="text-align:center;color:green"></p>
- </div>
-</div>
-
-<script>
-let selectedPlan='Monthly', selectedAmount='K5,000';
-function selectPlan(p,a){selectedPlan=p; selectedAmount=a; document.getElementById('payAmount').innerText=a; alert('Selected: '+p+' - '+a);}
-function openPremium(){document.getElementById('premiumModal').style.display='block';}
-document.getElementById('payMethod').onchange=function(){
-  document.getElementById('payNumber').innerText = this.value==='Mpamba' ? '0886702139' : '0982113701';
-};
-async function submitPayment(){
-  const name=document.getElementById('proofName').value;
-  const method=document.getElementById('payMethod').value;
-  const file=document.getElementById('proofFile').files[0];
-  if(!name || !file){alert('Please enter Name + Upload Screenshot'); return;}
-  document.getElementById('payStatus').innerText='Sending...';
-  // For Market MVP, we save payment record. Screenshot name saved.
-  const {error} = await supabaseClient.from('payments').insert([{user_name:name, plan:selectedPlan, amount:selectedAmount, method:method, screenshot_url:file.name, status:'pending'}]);
-  if(error){alert('Error: '+error.message);} else {
-    document.getElementById('payStatus').innerText='✅ Submitted! Waiting for Approval ⏳ We will activate you in 5 mins!';
-  }
-}
-</script>
-</script>
-<button onclick="openPremium()" style="background:gold;border:none;padding:10px 16px;border-radius:20px;font-weight:bold">👑 Go Premium</button>
-</body>
-</html> 
+loadProfiles();
+</script></body></html>       

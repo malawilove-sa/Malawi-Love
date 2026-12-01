@@ -1,34 +1,82 @@
-
-<!DOCTYPE html>
-<html>
+  <!DOCTYPE html>
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Malawi Love - Dating for Malawians</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Malawi Love ❤️🇲🇼🇿🇦</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:#0f0f0f;color:white;text-align:center;padding:20px}
-.logo{font-size:50px;margin-top:30px}
-h1{font-size:32px;margin:10px 0}
-h1 span{color:#e11d48}
-p{color:#ccc;line-height:1.5;margin-bottom:20px}
-.badges span{background:#222;border:1px solid #444;padding:6px 12px;border-radius:20px;font-size:13px;margin:3px;display:inline-block}
-.btn{display:block;width:100%;padding:15px;border-radius:12px;border:0;font-size:17px;font-weight:bold;margin:10px 0}
-.btn-red{background:#e11d48;color:white}
-.btn-white{background:white;color:#111}
-.card{background:#1a1a1a;border:1px solid #333;padding:16px;border-radius:16px;text-align:left;margin-top:20px}
-.card b{color:#fff}
-.small{font-size:12px;color:#888;margin-top:15px}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0f0f0f;color:white;padding:20px;max-width:480px;margin:auto}
+.hidden{display:none!important}
+.center{text-align:center}
+h1{font-size:42px;margin:10px 0}.red{color:#ff2244}
+.sub{color:#ccc;line-height:1.5;margin-bottom:15px}
+.pill{display:inline-block;background:#222;border:1px solid #444;padding:8px 14px;border-radius:20px;margin:4px;font-size:14px}
+.btn{width:100%;padding:16px;border:none;border-radius:12px;font-size:18px;font-weight:bold;margin:6px 0;cursor:pointer}
+.btn-red{background:#ff2244;color:white}
+.btn-white{background:white;color:black}
+.card{background:#1c1c1c;border:1px solid #333;border-radius:16px;padding:16px;margin-top:16px}
+input,select{width:100%;padding:14px;margin:8px 0;border-radius:10px;border:1px solid #444;background:#222;color:white;font-size:16px}
+label{font-size:13px;color:#aaa;text-align:left;display:block;margin-top:8px}
+.profile{background:#1c1c1c;border-radius:16px;overflow:hidden;margin:14px 0;text-align:left}
+.profile img{width:100%;height:280px;object-fit:cover}
+.p-info{padding:14px}
+.p-info b{font-size:20px}
+.tag{display:inline-block;background:#333;padding:5px 10px;border-radius:20px;font-size:12px;margin:3px}
+.small{font-size:13px;color:#aaa;margin-top:6px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.logout{color:#ff2244;font-weight:bold;cursor:pointer}
 </style>
 </head>
 <body>
-<div class="logo">❤️🇲🇼🇿🇦</div>
-<h1>Malawi <span>Love</span></h1>
-<p>Find real love. For Malawians in <b style="color:white">Malawi</b> & <b style="color:white">South Africa</b>.<br>Chikondi chenicheni.</p>
-<div class="badges"><span>🇲🇼 Lilongwe</span><span>🇲🇼 Blantyre</span><span>🇿🇦 Johannesburg</span><span>🇿🇦 Durban</span><span>🇿🇦 Cape Town</span></div>
-<button class="btn btn-red" onclick="alert('Sign Up coming next step')">Create Account ❤️</button>
-<button class="btn btn-white" onclick="alert('Login coming next step')">Log In</button>
-<div class="card">⭐ <b>Why Malawi Love?</b><br><br>✅ Only Malawians - Malawi & SA<br>✅ Real people, real photos<br>✅ Chat only after match<br>✅ Safe & Private</div>
-<p class="small">18+ Only • Be respectful • Be real<br>Made with love for Malawi 🇲🇼</p>
+
+<!-- WELCOME -->
+<div id="welcome">
+<div class="center">
+<div style="font-size:50px">❤️🇲🇼🇿🇦</div>
+<h1>Malawi <span class="red">Love</span></h1>
+<p class="sub">Find real love. For Malawians in <b>Malawi</b> & <b>South Africa</b>.<br>Chikondi chenicheni.</p>
+<div><span class="pill">🇲🇼 Lilongwe</span><span class="pill">🇲🇼 Blantyre</span><br><span class="pill">🇿🇦 Johannesburg</span><span class="pill">🇿🇦 Durban</span><br><span class="pill">🇿🇦 Cape Town</span></div>
+<button class="btn btn-red" onclick="showSignup()">Create Account ❤️</button>
+<button class="btn btn-white" onclick="showSignup()">Log In</button>
+<div class="card" style="text-align:left"><b>⭐ Why Malawi Love?</b><br><br>✔️ Only Malawians - Malawi & SA<br>✔️ Real people, real photos<br>✔️ Chat only after match<br>✔️ Safe & Private</div>
+</div>
+</div>
+
+<!-- SIGN UP -->
+<div id="signup" class="hidden">
+<div class="center"><h2>Create Your Account</h2><p class="small">Join Malawi Love - It's Free</p></div>
+<label>Your Name</label><input id="name" placeholder="e.g. Chifundo">
+<label>Age (18+ only)</label><input id="age" type="number" placeholder="e.g. 24">
+<label>Gender</label><select id="gender"><option>Female</option><option>Male</option></select>
+<label>Where do you live?</label><select id="country" onchange="updateCities()"><option value="Malawi">🇲🇼 Malawi</option><option value="South Africa">🇿🇦 South Africa</option></select>
+<label>City</label><select id="city"></select>
+<label>What are you looking for?</label><select id="looking"><option>Serious Relationship ❤️</option><option>Friendship 🤝</option><option>Marriage 💍</option></select>
+<button class="btn btn-red" onclick="finishSignup()">Join Malawi Love ❤️</button>
+<p class="small center" onclick="showWelcome()" style="cursor:pointer">← Back</p>
+</div>
+
+<!-- HOME / PROFILES -->
+<div id="home" class="hidden">
+<div class="topbar"><b>Malawi <span class="red">Love</span></b><span class="logout" onclick="showWelcome()">Log Out</span></div>
+<p id="welcomeUser"></p>
+<h3 style="margin:12px 0">People Near You 🔥</h3>
+
+<div class="profile"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600"><div class="p-info"><b>Thandi, 24</b> 🇿🇦<br><span class="tag">🇿🇦 Durban</span><span class="tag">Serious ❤️</span><p class="small">Malawian in Durban. Love church, music & cooking. Looking for real love.</p><button class="btn btn-red" onclick="alert('It\'s a Match! ❤️ You can now chat with Thandi')">❤️ Like</button></div></div>
+
+<div class="profile"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600"><div class="p-info"><b>Chisomo, 27</b> 🇲🇼<br><span class="tag">🇲🇼 Lilongwe</span><span class="tag">Marriage 💍</span><p class="small">From Lilongwe, working in Joburg. God-fearing, hardworking.</p><button class="btn btn-red" onclick="alert('It\'s a Match! ❤️ You can now chat with Chisomo')">❤️ Like</button></div></div>
+
+<div class="profile"><img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=600"><div class="p-info"><b>Zione, 22</b> 🇲🇼<br><span class="tag">🇲🇼 Blantyre</span><span class="tag">Serious ❤️</span><p class="small">Blantyre girl. Love gospel music & family.</p><button class="btn btn-red" onclick="alert('It\'s a Match! ❤️ You can now chat with Zione')">❤️ Like</button></div></div>
+
+</div>
+
+<script>
+const cities={Malawi:["Lilongwe","Blantyre","Mzuzu","Zomba"], "South Africa":["Durban","Johannesburg","Cape Town","Pretoria","Polokwane"]};
+function updateCities(){let c=document.getElementById("country").value;let s=document.getElementById("city");s.innerHTML="";cities[c].forEach(x=>{let o=document.createElement("option");o.text=x;s.add(o)})}
+updateCities();
+function showSignup(){document.getElementById("welcome").classList.add("hidden");document.getElementById("home").classList.add("hidden");document.getElementById("signup").classList.remove("hidden")}
+function showWelcome(){document.getElementById("signup").classList.add("hidden");document.getElementById("home").classList.add("hidden");document.getElementById("welcome").classList.remove("hidden")}
+function finishSignup(){let n=document.getElementById("name").value;let a=document.getElementById("age").value;let city=document.getElementById("city").value;if(!n||!a){alert("Please fill Name and Age");return}if(a<18){alert("Sorry, 18+ only");return}document.getElementById("signup").classList.add("hidden");document.getElementById("home").classList.remove("hidden");document.getElementById("welcomeUser").innerHTML="Welcome, <b>"+n+"</b> ❤️ • "+a+" • "+city;alert("Welcome to Malawi Love, "+n+"! ❤️🇲🇼🇿🇦")}
+</script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-     <!DOCTYPE html>
+    <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -11,22 +11,24 @@ body{background:#0f0f0f;color:white;padding:20px;max-width:480px;margin:auto;pad
 .center{text-align:center}
 h1{font-size:42px;margin:10px 0}.red{color:#ff2244}
 .sub{color:#ccc;line-height:1.5;margin-bottom:15px}
-.pill{display:inline-block;background:#222;border:1px solid #444;padding:8px 14px;border-radius:20px;margin:4px;font-size:14px}
+.pill{display:inline-block;background:#222;border:1px solid #444;padding:8px 14px;border-radius:20px;margin:4px;font-size:14px;cursor:pointer}
+.pill.active{background:#ff2244;border-color:#ff2244}
 .btn{width:100%;padding:16px;border:none;border-radius:12px;font-size:18px;font-weight:bold;margin:6px 0;cursor:pointer}
 .btn-red{background:#ff2244;color:white}
 .btn-white{background:white;color:black}
 .btn-grey{background:#333;color:white}
+.btn-green{background:#25D366;color:white}
 .card{background:#1c1c1c;border:1px solid #333;border-radius:16px;padding:16px;margin-top:16px}
 input,select{width:100%;padding:14px;margin:8px 0;border-radius:10px;border:1px solid #444;background:#222;color:white;font-size:16px}
 label{font-size:13px;color:#aaa;text-align:left;display:block;margin-top:8px}
 .profile{background:#1c1c1c;border-radius:16px;overflow:hidden;margin:14px 0;text-align:left}
-.profile img{width:100%;height:280px;object-fit:cover}
+.profile img{width:100%;height:300px;object-fit:cover}
 .p-info{padding:14px}.p-info b{font-size:20px}
 .tag{display:inline-block;background:#333;padding:5px 10px;border-radius:20px;font-size:12px;margin:3px}
 .small{font-size:13px;color:#aaa;margin-top:6px}
 .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 .logout{color:#ff2244;font-weight:bold;cursor:pointer}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#1a1a1a;border-top:1px solid #333;display:flex;justify-content:space-around;padding:12px;max-width:480px;margin:auto}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#1a1a1a;border-top:1px solid #333;display:flex;justify-content:space-around;padding:12px;max-width:480px;margin:auto;z-index:99}
 .nav div{cursor:pointer;font-size:14px;text-align:center}
 .nav .active{color:#ff2244;font-weight:bold}
 .chatrow{display:flex;gap:12px;background:#1c1c1c;padding:12px;border-radius:14px;margin:10px 0;align-items:center;cursor:pointer}
@@ -34,7 +36,7 @@ label{font-size:13px;color:#aaa;text-align:left;display:block;margin-top:8px}
 .msg{padding:10px 14px;border-radius:16px;margin:8px 0;max-width:80%;line-height:1.4}
 .me{background:#ff2244;margin-left:auto}
 .them{background:#2a2a2a}
-.chatbox{position:fixed;bottom:0;left:0;right:0;background:#111;padding:10px;display:flex;gap:8px;max-width:480px;margin:auto}
+.chatbox{position:fixed;bottom:0;left:0;right:0;background:#111;padding:10px;display:flex;gap:8px;max-width:480px;margin:auto;z-index:100}
 .chatbox input{margin:0}
 .chatbox button{background:#ff2244;color:white;border:none;padding:0 18px;border-radius:10px;font-weight:bold}
 </style>
@@ -63,6 +65,7 @@ label{font-size:13px;color:#aaa;text-align:left;display:block;margin-top:8px}
 <label>Where do you live?</label><select id="country" onchange="updateCities()"><option value="Malawi">🇲🇼 Malawi</option><option value="South Africa">🇿🇦 South Africa</option></select>
 <label>City</label><select id="city"></select>
 <label>What are you looking for?</label><select id="looking"><option>Serious Relationship ❤️</option><option>Friendship 🤝</option><option>Marriage 💍</option></select>
+<label>Your WhatsApp Number (optional)</label><input id="wa" placeholder="e.g. 27712345678">
 <button class="btn btn-red" onclick="finishSignup()">Join Malawi Love ❤️</button>
 <p class="small center" onclick="showWelcome()" style="cursor:pointer">← Back</p>
 </div>
@@ -71,17 +74,16 @@ label{font-size:13px;color:#aaa;text-align:left;display:block;margin-top:8px}
 <div id="home" class="hidden">
 <div class="topbar"><b>Malawi <span class="red">Love</span></b><span class="logout" onclick="showWelcome()">Log Out</span></div>
 <p id="welcomeUser"></p>
-<h3 style="margin:12px 0">People Near You 🔥</h3>
-<div class="profile"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600"><div class="p-info"><b>Thandi, 24</b> 🇿🇦<br><span class="tag">🇿🇦 Durban</span><span class="tag">Serious ❤️</span><p class="small">Malawian in Durban. Love church, music & cooking.</p><button class="btn btn-red" onclick="likePerson('Thandi')">❤️ Like Thandi</button><button class="btn btn-grey" onclick="openChat('Thandi')">💬 Chat</button></div></div>
-<div class="profile"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600"><div class="p-info"><b>Chisomo, 27</b> 🇲🇼<br><span class="tag">🇲🇼 Lilongwe</span><span class="tag">Marriage 💍</span><p class="small">From Lilongwe, working in Joburg. God-fearing.</p><button class="btn btn-red" onclick="likePerson('Chisomo')">❤️ Like Chisomo</button><button class="btn btn-grey" onclick="openChat('Chisomo')">💬 Chat</button></div></div>
-<div class="profile"><img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=600"><div class="p-info"><b>Zione, 22</b> 🇲🇼<br><span class="tag">🇲🇼 Blantyre</span><span class="tag">Serious ❤️</span><p class="small">Blantyre girl. Love gospel music & family.</p><button class="btn btn-red" onclick="likePerson('Zione')">❤️ Like Zione</button><button class="btn btn-grey" onclick="openChat('Zione')">💬 Chat</button></div></div>
+<h3 style="margin:12px 0">Filter by City 👇</h3>
+<div id="filters"><span class="pill active" onclick="filterCity('All',this)">All 🌍</span><span class="pill" onclick="filterCity('Durban',this)">🇿🇦 Durban</span><span class="pill" onclick="filterCity('Johannesburg',this)">🇿🇦 Joburg</span><span class="pill" onclick="filterCity('Cape Town',this)">🇿🇦 Cape Town</span><span class="pill" onclick="filterCity('Lilongwe',this)">🇲🇼 Lilongwe</span><span class="pill" onclick="filterCity('Blantyre',this)">🇲🇼 Blantyre</span></div>
+<h3 style="margin:14px 0">People Near You 🔥 <span id="count"></span></h3>
+<div id="peopleList"></div>
 </div>
 
-<!-- CHATS LIST -->
+<!-- CHATS -->
 <div id="chats" class="hidden">
 <h2>Your Chats 💬</h2><p class="small">Tap to open chat</p>
 <div id="chatList"></div>
-<p class="small center" style="margin-top:20px">No chats yet? Go Like someone on Discover ❤️</p>
 </div>
 
 <!-- CHAT WINDOW -->
@@ -93,7 +95,6 @@ label{font-size:13px;color:#aaa;text-align:left;display:block;margin-top:8px}
 <div class="chatbox"><input id="msgInput" placeholder="Type message... Muli bwanji?"><button onclick="sendMsg()">Send</button></div>
 </div>
 
-<!-- NAV -->
 <div id="nav" class="hidden nav">
 <div id="navHome" class="active" onclick="showPage('home')">🔥<br>Discover</div>
 <div id="navChats" onclick="showPage('chats')">💬<br>Chats</div>
@@ -102,19 +103,33 @@ label{font-size:13px;color:#aaa;text-align:left;display:block;margin-top:8px}
 
 <script>
 const cities={Malawi:["Lilongwe","Blantyre","Mzuzu","Zomba"],"South Africa":["Durban","Johannesburg","Cape Town","Pretoria","Polokwane"]};
-let currentChat=""; let myName="You";
+let currentChat=""; let myName="You"; let currentFilter="All";
+let people=[
+{name:"Thandi",age:24,city:"Durban",country:"🇿🇦",goal:"Serious ❤️",bio:"Malawian in Durban. Love church, music & cooking.",img:"https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600"},
+{name:"Chisomo",age:27,city:"Johannesburg",country:"🇲🇼",goal:"Marriage 💍",bio:"From Lilongwe, working in Joburg. God-fearing, hardworking.",img:"https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600"},
+{name:"Zione",age:22,city:"Blantyre",country:"🇲🇼",goal:"Serious ❤️",bio:"Blantyre girl. Love gospel music & family.",img:"https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=600"},
+{name:"Blessings",age:25,city:"Durban",country:"🇿🇦",goal:"Serious ❤️",bio:"Durban boy, from Mzuzu. Love football & amapiano.",img:"https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600"},
+{name:"Tawonga",age:23,city:"Cape Town",country:"🇿🇦",goal:"Friendship 🤝",bio:"Cape Town girl, from Lilongwe. Love beach & books.",img:"https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=600"},
+{name:"Dalitso",age:29,city:"Lilongwe",country:"🇲🇼",goal:"Marriage 💍",bio:"Lilongwe businessman. Looking for wife, serious only.",img:"https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=600"},
+{name:"Mphatso",age:26,city:"Johannesburg",country:"🇿🇦",goal:"Serious ❤️",bio:"Joburg girl, from Blantyre. Nurse, love cooking.",img:"https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=600"},
+{name:"Yamikani",age:28,city:"Durban",country:"🇿🇦",goal:"Marriage 💍",bio:"Durban, from Zomba. Hardworking, church boy.",img:"https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=600"},
+{name:"Chimwemwe",age:21,city:"Blantyre",country:"🇲🇼",goal:"Friendship 🤝",bio:"Blantyre student. Love music & dancing.",img:"https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=600"}
+];
 function updateCities(){let c=document.getElementById("country").value;let s=document.getElementById("city");s.innerHTML="";cities[c].forEach(x=>{let o=document.createElement("option");o.text=x;s.add(o)})}
 updateCities();
 function showSignup(){hideAll();document.getElementById("signup").classList.remove("hidden")}
 function showWelcome(){hideAll();document.getElementById("welcome").classList.remove("hidden")}
 function hideAll(){["welcome","signup","home","chats","chatWindow"].forEach(id=>document.getElementById(id).classList.add("hidden"));document.getElementById("nav").classList.add("hidden")}
-function showPage(p){hideAll();document.getElementById(p).classList.remove("hidden");document.getElementById("nav").classList.remove("hidden");document.getElementById("navHome").classList.toggle("active",p==="home");document.getElementById("navChats").classList.toggle("active",p==="chats");if(p==="chats")renderChats()}
+function showPage(p){hideAll();document.getElementById(p).classList.remove("hidden");document.getElementById("nav").classList.remove("hidden");document.getElementById("navHome").classList.toggle("active",p==="home");document.getElementById("navChats").classList.toggle("active",p==="chats");if(p==="chats")renderChats();if(p==="home")renderPeople()}
 function finishSignup(){let n=document.getElementById("name").value;let a=document.getElementById("age").value;let city=document.getElementById("city").value;if(!n||!a){alert("Please fill Name and Age");return}if(a<18){alert("Sorry, 18+ only");return}myName=n;showPage("home");document.getElementById("welcomeUser").innerHTML="Welcome, <b>"+n+"</b> ❤️ • "+a+" • "+city;alert("Welcome to Malawi Love, "+n+"! ❤️🇲🇼🇿🇦")}
+function renderPeople(){let list=document.getElementById("peopleList");let filtered=people.filter(p=>currentFilter==="All"||p.city===currentFilter);document.getElementById("count").innerHTML="("+filtered.length+")";list.innerHTML=filtered.map(p=>`<div class="profile"><img src="${p.img}"><div class="p-info"><b>${p.name}, ${p.age}</b> ${p.country}<br><span class="tag">${p.country} ${p.city}</span><span class="tag">${p.goal}</span><p class="small">${p.bio}</p><button class="btn btn-red" onclick="likePerson('${p.name}')">❤️ Like ${p.name}</button><button class="btn btn-grey" onclick="openChat('${p.name}')">💬 Chat</button><button class="btn btn-green" onclick="window.open('https://wa.me/265999000000?text=Hi%20${p.name}!%20I%20found%20you%20on%20Malawi%20Love%20❤️','_blank')">💚 WhatsApp ${p.name}</button></div></div>`).join("")}
+function filterCity(c,el){currentFilter=c;document.querySelectorAll("#filters .pill").forEach(p=>p.classList.remove("active"));el.classList.add("active");renderPeople()}
 let matches=[];
-function likePerson(name){if(!matches.includes(name)){matches.push(name);alert("It's a Match! ❤️ "+name+" liked you back! Go to Chats to talk!")}else{alert("You already matched with "+name+" ❤️")}renderChats()}
-function renderChats(){let l=document.getElementById("chatList");if(matches.length===0){l.innerHTML="<p class='small'>No matches yet</p>";return}l.innerHTML=matches.map(m=>`<div class="chatrow" onclick="openChat('${m}')"><img src="https://i.pravatar.cc/100?u=${m}"><div><b>${m}</b><br><span class="small">Tap to chat - Muli bwanji? ❤️</span></div></div>`).join("")}
+function likePerson(name){if(!matches.includes(name)){matches.push(name);alert("It's a Match! ❤️ "+name+" liked you back! Go to Chats!")}else{alert("You already matched with "+name+" ❤️")}renderChats()}
+function renderChats(){let l=document.getElementById("chatList");if(matches.length===0){l.innerHTML="<p class='small'>No matches yet - Go Like someone ❤️</p>";return}l.innerHTML=matches.map(m=>`<div class="chatrow" onclick="openChat('${m}')"><img src="https://i.pravatar.cc/100?u=${m}"><div><b>${m}</b><br><span class="small">Tap to chat - Muli bwanji? ❤️</span></div></div>`).join("")}
 function openChat(name){currentChat=name;hideAll();document.getElementById("chatWindow").classList.remove("hidden");document.getElementById("chatWith").innerHTML="💬 "+name;let m=document.getElementById("messages");m.innerHTML=`<div class="msg them">Hi! Muli bwanji? ❤️ I'm ${name}, nice to meet you!</div><div class="msg them">Are you from Malawi or SA?</div>`}
-function sendMsg(){let inp=document.getElementById("msgInput");if(!inp.value.trim())return;let m=document.getElementById("messages");m.innerHTML+=`<div class="msg me">${inp.value}</div>`;let text=inp.value;inp.value="";setTimeout(()=>{m.innerHTML+=`<div class="msg them">Nice! 😊 Tell me more about you, ${myName}?</div>`;window.scrollTo(0,document.body.scrollHeight)},800)}
+function sendMsg(){let inp=document.getElementById("msgInput");if(!inp.value.trim())return;let m=document.getElementById("messages");m.innerHTML+=`<div class="msg me">${inp.value}</div>`;inp.value="";setTimeout(()=>{m.innerHTML+=`<div class="msg them">Nice! 😊 Tell me more about you, ${myName}?</div>`;window.scrollTo(0,document.body.scrollHeight)},800)}
+renderPeople();
 </script>
 </body>
 </html>

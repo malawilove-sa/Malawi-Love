@@ -1,4 +1,4 @@
-    <!DOCTYPE html>
+     <!DOCTYPE html>
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,6 +13,8 @@ button{width:100%;padding:14px;background:#e91e63;color:white;border:none;border
 .hidden{display:none}
 .profile{border:1px solid #eee;padding:15px;border-radius:12px;margin:10px 0}
 .profile img{width:100%;border-radius:10px}
+#photoPreview{width:100%;border-radius:10px;display:none;margin-top:10px}
+#uploadStatus{font-size:13px;color:#666;text-align:center}
 </style>
 </head>
 <body>
@@ -35,7 +37,15 @@ button{width:100%;padding:14px;background:#e91e63;color:white;border:none;border
 <select id="gender"><option value="">Gender</option><option>Male</option><option>Female</option></select>
 <input id="city" placeholder="City - Lilongwe, Blantyre, Mzuzu, Zomba">
 <textarea id="bio" placeholder="About you..."></textarea>
-<input id="photo_url" placeholder="Photo URL">
+
+<!-- PHOTO UPLOAD - NEW No.2 -->
+<p style="font-weight:bold;margin-bottom:2px">Your Photo</p>
+<input type="file" id="photoFile" accept="image/*" onchange="previewPhoto()">
+<img id="photoPreview">
+<p id="uploadStatus"></p>
+<button onclick="uploadPhoto()" style="background:#ff9800">Upload Photo From Phone</button>
+<input id="photo_url" placeholder="Photo URL - auto filled after upload">
+
 <button onclick="saveProfile()">Save Profile</button>
 <button onclick="loadProfiles()" style="background:#333">See People</button>
 <button onclick="signOut()" style="background:#999">Logout</button>
@@ -69,6 +79,38 @@ function showProfile(){
   document.getElementById('authCard').classList.add('hidden');
   document.getElementById('profileCard').classList.remove('hidden');
 }
+
+// PREVIEW PHOTO BEFORE UPLOAD
+function previewPhoto(){
+  const file=document.getElementById('photoFile').files[0];
+  if(!file) return;
+  const reader=new FileReader();
+  reader.onload=function(e){
+    const img=document.getElementById('photoPreview');
+    img.src=e.target.result;
+    img.style.display='block';
+  };
+  reader.readAsDataURL(file);
+  document.getElementById('uploadStatus').innerText="Photo picked! Now press Upload Photo";
+}
+
+// UPLOAD PHOTO TO SUPABASE STORAGE
+async function uploadPhoto(){
+  const file=document.getElementById('photoFile').files[0];
+  if(!file) return alert('Pick a photo first, Dada');
+  document.getElementById('uploadStatus').innerText="Uploading... wait...";
+  const fileName=Date.now()+'_'+file.name.replace(/\s/g,'_');
+  const {error}=await supabaseClient.storage.from('photos').upload(fileName, file);
+  if(error){
+    document.getElementById('uploadStatus').innerText="";
+    return alert("Upload failed: "+error.message);
+  }
+  const {data}=supabaseClient.storage.from('photos').getPublicUrl(fileName);
+  document.getElementById('photo_url').value=data.publicUrl;
+  document.getElementById('uploadStatus').innerText="Photo Uploaded! ❤️ Now press Save Profile";
+  alert("Photo Uploaded! ❤️ Now press Save Profile");
+}
+
 async function saveProfile(){
   const {data:{user}}=await supabaseClient.auth.getUser();
   if(!user) return alert("Login first");

@@ -1,4 +1,4 @@
-     <!DOCTYPE html>
+ <!DOCTYPE html>
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,6 +15,11 @@ button{width:100%;padding:14px;background:#e91e63;color:white;border:none;border
 .profile img{width:100%;border-radius:10px}
 #photoPreview{width:100%;border-radius:10px;display:none;margin-top:10px}
 #uploadStatus{font-size:13px;color:#666;text-align:center}
+.smallBtn{padding:10px;font-size:14px}
+.chatBox{background:#f9f9f9;padding:10px;border-radius:10px;max-height:300px;overflow-y:auto;margin-top:10px}
+.msg{padding:8px 10px;border-radius:10px;margin:5px 0;max-width:85%}
+.mine{background:#e91e63;color:white;margin-left:auto;text-align:right}
+.theirs{background:#eee}
 </style>
 </head>
 <body>
@@ -37,17 +42,15 @@ button{width:100%;padding:14px;background:#e91e63;color:white;border:none;border
 <select id="gender"><option value="">Gender</option><option>Male</option><option>Female</option></select>
 <input id="city" placeholder="City - Lilongwe, Blantyre, Mzuzu, Zomba">
 <textarea id="bio" placeholder="About you..."></textarea>
-
-<!-- PHOTO UPLOAD - NEW No.2 -->
 <p style="font-weight:bold;margin-bottom:2px">Your Photo</p>
 <input type="file" id="photoFile" accept="image/*" onchange="previewPhoto()">
 <img id="photoPreview">
 <p id="uploadStatus"></p>
 <button onclick="uploadPhoto()" style="background:#ff9800">Upload Photo From Phone</button>
 <input id="photo_url" placeholder="Photo URL - auto filled after upload">
-
 <button onclick="saveProfile()">Save Profile</button>
 <button onclick="loadProfiles()" style="background:#333">See People</button>
+<button onclick="loadMyLikes()" style="background:#9c27b0">❤️ Who Liked Me</button>
 <button onclick="signOut()" style="background:#999">Logout</button>
 </div>
 
@@ -56,10 +59,20 @@ button{width:100%;padding:14px;background:#e91e63;color:white;border:none;border
 <div id="profilesList"></div>
 </div>
 
+<div id="chatCard" class="card hidden">
+<h2 id="chatTitle">Chat</h2>
+<div id="chatMessages" class="chatBox"></div>
+<input id="chatInput" placeholder="Type message...">
+<button onclick="sendMessage()">Send 💬</button>
+<button onclick="closeChat()" style="background:#999">Close Chat</button>
+</div>
+
 <script>
 const SUPABASE_URL = "https://clbjynrmnweokavltyvo.supabase.co";
 const SUPABASE_KEY = "sb_publishable_PCjjrxAw0z2P-sihiKH04A_QHgdnP4H";
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+let currentChatUser = null;
+let currentChatName = "";
 
 async function signUp(){
   const email=document.getElementById('email').value;
@@ -79,8 +92,6 @@ function showProfile(){
   document.getElementById('authCard').classList.add('hidden');
   document.getElementById('profileCard').classList.remove('hidden');
 }
-
-// PREVIEW PHOTO BEFORE UPLOAD
 function previewPhoto(){
   const file=document.getElementById('photoFile').files[0];
   if(!file) return;
@@ -93,24 +104,18 @@ function previewPhoto(){
   reader.readAsDataURL(file);
   document.getElementById('uploadStatus').innerText="Photo picked! Now press Upload Photo";
 }
-
-// UPLOAD PHOTO TO SUPABASE STORAGE
 async function uploadPhoto(){
   const file=document.getElementById('photoFile').files[0];
   if(!file) return alert('Pick a photo first, Dada');
   document.getElementById('uploadStatus').innerText="Uploading... wait...";
   const fileName=Date.now()+'_'+file.name.replace(/\s/g,'_');
   const {error}=await supabaseClient.storage.from('photos').upload(fileName, file);
-  if(error){
-    document.getElementById('uploadStatus').innerText="";
-    return alert("Upload failed: "+error.message);
-  }
+  if(error){ document.getElementById('uploadStatus').innerText=""; return alert("Upload failed: "+error.message); }
   const {data}=supabaseClient.storage.from('photos').getPublicUrl(fileName);
   document.getElementById('photo_url').value=data.publicUrl;
   document.getElementById('uploadStatus').innerText="Photo Uploaded! ❤️ Now press Save Profile";
   alert("Photo Uploaded! ❤️ Now press Save Profile");
 }
-
 async function saveProfile(){
   const {data:{user}}=await supabaseClient.auth.getUser();
   if(!user) return alert("Login first");
@@ -126,6 +131,7 @@ async function saveProfile(){
   alert(error?error.message:"Profile Saved! ❤️");
 }
 async function loadProfiles(){
+  const {data:{user}}=await supabaseClient.auth.getUser();
   const {data,error}=await supabaseClient.from('profiles').select('*').order('created_at',{ascending:false});
   document.getElementById('listCard').classList.remove('hidden');
   document.getElementById('profilesList').innerHTML=(data||[]).map(p=>`
@@ -134,7 +140,60 @@ async function loadProfiles(){
       <h3>${p.full_name||'No name'} - ${p.age||''}</h3>
       <p>${p.gender||''} • ${p.city||''}</p>
       <p>${p.bio||''}</p>
+      ${p.id!==user?.id ? `<button class="smallBtn" onclick="likeUser('${p.id}','${p.full_name}')">❤️ Like</button><button class="smallBtn" style="background:#2196F3" onclick="openChat('${p.id}','${p.full_name}')">💬 Chat</button>` : '<p style="color:#e91e63;font-weight:bold">This is you ❤️</p>'}
     </div>`).join('') || "No profiles yet";
+}
+
+// LIKE
+async function likeUser(likedId, name){
+  const {data:{user}}=await supabaseClient.auth.getUser();
+  if(!user) return alert("Login first");
+  const {error}=await supabaseClient.from('likes').insert({liker_id:user.id, liked_id:likedId});
+  if(error) return alert(error.code==='23505' ? "You already liked "+name+" ❤️" : error.message);
+  alert("You liked "+name+" ❤️");
+  // Check if they liked you back = MATCH!
+  const {data:back}=await supabaseClient.from('likes').select('*').eq('liker_id', likedId).eq('liked_id', user.id).maybeSingle();
+  if(back) alert("🎉 IT'S A MATCH with "+name+"! You both liked each other! Chat now! ❤️");
+}
+async function loadMyLikes(){
+  const {data:{user}}=await supabaseClient.auth.getUser();
+  const {data:likes}=await supabaseClient.from('likes').select('*').eq('liked_id', user.id);
+  if(!likes || likes.length===0) return alert("No one liked you yet, Dada. Soon! ❤️");
+  const ids=likes.map(l=>l.liker_id);
+  const {data:profiles}=await supabaseClient.from('profiles').select('*').in('id', ids);
+  document.getElementById('listCard').classList.remove('hidden');
+  document.getElementById('profilesList').innerHTML="<h3>❤️ Who Liked You</h3>"+(profiles||[]).map(p=>`
+    <div class="profile">
+      ${p.photo_url?`<img src="${p.photo_url}">`:''}
+      <h3>${p.full_name} - ${p.age}</h3>
+      <p>${p.gender} • ${p.city}</p>
+      <button class="smallBtn" onclick="openChat('${p.id}','${p.full_name}')">💬 Chat</button>
+    </div>`).join('');
+}
+
+// CHAT
+async function openChat(userId, name){
+  currentChatUser=userId; currentChatName=name;
+  document.getElementById('chatTitle').innerText="Chat with "+name;
+  document.getElementById('chatCard').classList.remove('hidden');
+  await loadMessages();
+  document.getElementById('chatCard').scrollIntoView({behavior:'smooth'});
+}
+function closeChat(){ document.getElementById('chatCard').classList.add('hidden'); currentChatUser=null; }
+async function loadMessages(){
+  const {data:{user}}=await supabaseClient.auth.getUser();
+  const {data}=await supabaseClient.from('messages').select('*').or(`and(sender_id.eq.${user.id},receiver_id.eq.${currentChatUser}),and(sender_id.eq.${currentChatUser},receiver_id.eq.${user.id})`).order('created_at',{ascending:true});
+  document.getElementById('chatMessages').innerHTML=(data||[]).map(m=>`<div class="msg ${m.sender_id===user.id?'mine':'theirs'}">${m.message}</div>`).join('') || "<p>No messages yet. Say Hi! ❤️</p>";
+  const box=document.getElementById('chatMessages'); box.scrollTop=box.scrollHeight;
+}
+async function sendMessage(){
+  const {data:{user}}=await supabaseClient.auth.getUser();
+  const text=document.getElementById('chatInput').value.trim();
+  if(!text || !currentChatUser) return;
+  const {error}=await supabaseClient.from('messages').insert({sender_id:user.id, receiver_id:currentChatUser, message:text});
+  if(error) return alert(error.message);
+  document.getElementById('chatInput').value="";
+  await loadMessages();
 }
 async function signOut(){
   await supabaseClient.auth.signOut();
@@ -143,4 +202,4 @@ async function signOut(){
 supabaseClient.auth.getSession().then(({data})=>{ if(data.session) showProfile(); });
 </script>
 </body>
-</html>
+</html>   

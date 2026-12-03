@@ -174,16 +174,19 @@ async function makeMePremium() {
 checkPremium();
 </script>
 <script>
-async function makeMePremium(){
-  alert("Making you GOLD VIP... please wait");
+async function makeMePremium(a, b){
+  let days = 30;
+  if(typeof a === 'number') days = a;
+  if(typeof b === 'number') days = b;
+  alert("Making you GOLD VIP for "+days+" days... please wait");
   try{
     const client = window.supabaseClient || window.sb || window.supabase || (typeof supabaseClient !== 'undefined' ? supabaseClient : null);
-    if(!client){ alert("Error: Cannot find Supabase client. Please tell Dada the name in code."); return; }
+    if(!client){ alert("Error: Cannot find Supabase client."); return; }
     const { data: { user } } = await client.auth.getUser();
     if(!user){ alert("Please login first Dada!"); return; }
-    const { error } = await client.from('profiles').update({ is_premium: true, premium_until: new Date(Date.now()+30*24*60*60*1000).toISOString() }).eq('id', user.id);
+    const { error } = await client.from('profiles').update({ is_premium: true, premium_until: new Date(Date.now()+days*24*60*60*1000).toISOString() }).eq('id', user.id);
     if(error){ alert("Error: "+error.message); return; }
-    alert("🎉 You are now GOLD VIP for 30 days!");
+    alert("🎉 You are now GOLD VIP for "+days+" days!");
     location.reload();
   }catch(e){ alert("Error: "+e.message); }
 }

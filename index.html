@@ -1,4 +1,4 @@
-    <!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -6,7 +6,7 @@
 <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:linear-gradient(180deg,#ff4d6d,#ff8fa3);margin:0;min-height:100vh}
+body{font-family:Arial,sans-serif;background:linear-gradient(180deg,#ff4d6d,#ff8fa3);margin:0;min-height:100vh;padding-bottom:80px}
 .top{color:#fff;text-align:center;padding:20px 10px 5px}
 .card{background:#fff;padding:20px;border-radius:22px;max-width:400px;margin:18px auto;box-shadow:0 10px 30px rgba(0,0,0,.2)}
 input,select,textarea{width:100%;padding:13px;margin:8px 0;border:1.5px solid #ffe0e6;border-radius:14px;background:#fff5f7;font-size:15px}
@@ -27,6 +27,13 @@ button{width:100%;padding:14px;background:linear-gradient(90deg,#ff4d6d,#ff758f)
 .badge{background:#4caf50;color:#fff;padding:3px 8px;border-radius:20px;font-size:12px}
 .photoBox{border:2px dashed #ffb3c1;border-radius:14px;padding:10px;margin:8px 0;text-align:center;background:#fff5f7}
 .photoBox img{width:100%;height:160px;object-fit:cover;border-radius:10px;display:none}
+/* MENU - NEW */
+.bottomNav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;box-shadow:0 -4px 20px rgba(0,0,0,.15);padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:999}
+.navBtn{flex:1;background:none;border:none;color:#999;font-size:12px;font-weight:bold;padding:6px 2px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;margin:0}
+.navBtn span{font-size:22px}
+.navBtn.active{color:#ff4d6d}
+.dot{position:absolute;top:4px;right:22%;background:red;color:#fff;font-size:10px;width:16px;height:16px;border-radius:50%;display:none;align-items:center;justify-content:center}
+.navWrap{position:relative;flex:1;display:flex}
 </style>
 </head>
 <body>
@@ -82,16 +89,34 @@ button{width:100%;padding:14px;background:linear-gradient(90deg,#ff4d6d,#ff758f)
 <div id="listCard" class="card hidden"><h2>💘 People</h2><div id="profilesList"></div></div>
 <div id="chatCard" class="card hidden"><h2 id="chatTitle">Chat</h2><div id="chatMessages" class="chatBox"></div><input id="chatInput" placeholder="Type message..."><button onclick="sendMessage()">Send 💬</button><button onclick="closeChat()" style="background:#eee;color:#333">Close Chat</button></div>
 
+<!-- BOTTOM MENU - NEW -->
+<div id="bottomNav" class="bottomNav hidden">
+  <div class="navWrap"><button class="navBtn active" id="navDiscovery" onclick="goMenu('discovery')"><span>🔍</span>Discovery</button></div>
+  <div class="navWrap"><button class="navBtn" id="navLikes" onclick="goMenu('likes')"><span>❤️</span>Who Liked Me<div class="dot" id="dotLikes">!</div></button></div>
+  <div class="navWrap"><button class="navBtn" id="navMessages" onclick="goMenu('messages')"><span>💬</span>Messages<div class="dot" id="dotMsg">!</div></button></div>
+  <div class="navWrap"><button class="navBtn" id="navProfile" onclick="goMenu('profile')"><span>👤</span>Profile</button></div>
+</div>
+
 <script>
 var SUPABASE_URL="https://clbjynrmnweokavltyvo.supabase.co";
 var SUPABASE_KEY="sb_publishable_PCjjrxAw0z2P-sihiKH04A_QHgdnP4H";
 var supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 var currentChatUser=null;
 function togglePassword(){var p=document.getElementById('password');p.type=p.type==='password'?'text':'password';}
+// MENU FUNCTIONS - NEW
+function setActiveNav(id){['navDiscovery','navLikes','navMessages','navProfile'].forEach(function(n){document.getElementById(n).classList.remove('active')});document.getElementById(id).classList.add('active')}
+function goMenu(where){
+  if(where==='discovery'){setActiveNav('navDiscovery');document.getElementById('profileCard').classList.add('hidden');document.getElementById('chatCard').classList.add('hidden');loadProfiles();}
+  if(where==='likes'){setActiveNav('navLikes');document.getElementById('profileCard').classList.add('hidden');document.getElementById('chatCard').classList.add('hidden');document.getElementById('dotLikes').style.display='none';loadMyLikes();}
+  if(where==='messages'){setActiveNav('navMessages');document.getElementById('profileCard').classList.add('hidden');document.getElementById('dotMsg').style.display='none';if(currentChatUser){document.getElementById('chatCard').classList.remove('hidden')}else{loadProfiles();alert("Your chats show when you open a Chat from Discovery or Who Liked Me 💬");}}
+  if(where==='profile'){setActiveNav('navProfile');document.getElementById('listCard').classList.add('hidden');document.getElementById('chatCard').classList.add('hidden');document.getElementById('profileCard').classList.remove('hidden');loadMyProfile();}
+}
+function showMenu(){document.getElementById('bottomNav').classList.remove('hidden')}
+function hideMenu(){document.getElementById('bottomNav').classList.add('hidden')}
 async function signUp(){var e=document.getElementById('email').value.trim();var p=document.getElementById('password').value;if(!e||!p) return alert("Type email + password");if(p.length<6) return alert("Password must be 6+ characters");var r=await supabaseClient.auth.signUp({email:e,password:p});if(r.error) return alert(r.error.message);document.getElementById('authMsg').innerText="Account created! Now fill your profile.";alert("Account created! Now fill your profile ❤️");showProfile();}
 async function signIn(){var e=document.getElementById('email').value.trim();var p=document.getElementById('password').value;if(!e||!p) return alert("Type email + password");var r=await supabaseClient.auth.signInWithPassword({email:e,password:p});if(r.error) return alert(r.error.message);alert("Welcome back Dada! ❤️");showProfile();await loadMyProfile();}
 async function forgotPassword(){var e=document.getElementById('email').value.trim();if(!e) return alert("Type your email first, then press Forgot Password");var r=await supabaseClient.auth.resetPasswordForEmail(e,{redirectTo:window.location.href});alert(r.error?r.error.message:"Reset link sent to "+e+"! Check your email / spam.");}
-function showProfile(){document.getElementById('authCard').classList.add('hidden');document.getElementById('profileCard').classList.remove('hidden');}
+function showProfile(){document.getElementById('authCard').classList.add('hidden');document.getElementById('profileCard').classList.remove('hidden');showMenu();}
 function showBadge(isVerified){document.getElementById('myBadge').innerHTML=isVerified?'<span class="badge">✅ Verified</span>':'<span class="badge" style="background:#ff9800">⏳ Not Verified - Add Photo</span>';}
 async function loadMyProfile(){
   var u=(await supabaseClient.auth.getUser()).data.user; if(!u) return;
@@ -159,4 +184,4 @@ async function deleteMyAccount(){if(!confirm("Are you sure? This will delete you
 supabaseClient.auth.getSession().then(function(s){if(s.data.session){showProfile();loadMyProfile();}});
 </script>
 </body>
-</html>
+</html>         

@@ -129,5 +129,27 @@ async function signOut(){await supabaseClient.auth.signOut();location.reload();}
 async function deleteMyAccount(){if(!confirm("Delete forever?")) return;var u=(await supabaseClient.auth.getUser()).data.user;await supabaseClient.from('profiles').delete().eq('id',u.id);await supabaseClient.auth.signOut();location.reload();}
 supabaseClient.auth.getSession().then(function(s){if(s.data.session){showProfile();loadMyProfile();updatePremiumUI();checkNotifications();}});
 </script>
+<!-- INSTALL BUTTON -->
+<div id="installBox" style="display:none; text-align:center; margin:10px;">
+  <button onclick="installApp()" style="background:#111; width:auto; padding:12px 25px; border-radius:30px;">📲 Install Malawi Love App</button>
+</div>
+
+<script>
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  document.getElementById('installBox').style.display = 'block';
+});
+function installApp() {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(() => { deferredPrompt = null; document.getElementById('installBox').style.display = 'none'; });
+  }
+}
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js');
+}
+</script>
 </body>
 </html>                 

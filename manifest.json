@@ -1,8 +1,10 @@
-{
+   {
   "name": "Malawi Love",
   "short_name": "Malawi Love",
   "description": "Find Love in Malawi 🇲🇼",
+  "id": "/Malawi-Love/",
   "start_url": "/Malawi-Love/",
+  "scope": "/Malawi-Love/",
   "display": "standalone",
   "background_color": "#ff4d6d",
   "theme_color": "#ff4d6d",
@@ -11,13 +13,13 @@
       "src": "https://cdn-icons-png.flaticon.com/512/833/833472.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "any maskable"
     },
     {
       "src": "https://cdn-icons-png.flaticon.com/512/833/833472.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "any maskable"
     }
   ]
 }

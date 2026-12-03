@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+     <!DOCTYPE html>
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -27,7 +27,6 @@ button{width:100%;padding:14px;background:linear-gradient(90deg,#ff4d6d,#ff758f)
 .badge{background:#4caf50;color:#fff;padding:3px 8px;border-radius:20px;font-size:12px}
 .photoBox{border:2px dashed #ffb3c1;border-radius:14px;padding:10px;margin:8px 0;text-align:center;background:#fff5f7}
 .photoBox img{width:100%;height:160px;object-fit:cover;border-radius:10px;display:none}
-/* MENU - NEW */
 .bottomNav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;box-shadow:0 -4px 20px rgba(0,0,0,.15);padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:999}
 .navBtn{flex:1;background:none;border:none;color:#999;font-size:12px;font-weight:bold;padding:6px 2px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;margin:0}
 .navBtn span{font-size:22px}
@@ -80,8 +79,6 @@ button{width:100%;padding:14px;background:linear-gradient(90deg,#ff4d6d,#ff758f)
 <div class="photoBox"><img id="photoPreview4"><input type="file" id="photoFile4" accept="image/*" onchange="previewPhoto('photoFile4','photoPreview4')"><button onclick="uploadPhoto('photoFile4','photo_url4')" style="background:#ff9800">Upload Photo 4</button><input id="photo_url4" placeholder="Photo 4 URL"></div>
 
 <button onclick="saveProfile()">Save Profile ❤️</button>
-<button onclick="loadProfiles()" style="background:#111">💘 See People</button>
-<button onclick="loadMyLikes()" style="background:#9c27b0">❤️ Who Liked Me</button>
 <button onclick="signOut()" style="background:#eee;color:#333">Logout</button>
 <button onclick="deleteMyAccount()" style="background:#fff;color:red;border:2px solid red">Delete My Account</button>
 </div>
@@ -89,7 +86,6 @@ button{width:100%;padding:14px;background:linear-gradient(90deg,#ff4d6d,#ff758f)
 <div id="listCard" class="card hidden"><h2>💘 People</h2><div id="profilesList"></div></div>
 <div id="chatCard" class="card hidden"><h2 id="chatTitle">Chat</h2><div id="chatMessages" class="chatBox"></div><input id="chatInput" placeholder="Type message..."><button onclick="sendMessage()">Send 💬</button><button onclick="closeChat()" style="background:#eee;color:#333">Close Chat</button></div>
 
-<!-- BOTTOM MENU - NEW -->
 <div id="bottomNav" class="bottomNav hidden">
   <div class="navWrap"><button class="navBtn active" id="navDiscovery" onclick="goMenu('discovery')"><span>🔍</span>Discovery</button></div>
   <div class="navWrap"><button class="navBtn" id="navLikes" onclick="goMenu('likes')"><span>❤️</span>Who Liked Me<div class="dot" id="dotLikes">!</div></button></div>
@@ -103,7 +99,6 @@ var SUPABASE_KEY="sb_publishable_PCjjrxAw0z2P-sihiKH04A_QHgdnP4H";
 var supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 var currentChatUser=null;
 function togglePassword(){var p=document.getElementById('password');p.type=p.type==='password'?'text':'password';}
-// MENU FUNCTIONS - NEW
 function setActiveNav(id){['navDiscovery','navLikes','navMessages','navProfile'].forEach(function(n){document.getElementById(n).classList.remove('active')});document.getElementById(id).classList.add('active')}
 function goMenu(where){
   if(where==='discovery'){setActiveNav('navDiscovery');document.getElementById('profileCard').classList.add('hidden');document.getElementById('chatCard').classList.add('hidden');loadProfiles();}
@@ -184,4 +179,4 @@ async function deleteMyAccount(){if(!confirm("Are you sure? This will delete you
 supabaseClient.auth.getSession().then(function(s){if(s.data.session){showProfile();loadMyProfile();}});
 </script>
 </body>
-</html>         
+</html>  

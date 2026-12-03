@@ -1,4 +1,4 @@
-     <!DOCTYPE html>
+    <!DOCTYPE html>
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -33,6 +33,8 @@ button{width:100%;padding:14px;background:linear-gradient(90deg,#ff4d6d,#ff758f)
 .navBtn.active{color:#ff4d6d}
 .dot{position:absolute;top:4px;right:22%;background:red;color:#fff;font-size:10px;width:16px;height:16px;border-radius:50%;display:none;align-items:center;justify-content:center}
 .navWrap{position:relative;flex:1;display:flex}
+.chatRow{display:flex;align-items:center;gap:10px;padding:10px;border-bottom:1px solid #ffe0e6;cursor:pointer}
+.chatRow img{width:55px;height:55px;border-radius:50%;object-fit:cover}
 </style>
 </head>
 <body>
@@ -65,19 +67,14 @@ button{width:100%;padding:14px;background:linear-gradient(90deg,#ff4d6d,#ff758f)
 <select id="relationship_type"><option value="">Relationship Type</option><option>Serious</option><option>Friendship</option><option>Marriage</option></select>
 <textarea id="bio" placeholder="About Me... Who are you?"></textarea>
 <textarea id="looking_for_text" placeholder="What are you looking for? E.g. Serious, kind partner in Lilongwe"></textarea>
-
 <p><b>📸 Main Photo * - Your Best Photo</b></p>
 <div class="photoBox"><img id="photoPreview"><input type="file" id="photoFile" accept="image/*" onchange="previewPhoto('photoFile','photoPreview')"><button onclick="uploadPhoto('photoFile','photo_url')" style="background:#ff9800">Upload Main Photo</button><input id="photo_url" placeholder="Main Photo URL - auto filled"></div>
-
 <p><b>📸 Extra Photo 2</b></p>
 <div class="photoBox"><img id="photoPreview2"><input type="file" id="photoFile2" accept="image/*" onchange="previewPhoto('photoFile2','photoPreview2')"><button onclick="uploadPhoto('photoFile2','photo_url2')" style="background:#ff9800">Upload Photo 2</button><input id="photo_url2" placeholder="Photo 2 URL"></div>
-
 <p><b>📸 Extra Photo 3</b></p>
 <div class="photoBox"><img id="photoPreview3"><input type="file" id="photoFile3" accept="image/*" onchange="previewPhoto('photoFile3','photoPreview3')"><button onclick="uploadPhoto('photoFile3','photo_url3')" style="background:#ff9800">Upload Photo 3</button><input id="photo_url3" placeholder="Photo 3 URL"></div>
-
 <p><b>📸 Extra Photo 4</b></p>
 <div class="photoBox"><img id="photoPreview4"><input type="file" id="photoFile4" accept="image/*" onchange="previewPhoto('photoFile4','photoPreview4')"><button onclick="uploadPhoto('photoFile4','photo_url4')" style="background:#ff9800">Upload Photo 4</button><input id="photo_url4" placeholder="Photo 4 URL"></div>
-
 <button onclick="saveProfile()">Save Profile ❤️</button>
 <button onclick="signOut()" style="background:#eee;color:#333">Logout</button>
 <button onclick="deleteMyAccount()" style="background:#fff;color:red;border:2px solid red">Delete My Account</button>
@@ -103,11 +100,25 @@ function setActiveNav(id){['navDiscovery','navLikes','navMessages','navProfile']
 function goMenu(where){
   if(where==='discovery'){setActiveNav('navDiscovery');document.getElementById('profileCard').classList.add('hidden');document.getElementById('chatCard').classList.add('hidden');loadProfiles();}
   if(where==='likes'){setActiveNav('navLikes');document.getElementById('profileCard').classList.add('hidden');document.getElementById('chatCard').classList.add('hidden');document.getElementById('dotLikes').style.display='none';loadMyLikes();}
-  if(where==='messages'){setActiveNav('navMessages');document.getElementById('profileCard').classList.add('hidden');document.getElementById('dotMsg').style.display='none';if(currentChatUser){document.getElementById('chatCard').classList.remove('hidden')}else{loadProfiles();alert("Your chats show when you open a Chat from Discovery or Who Liked Me 💬");}}
+  if(where==='messages'){setActiveNav('navMessages');document.getElementById('profileCard').classList.add('hidden');document.getElementById('chatCard').classList.add('hidden');document.getElementById('dotMsg').style.display='none';loadConversations();}
   if(where==='profile'){setActiveNav('navProfile');document.getElementById('listCard').classList.add('hidden');document.getElementById('chatCard').classList.add('hidden');document.getElementById('profileCard').classList.remove('hidden');loadMyProfile();}
 }
 function showMenu(){document.getElementById('bottomNav').classList.remove('hidden')}
 function hideMenu(){document.getElementById('bottomNav').classList.add('hidden')}
+async function loadConversations(){
+  var u=(await supabaseClient.auth.getUser()).data.user; if(!u) return;
+  var msgs=(await supabaseClient.from('messages').select('*').or('sender_id.eq.'+u.id+',receiver_id.eq.'+u.id).order('created_at',{ascending:false})).data||[];
+  document.getElementById('listCard').classList.remove('hidden');
+  if(!msgs.length){document.getElementById('profilesList').innerHTML="<h3>💬 Your Chats</h3><p>No chats yet.<br>Go to Discovery and press Chat on someone you like ❤️</p>";return;}
+  var ids=[]; msgs.forEach(function(m){var other=m.sender_id===u.id?m.receiver_id:m.sender_id; if(ids.indexOf(other)===-1) ids.push(other);});
+  var profs=(await supabaseClient.from('profiles').select('*').in('id',ids)).data||[];
+  var map={}; profs.forEach(function(p){map[p.id]=p});
+  document.getElementById('profilesList').innerHTML="<h3>💬 Your Chats</h3>"+ids.map(function(id){
+    var p=map[id]; if(!p) return '';
+    var last=msgs.find(function(m){return m.sender_id===id||m.receiver_id===id});
+    return '<div class="chatRow" onclick="openChat(\''+p.id+'\',\''+p.full_name+'\')"><img src="'+(p.photo_url||'https://via.placeholder.com/100')+'"><div style="flex:1"><b>'+p.full_name+', '+p.age+'</b><br><span style="font-size:13px;color:#888">'+(last?last.message.substring(0,40):'')+'</span></div><span>💬</span></div>';
+  }).join('');
+}
 async function signUp(){var e=document.getElementById('email').value.trim();var p=document.getElementById('password').value;if(!e||!p) return alert("Type email + password");if(p.length<6) return alert("Password must be 6+ characters");var r=await supabaseClient.auth.signUp({email:e,password:p});if(r.error) return alert(r.error.message);document.getElementById('authMsg').innerText="Account created! Now fill your profile.";alert("Account created! Now fill your profile ❤️");showProfile();}
 async function signIn(){var e=document.getElementById('email').value.trim();var p=document.getElementById('password').value;if(!e||!p) return alert("Type email + password");var r=await supabaseClient.auth.signInWithPassword({email:e,password:p});if(r.error) return alert(r.error.message);alert("Welcome back Dada! ❤️");showProfile();await loadMyProfile();}
 async function forgotPassword(){var e=document.getElementById('email').value.trim();if(!e) return alert("Type your email first, then press Forgot Password");var r=await supabaseClient.auth.resetPasswordForEmail(e,{redirectTo:window.location.href});alert(r.error?r.error.message:"Reset link sent to "+e+"! Check your email / spam.");}
@@ -179,4 +190,4 @@ async function deleteMyAccount(){if(!confirm("Are you sure? This will delete you
 supabaseClient.auth.getSession().then(function(s){if(s.data.session){showProfile();loadMyProfile();}});
 </script>
 </body>
-</html>  
+</html> 

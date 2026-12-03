@@ -173,12 +173,15 @@ async function makeMePremium() {
 }
 checkPremium();
 </script>
-<script>
+ <script>
 async function makeMePremium(a, b){
+  let plan = (typeof selectedPlan !== 'undefined' ? selectedPlan : 'monthly');
   let days = 30;
-  if(typeof a === 'number') days = a;
-  if(typeof b === 'number') days = b;
-  alert("Making you GOLD VIP for "+days+" days... please wait");
+  if(plan === 'weekly') days = 7;
+  if(plan === 'monthly') days = 30;
+  if(plan === '3months') days = 90;
+  if(plan === '3Months') days = 90;
+  alert("Making you GOLD VIP for "+days+" days ("+plan+")... please wait");
   try{
     const client = window.supabaseClient || window.sb || window.supabase || (typeof supabaseClient !== 'undefined' ? supabaseClient : null);
     if(!client){ alert("Error: Cannot find Supabase client."); return; }
@@ -190,6 +193,6 @@ async function makeMePremium(a, b){
     location.reload();
   }catch(e){ alert("Error: "+e.message); }
 }
-</script>
+</script> 
 </body>
 </html>                 

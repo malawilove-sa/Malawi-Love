@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+      <!DOCTYPE html>
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -33,23 +33,23 @@ button{width:100%;padding:14px;background:linear-gradient(90deg,#ff4d6d,#ff758f)
 
 <div id="profileCard" class="card hidden">
 <h2 style="margin:0">Your Profile ❤️ <span id="myBadge"></span> <span id="myPremiumBadge"></span></h2>
-<!-- PREMIUM MALAWI - 3 PLANS -->
 <div id="premiumBox" class="premiumBox">
 <h3 style="margin:0">💎 PREMIUM - MALAWI 🇲🇼</h3>
 <p id="premiumText" class="small">See Who Liked You + Premium Badge!</p>
 <p style="margin:8px 0 0"><b>Choose Your Plan:</b></p>
-<button class="planBtn" id="planWeekly" onclick="selectPlan('weekly','MK 2,500','Weekly',this)">📅 Weekly - <b>MK 2,500</b></button>
-<button class="planBtn selected" id="planMonthly" onclick="selectPlan('monthly','MK 5,000','Monthly',this)">📅 Monthly - <b>MK 5,000</b> ⭐ Popular</button>
-<button class="planBtn" id="plan3months" onclick="selectPlan('3months','MK 10,000','3 Months',this)">📅 3 Months - <b>MK 10,000</b> 🔥 BEST DEAL - Save MK 5,000!</button>
+<button class="planBtn" onclick="selectPlan('weekly','MK 2,500','Weekly',this)">📅 Weekly - <b>MK 2,500</b></button>
+<button class="planBtn selected" onclick="selectPlan('monthly','MK 5,000','Monthly',this)">📅 Monthly - <b>MK 5,000</b> ⭐ Popular</button>
+<button class="planBtn" onclick="selectPlan('3months','MK 10,000','3 Months',this)">📅 3 Months - <b>MK 10,000</b> 🔥 BEST DEAL</button>
 <div class="payBox">
 <p style="margin:0"><b>Pay <span id="payAmount">MK 5,000</span> to:</b></p>
 <p style="margin:8px 0 2px"><b>TNM Mpamba:</b></p><p style="margin:0;font-size:18px;font-weight:bold">📱 0886702139</p><p style="margin:0">Name: Whosayn Twaha</p>
 <button onclick="copyNum('0886702139')" style="background:#fff;color:#111;border:2px solid #eee;padding:8px;font-size:13px">📋 Copy Mpamba</button>
 <p style="margin:10px 0 2px"><b>Airtel Money:</b></p><p style="margin:0;font-size:18px;font-weight:bold">📱 0982113701</p><p style="margin:0">Name: Whosayn Twaha</p>
 <button onclick="copyNum('0982113701')" style="background:#fff;color:#111;border:2px solid #eee;padding:8px;font-size:13px">📋 Copy Airtel</button>
-<p style="margin:10px 0 0;font-size:13px">1. Send money to one number<br>2. Press "I Have Paid" below<br>3. Dada will approve you</p>
+<p style="margin:10px 0 0;font-size:13px">1. Send money to one number<br>2. Press one button below<br>3. Dada will approve you in Supabase</p>
 </div>
-<button id="premiumBtn" onclick="goPremium()" style="background:linear-gradient(90deg,#FFD700,#FFA500);color:#111">💎 I Have Paid - Activate Premium</button>
+<button onclick="goPremium('MPAMBA')" style="background:linear-gradient(90deg,#FFD700,#FFA500);color:#111">💎 I Paid via Mpamba - Activate</button>
+<button onclick="goPremium('AIRTEL')" style="background:#111">💎 I Paid via Airtel - Activate</button>
 <button onclick="cancelPremium()" style="background:#fff;color:#888;border:1px solid #eee;font-size:12px;padding:8px">Cancel Premium (Test)</button>
 <p class="small">South Africa payment coming tomorrow 🇿🇦</p>
 </div>
@@ -77,8 +77,20 @@ function setActiveNav(id){['navDiscovery','navLikes','navMessages','navProfile']
 function goMenu(where){if(where==='discovery'){setActiveNav('navDiscovery');document.getElementById('profileCard').classList.add('hidden');document.getElementById('chatCard').classList.add('hidden');document.getElementById('filterBox').style.display='block';document.getElementById('listTitle').innerText='💘 People';loadProfiles();}if(where==='likes'){setActiveNav('navLikes');document.getElementById('profileCard').classList.add('hidden');document.getElementById('chatCard').classList.add('hidden');document.getElementById('dotLikes').style.display='none';document.getElementById('filterBox').style.display='none';document.getElementById('listTitle').innerText='❤️ Who Liked You';loadMyLikes();}if(where==='messages'){setActiveNav('navMessages');document.getElementById('profileCard').classList.add('hidden');document.getElementById('chatCard').classList.add('hidden');document.getElementById('dotMsg').style.display='none';document.getElementById('filterBox').style.display='none';document.getElementById('listTitle').innerText='💬 Your Chats';loadConversations();}if(where==='profile'){setActiveNav('navProfile');document.getElementById('listCard').classList.add('hidden');document.getElementById('chatCard').classList.add('hidden');document.getElementById('profileCard').classList.remove('hidden');loadMyProfile();updatePremiumUI();}}
 function showMenu(){document.getElementById('bottomNav').classList.remove('hidden')}
 function isPremium(){return localStorage.getItem('isPremium')==='yes';}
-function updatePremiumUI(){if(isPremium()){document.getElementById('premiumText').innerText='✅ You are PREMIUM! Plan: '+localStorage.getItem('premiumPlanName');document.getElementById('premiumBtn').innerText='💎 You Are Premium!';document.getElementById('myPremiumBadge').innerHTML='<span class="badgeGold">💎 PREMIUM</span>';}else{document.getElementById('premiumText').innerText='See Who Liked You + Premium Badge!';document.getElementById('premiumBtn').innerText='💎 I Have Paid - Activate Premium';document.getElementById('myPremiumBadge').innerHTML='';}}
-function goPremium(){if(isPremium()) return alert("Already Premium!");var method=prompt("Which did you pay with? Type MPAMBA or AIRTEL\n\nPlan: "+selectedPlanName+" - "+selectedAmount+"\nMpamba: 0886702139\nAirtel: 0982113701\nName: Whosayn Twaha");if(!method) return;if(!confirm("Did you send "+selectedAmount+" ("+selectedPlanName+") to "+method+"? Press OK to activate.")) return;localStorage.setItem('isPremium','yes');localStorage.setItem('premiumPlanName',selectedPlanName+' - '+selectedAmount);updatePremiumUI();showToast("🎉 Premium Activated! 💎");alert("🎉 Thank you! Premium Activated!\nPlan: "+selectedPlanName+" - "+selectedAmount+"\nPaid via: "+method+"\nDada will check payment.");}
+function updatePremiumUI(){if(isPremium()){document.getElementById('premiumText').innerText='✅ You are PREMIUM! Plan: '+localStorage.getItem('premiumPlanName');document.getElementById('myPremiumBadge').innerHTML='<span class="badgeGold">💎 PREMIUM</span>';}else{document.getElementById('premiumText').innerText='See Who Liked You + Premium Badge!';document.getElementById('myPremiumBadge').innerHTML='';}}
+// *** SUPABASE PAYMENT - FIXED - NO TYPING ***
+async function goPremium(method){
+  if(isPremium()) return alert("Already Premium!");
+  if(!method) method="MPAMBA";
+  if(!confirm("Did you send "+selectedAmount+" ("+selectedPlanName+") to "+method+"?\n\nMpamba: 0886702139\nAirtel: 0982113701\nName: Whosayn Twaha\n\nPress OK to save payment to Supabase.")) return;
+  var u=(await supabaseClient.auth.getUser()).data.user;
+  var myName = document.getElementById('full_name').value || "Unknown";
+  var r = await supabaseClient.from('payments').insert({user_id: u ? u.id : null, user_name: myName, plan: selectedPlanName, amount: selectedAmount, method: method, status: 'pending'});
+  if(r.error){ alert("Supabase Error: "+r.error.message); return; }
+  localStorage.setItem('isPremium','yes'); localStorage.setItem('premiumPlanName',selectedPlanName+' - '+selectedAmount);
+  updatePremiumUI(); showToast("🎉 Payment Saved to Supabase! 💎");
+  alert("🎉 Thank you! Payment SAVED to Supabase!\nPlan: "+selectedPlanName+" - "+selectedAmount+"\nPaid via: "+method+"\nStatus: PENDING - Dada will check and approve.");
+}
 function cancelPremium(){localStorage.removeItem('isPremium');updatePremiumUI();alert("Cancelled (Test)");}
 function isVerified(){return localStorage.getItem('isVerified')==='yes';}
 async function uploadVerifyPhoto(){var f=document.getElementById('verifyFile').files[0];if(!f) return alert('Pick selfie');var fn='verify_'+Date.now()+'_'+f.name.replace(/\s/g,'_');var r=await supabaseClient.storage.from('photos').upload(fn,f);if(r.error) return alert(r.error.message);var u=supabaseClient.storage.from('photos').getPublicUrl(fn);document.getElementById('verify_url').value=u.data.publicUrl;alert("Selfie uploaded!");}
@@ -105,7 +117,7 @@ function renderProfiles(list){document.getElementById('profilesList').innerHTML=
 async function loadProfiles(){var u=(await supabaseClient.auth.getUser()).data.user;var d=(await supabaseClient.from('profiles').select('*').order('created_at',{ascending:false})).data;allProfiles=(d||[]).filter(function(p){return p.id!==u?.id});document.getElementById('listCard').classList.remove('hidden');renderProfiles(allProfiles);}
 function passUser(b){b.closest('.profile').style.display='none';}
 async function likeUser(id,name){var u=(await supabaseClient.auth.getUser()).data.user;var r=await supabaseClient.from('likes').insert({liker_id:u.id,liked_id:id});if(r.error) return alert("Already liked");alert("Liked "+name);}
-async function loadMyLikes(){if(!isPremium()){document.getElementById('listCard').classList.remove('hidden');document.getElementById('profilesList').innerHTML='<div class="premiumBox"><h2>💎 PREMIUM ONLY</h2><p>Someone liked you!</p><div style="font-size:60px;filter:blur(8px)">😍😍😍</div><p><b>Weekly MK 2,500<br>Monthly MK 5,000<br>3 Months MK 10,000</b><br>Mpamba: 0886702139<br>Airtel: 0982113701<br>Name: Whosayn Twaha</p><button onclick="goPremium()" style="background:linear-gradient(90deg,#FFD700,#FFA500);color:#111">💎 I Have Paid - Unlock</button></div>';return;}var u=(await supabaseClient.auth.getUser()).data.user;var likes=(await supabaseClient.from('likes').select('*').eq('liked_id',u.id)).data;if(!likes||!likes.length){document.getElementById('listCard').classList.remove('hidden');document.getElementById('profilesList').innerHTML="<p>No likes yet</p>";return;}var ids=likes.map(function(l){return l.liker_id});var profs=(await supabaseClient.from('profiles').select('*').in('id',ids)).data;document.getElementById('listCard').classList.remove('hidden');document.getElementById('profilesList').innerHTML="<h3>❤️ Who Liked You</h3>"+(profs||[]).map(function(p){return '<div class="profile">'+(p.photo_url?'<img src="'+p.photo_url+'">':'')+'<div class="profile-info"><h3>'+p.full_name+', '+p.age+'</h3></div><div style="padding:0 14px 14px"><button onclick="openChat(\''+p.id+'\',\''+p.full_name+'\')" style="background:#111">💬 Chat</button></div></div>';}).join('');}
+async function loadMyLikes(){if(!isPremium()){document.getElementById('listCard').classList.remove('hidden');document.getElementById('profilesList').innerHTML='<div class="premiumBox"><h2>💎 PREMIUM ONLY</h2><p>Someone liked you!</p><div style="font-size:60px;filter:blur(8px)">😍😍😍</div><p><b>Weekly MK 2,500<br>Monthly MK 5,000<br>3 Months MK 10,000</b><br>Mpamba: 0886702139<br>Airtel: 0982113701<br>Name: Whosayn Twaha</p><button onclick="goPremium(\'MPAMBA\')" style="background:linear-gradient(90deg,#FFD700,#FFA500);color:#111">💎 I Paid via Mpamba - Unlock</button><button onclick="goPremium(\'AIRTEL\')" style="background:#111">💎 I Paid via Airtel - Unlock</button></div>';return;}var u=(await supabaseClient.auth.getUser()).data.user;var likes=(await supabaseClient.from('likes').select('*').eq('liked_id',u.id)).data;if(!likes||!likes.length){document.getElementById('listCard').classList.remove('hidden');document.getElementById('profilesList').innerHTML="<p>No likes yet</p>";return;}var ids=likes.map(function(l){return l.liker_id});var profs=(await supabaseClient.from('profiles').select('*').in('id',ids)).data;document.getElementById('listCard').classList.remove('hidden');document.getElementById('profilesList').innerHTML="<h3>❤️ Who Liked You</h3>"+(profs||[]).map(function(p){return '<div class="profile">'+(p.photo_url?'<img src="'+p.photo_url+'">':'')+'<div class="profile-info"><h3>'+p.full_name+', '+p.age+'</h3></div><div style="padding:0 14px 14px"><button onclick="openChat(\''+p.id+'\',\''+p.full_name+'\')" style="background:#111">💬 Chat</button></div></div>';}).join('');}
 async function openChat(id,name){currentChatUser=id;document.getElementById('chatTitle').innerText="Chat with "+name;document.getElementById('chatCard').classList.remove('hidden');await loadMessages();}
 function closeChat(){document.getElementById('chatCard').classList.add('hidden');currentChatUser=null;}
 async function loadMessages(){var u=(await supabaseClient.auth.getUser()).data.user;var d=(await supabaseClient.from('messages').select('*').or('and(sender_id.eq.'+u.id+',receiver_id.eq.'+currentChatUser+'),and(sender_id.eq.'+currentChatUser+',receiver_id.eq.'+u.id+')').order('created_at',{ascending:true})).data;document.getElementById('chatMessages').innerHTML=(d||[]).map(function(m){return '<div class="msg '+(m.sender_id===u.id?'mine':'theirs')+'">'+m.message+'</div>';}).join('')||"No messages";}
@@ -115,4 +127,4 @@ async function deleteMyAccount(){if(!confirm("Delete forever?")) return;var u=(a
 supabaseClient.auth.getSession().then(function(s){if(s.data.session){showProfile();loadMyProfile();updatePremiumUI();checkNotifications();}});
 </script>
 </body>
-</html>       
+</html>                 

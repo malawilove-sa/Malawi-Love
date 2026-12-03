@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html><head><meta name="viewport" content="width=device-width, initial-scale=1"><title>Admin - Malawi Love</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head><body style="font-family:sans-serif; padding:15px; background:#fff8e1;">
+<h2>👑 ADMIN - Pending Payments</h2>
+<button onclick="loadPending()" style="padding:10px 20px; background:#ff4081; color:white; border:none; border-radius:8px;">🔄 Refresh</button>
+<div id="list" style="margin-top:15px;">Loading...</div>
+<script>
+const supabaseClient = supabase.createClient("https://clbjynrmnweokavltyvo.supabase.co", "sb_publishable_PCjjrxAw0z2P-sihiKH04A_QHgdnP4H");
+async function loadPending(){
+  const {data, error} = await supabaseClient.from('payments').select('*').eq('status','pending').order('created_at',{ascending:false});
+  if(error){ document.getElementById('list').innerHTML = 'Error: '+error.message; return; }
+  if(!data || data.length==0){ document.getElementById('list').innerHTML = 'No pending payments 🎉'; return; }
+  let html='';
+  data.forEach(p=>{
+    html+=`<div style="background:white; padding:12px; margin:10px 0; border-radius:10px; border:1px solid #ddd;">
+    <b>${p.user_name||'User'}</b><br>${p.plan} - MK ${p.amount} - ${p.method}<br><small>${p.created_at}</small><br>
+    <button onclick="approvePayment('${p.id}')" style="background:green; color:white; padding:10px 18px; border:none; border-radius:8px; margin-top:8px;">✅ APPROVE</button>
+    </div>`;
+  });
+  document.getElementById('list').innerHTML=html;
+}
+async function approvePayment(id){
+  const {error}=await supabaseClient.from('payments').update({status:'approved'}).eq('id',id);
+  if(error){ alert(error.message); return; }
+  alert('✅ Approved! Payment is now approved!');
+  loadPending();
+}
+loadPending();
+</script></body></html>

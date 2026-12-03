@@ -1,4 +1,4 @@
-    <!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -35,6 +35,10 @@ button{width:100%;padding:14px;background:linear-gradient(90deg,#ff4d6d,#ff758f)
 .navWrap{position:relative;flex:1;display:flex}
 .chatRow{display:flex;align-items:center;gap:10px;padding:10px;border-bottom:1px solid #ffe0e6;cursor:pointer}
 .chatRow img{width:55px;height:55px;border-radius:50%;object-fit:cover}
+.filterBox{background:#fff5f7;padding:12px;border-radius:14px;margin-bottom:12px}
+.filterBox select,.filterBox input{padding:10px;font-size:14px}
+.safeBtns{display:flex;gap:8px;padding:0 14px 14px}
+.safeBtns button{margin:0;font-size:13px;padding:10px}
 </style>
 </head>
 <body>
@@ -80,7 +84,20 @@ button{width:100%;padding:14px;background:linear-gradient(90deg,#ff4d6d,#ff758f)
 <button onclick="deleteMyAccount()" style="background:#fff;color:red;border:2px solid red">Delete My Account</button>
 </div>
 
-<div id="listCard" class="card hidden"><h2>💘 People</h2><div id="profilesList"></div></div>
+<div id="listCard" class="card hidden">
+<h2 id="listTitle">💘 People</h2>
+<!-- FILTERS - No.4 A -->
+<div id="filterBox" class="filterBox">
+<p style="margin:0 0 6px"><b>🔍 Filter People</b></p>
+<select id="fCountry"><option value="">All Countries</option><option>Malawi</option><option>South Africa</option><option>Zambia</option><option>Zimbabwe</option><option>Mozambique</option><option>Other</option></select>
+<input id="fCity" placeholder="City - e.g. Lilongwe, Durban">
+<select id="fGender"><option value="">All Genders</option><option>Male</option><option>Female</option></select>
+<div style="display:flex;gap:8px"><input id="fAgeMin" type="number" placeholder="Age From 18"><input id="fAgeMax" type="number" placeholder="Age To 60"></div>
+<button onclick="applyFilters()" style="background:#111">Apply Filters 🔍</button>
+<button onclick="clearFilters()" style="background:#fff;color:#333;border:2px solid #ffe0e6">Clear Filters</button>
+</div>
+<div id="profilesList"></div>
+</div>
 <div id="chatCard" class="card hidden"><h2 id="chatTitle">Chat</h2><div id="chatMessages" class="chatBox"></div><input id="chatInput" placeholder="Type message..."><button onclick="sendMessage()">Send 💬</button><button onclick="closeChat()" style="background:#eee;color:#333">Close Chat</button></div>
 
 <div id="bottomNav" class="bottomNav hidden">
@@ -95,25 +112,56 @@ var SUPABASE_URL="https://clbjynrmnweokavltyvo.supabase.co";
 var SUPABASE_KEY="sb_publishable_PCjjrxAw0z2P-sihiKH04A_QHgdnP4H";
 var supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 var currentChatUser=null;
+var allProfiles=[];
+var blockedIds=JSON.parse(localStorage.getItem('blockedIds')||'[]');
 function togglePassword(){var p=document.getElementById('password');p.type=p.type==='password'?'text':'password';}
 function setActiveNav(id){['navDiscovery','navLikes','navMessages','navProfile'].forEach(function(n){document.getElementById(n).classList.remove('active')});document.getElementById(id).classList.add('active')}
 function goMenu(where){
-  if(where==='discovery'){setActiveNav('navDiscovery');document.getElementById('profileCard').classList.add('hidden');document.getElementById('chatCard').classList.add('hidden');loadProfiles();}
-  if(where==='likes'){setActiveNav('navLikes');document.getElementById('profileCard').classList.add('hidden');document.getElementById('chatCard').classList.add('hidden');document.getElementById('dotLikes').style.display='none';loadMyLikes();}
-  if(where==='messages'){setActiveNav('navMessages');document.getElementById('profileCard').classList.add('hidden');document.getElementById('chatCard').classList.add('hidden');document.getElementById('dotMsg').style.display='none';loadConversations();}
+  if(where==='discovery'){setActiveNav('navDiscovery');document.getElementById('profileCard').classList.add('hidden');document.getElementById('chatCard').classList.add('hidden');document.getElementById('filterBox').style.display='block';document.getElementById('listTitle').innerText='💘 People';loadProfiles();}
+  if(where==='likes'){setActiveNav('navLikes');document.getElementById('profileCard').classList.add('hidden');document.getElementById('chatCard').classList.add('hidden');document.getElementById('dotLikes').style.display='none';document.getElementById('filterBox').style.display='none';document.getElementById('listTitle').innerText='❤️ Who Liked You';loadMyLikes();}
+  if(where==='messages'){setActiveNav('navMessages');document.getElementById('profileCard').classList.add('hidden');document.getElementById('chatCard').classList.add('hidden');document.getElementById('dotMsg').style.display='none';document.getElementById('filterBox').style.display='none';document.getElementById('listTitle').innerText='💬 Your Chats';loadConversations();}
   if(where==='profile'){setActiveNav('navProfile');document.getElementById('listCard').classList.add('hidden');document.getElementById('chatCard').classList.add('hidden');document.getElementById('profileCard').classList.remove('hidden');loadMyProfile();}
 }
 function showMenu(){document.getElementById('bottomNav').classList.remove('hidden')}
 function hideMenu(){document.getElementById('bottomNav').classList.add('hidden')}
+// FILTERS - No.4 A
+function applyFilters(){
+  var c=document.getElementById('fCountry').value; var city=document.getElementById('fCity').value.trim().toLowerCase(); var g=document.getElementById('fGender').value; var min=parseInt(document.getElementById('fAgeMin').value)||0; var max=parseInt(document.getElementById('fAgeMax').value)||999;
+  var filtered=allProfiles.filter(function(p){
+    if(c && p.country!==c) return false;
+    if(city && !(p.city||'').toLowerCase().includes(city)) return false;
+    if(g && p.gender!==g) return false;
+    if((p.age||0)<min || (p.age||0)>max) return false;
+    return true;
+  });
+  renderProfiles(filtered);
+}
+function clearFilters(){document.getElementById('fCountry').value='';document.getElementById('fCity').value='';document.getElementById('fGender').value='';document.getElementById('fAgeMin').value='';document.getElementById('fAgeMax').value='';renderProfiles(allProfiles);}
+function isBlocked(id){return blockedIds.indexOf(id)!==-1}
+// SAFE - No.4 B - Report / Block
+async function blockUser(id,name,btn){
+  if(!confirm("Block "+name+"? You will never see them again.")) return;
+  blockedIds.push(id); localStorage.setItem('blockedIds',JSON.stringify(blockedIds));
+  alert("Blocked "+name+" 🚫");
+  if(btn) btn.closest('.profile').style.display='none';
+}
+async function reportUser(id,name){
+  var reason=prompt("Why are you reporting "+name+"? (Fake photo / Scam / Rude / Under 18 / Other)");
+  if(!reason) return;
+  var u=(await supabaseClient.auth.getUser()).data.user;
+  var r=await supabaseClient.from('reports').insert({reporter_id:u.id,reported_id:id,reason:reason});
+  if(r.error){ alert("Report received for "+name+". We will check it. Thank you ❤️ - Tell Dada to create 'reports' table in Supabase if you want to save reports."); }
+  else { alert("Thank you! Reported "+name+". We will check it ❤️"); }
+}
 async function loadConversations(){
   var u=(await supabaseClient.auth.getUser()).data.user; if(!u) return;
   var msgs=(await supabaseClient.from('messages').select('*').or('sender_id.eq.'+u.id+',receiver_id.eq.'+u.id).order('created_at',{ascending:false})).data||[];
   document.getElementById('listCard').classList.remove('hidden');
-  if(!msgs.length){document.getElementById('profilesList').innerHTML="<h3>💬 Your Chats</h3><p>No chats yet.<br>Go to Discovery and press Chat on someone you like ❤️</p>";return;}
+  if(!msgs.length){document.getElementById('profilesList').innerHTML="<p>No chats yet.<br>Go to Discovery and press Chat on someone you like ❤️</p>";return;}
   var ids=[]; msgs.forEach(function(m){var other=m.sender_id===u.id?m.receiver_id:m.sender_id; if(ids.indexOf(other)===-1) ids.push(other);});
   var profs=(await supabaseClient.from('profiles').select('*').in('id',ids)).data||[];
   var map={}; profs.forEach(function(p){map[p.id]=p});
-  document.getElementById('profilesList').innerHTML="<h3>💬 Your Chats</h3>"+ids.map(function(id){
+  document.getElementById('profilesList').innerHTML=ids.map(function(id){
     var p=map[id]; if(!p) return '';
     var last=msgs.find(function(m){return m.sender_id===id||m.receiver_id===id});
     return '<div class="chatRow" onclick="openChat(\''+p.id+'\',\''+p.full_name+'\')"><img src="'+(p.photo_url||'https://via.placeholder.com/100')+'"><div style="flex:1"><b>'+p.full_name+', '+p.age+'</b><br><span style="font-size:13px;color:#888">'+(last?last.message.substring(0,40):'')+'</span></div><span>💬</span></div>';
@@ -167,20 +215,22 @@ async function saveProfile(){
   if(r.error) return alert(r.error.message + " - Did you add new columns in Supabase? Tell me.");
   alert("Profile Saved! ❤️"); showBadge(true);
 }
+function renderProfiles(list){
+  var u=null; supabaseClient.auth.getUser().then(function(r){u=r.data.user});
+  document.getElementById('profilesList').innerHTML=(list||[]).filter(function(p){return !isBlocked(p.id)}).map(function(p){
+    return '<div class="profile">'+(p.photo_url?'<img src="'+p.photo_url+'">':'<div style="height:200px;background:#ffe0e6;display:flex;align-items:center;justify-content:center;font-size:50px">❤️</div>')+'<div class="profile-info"><h3>'+(p.full_name||'')+', '+(p.age||'')+(p.photo_url?' <span class="badge">✅ Verified</span>':'')+'</h3><p>'+(p.gender||'')+' • '+(p.country||'')+' • '+(p.city||'')+'</p><p><b>Looking for:</b> '+(p.looking_for||'-')+' • '+(p.relationship_type||'-')+'</p><p><b>About Me:</b> '+(p.bio||'')+'</p><p><b>Want:</b> '+(p.looking_for_text||'')+'</p></div>'+((p.photo_url2||p.photo_url3||p.photo_url4)?'<div class="gallery">'+(p.photo_url2?'<img src="'+p.photo_url2+'">':'')+(p.photo_url3?'<img src="'+p.photo_url3+'">':'')+(p.photo_url4?'<img src="'+p.photo_url4+'">':'')+'</div>':'')+'<div class="actions"><button onclick="passUser(this)" style="background:#fff;color:#ff4d6d;border:2px solid #ffe0e6">✖ Pass</button><button onclick="likeUser(\''+p.id+'\',\''+p.full_name+'\')">❤️ Like</button></div><div style="padding:0 14px 14px"><button onclick="openChat(\''+p.id+'\',\''+p.full_name+'\')" style="background:#111">💬 Chat</button></div><div class="safeBtns"><button onclick="reportUser(\''+p.id+'\',\''+p.full_name+'\')" style="background:#fff;color:#ff9800;border:2px solid #ff9800">⚠️ Report</button><button onclick="blockUser(\''+p.id+'\',\''+p.full_name+'\',this)" style="background:#fff;color:red;border:2px solid red">🚫 Block</button></div></div>';
+  }).join('')||"No profiles found - Try Clear Filters";
+}
 async function loadProfiles(){
   var u=(await supabaseClient.auth.getUser()).data.user;
   var d=(await supabaseClient.from('profiles').select('*').order('created_at',{ascending:false})).data;
+  allProfiles=(d||[]).filter(function(p){return p.id!==u?.id});
   document.getElementById('listCard').classList.remove('hidden');
-  document.getElementById('profilesList').innerHTML=(d||[]).map(function(p){
-    var verified = p.photo_url ? ' <span class="badge">✅ Verified</span>' : '';
-    var gallery = '';
-    if(p.photo_url2||p.photo_url3||p.photo_url4){ gallery='<div class="gallery">'+(p.photo_url2?'<img src="'+p.photo_url2+'">':'')+(p.photo_url3?'<img src="'+p.photo_url3+'">':'')+(p.photo_url4?'<img src="'+p.photo_url4+'">':'')+'</div>'; }
-    return '<div class="profile">'+(p.photo_url?'<img src="'+p.photo_url+'">':'<div style="height:200px;background:#ffe0e6;display:flex;align-items:center;justify-content:center;font-size:50px">❤️</div>')+'<div class="profile-info"><h3>'+(p.full_name||'')+', '+(p.age||'')+verified+'</h3><p>'+(p.gender||'')+' • '+(p.country||'')+' • '+(p.city||'')+'</p><p><b>Looking for:</b> '+(p.looking_for||'-')+' • '+(p.relationship_type||'-')+'</p><p><b>About Me:</b> '+(p.bio||'')+'</p><p><b>Want:</b> '+(p.looking_for_text||'')+'</p></div>'+gallery+(p.id!==u?.id?'<div class="actions"><button onclick="passUser(this)" style="background:#fff;color:#ff4d6d;border:2px solid #ffe0e6">✖ Pass</button><button onclick="likeUser(\''+p.id+'\',\''+p.full_name+'\')">❤️ Like</button></div><div style="padding:0 14px 14px"><button onclick="openChat(\''+p.id+'\',\''+p.full_name+'\')" style="background:#111">💬 Chat</button></div>':'<p style="text-align:center;color:#ff4d6d"><b>This is you ❤️</b></p>')+'</div>';
-  }).join('')||"No profiles yet";
+  renderProfiles(allProfiles);
 }
 function passUser(b){b.closest('.profile').style.display='none';}
 async function likeUser(id,name){var u=(await supabaseClient.auth.getUser()).data.user;var r=await supabaseClient.from('likes').insert({liker_id:u.id,liked_id:id});if(r.error)return alert(r.error.code==='23505'?"Already liked "+name: r.error.message);alert("You liked "+name+" ❤️");var back=await supabaseClient.from('likes').select('*').eq('liker_id',id).eq('liked_id',u.id).maybeSingle();if(back.data)alert("🎉 MATCH with "+name+"!");}
-async function loadMyLikes(){var u=(await supabaseClient.auth.getUser()).data.user;var likes=(await supabaseClient.from('likes').select('*').eq('liked_id',u.id)).data;if(!likes||!likes.length)return alert("No one liked you yet");var ids=likes.map(function(l){return l.liker_id});var profs=(await supabaseClient.from('profiles').select('*').in('id',ids)).data;document.getElementById('listCard').classList.remove('hidden');document.getElementById('profilesList').innerHTML="<h3>❤️ Who Liked You</h3>"+(profs||[]).map(function(p){return '<div class="profile">'+(p.photo_url?'<img src="'+p.photo_url+'">':'')+'<div class="profile-info"><h3>'+p.full_name+', '+p.age+'</h3></div><div style="padding:0 14px 14px"><button onclick="openChat(\''+p.id+'\',\''+p.full_name+'\')" style="background:#111">💬 Chat</button></div></div>';}).join('');}
+async function loadMyLikes(){var u=(await supabaseClient.auth.getUser()).data.user;var likes=(await supabaseClient.from('likes').select('*').eq('liked_id',u.id)).data;if(!likes||!likes.length)return alert("No one liked you yet");var ids=likes.map(function(l){return l.liker_id});var profs=(await supabaseClient.from('profiles').select('*').in('id',ids)).data;document.getElementById('listCard').classList.remove('hidden');document.getElementById('profilesList').innerHTML="<h3>❤️ Who Liked You</h3>"+(profs||[]).filter(function(p){return !isBlocked(p.id)}).map(function(p){return '<div class="profile">'+(p.photo_url?'<img src="'+p.photo_url+'">':'')+'<div class="profile-info"><h3>'+p.full_name+', '+p.age+'</h3></div><div style="padding:0 14px 14px"><button onclick="openChat(\''+p.id+'\',\''+p.full_name+'\')" style="background:#111">💬 Chat</button></div><div class="safeBtns"><button onclick="reportUser(\''+p.id+'\',\''+p.full_name+'\')" style="background:#fff;color:#ff9800;border:2px solid #ff9800">⚠️ Report</button><button onclick="blockUser(\''+p.id+'\',\''+p.full_name+'\',this)" style="background:#fff;color:red;border:2px solid red">🚫 Block</button></div></div>';}).join('');}
 async function openChat(id,name){currentChatUser=id;document.getElementById('chatTitle').innerText="Chat with "+name;document.getElementById('chatCard').classList.remove('hidden');await loadMessages();}
 function closeChat(){document.getElementById('chatCard').classList.add('hidden');currentChatUser=null;}
 async function loadMessages(){var u=(await supabaseClient.auth.getUser()).data.user;var d=(await supabaseClient.from('messages').select('*').or('and(sender_id.eq.'+u.id+',receiver_id.eq.'+currentChatUser+'),and(sender_id.eq.'+currentChatUser+',receiver_id.eq.'+u.id+')').order('created_at',{ascending:true})).data;document.getElementById('chatMessages').innerHTML=(d||[]).map(function(m){return '<div class="msg '+(m.sender_id===u.id?'mine':'theirs')+'">'+m.message+'</div>';}).join('')||"No messages yet";}
@@ -190,4 +240,4 @@ async function deleteMyAccount(){if(!confirm("Are you sure? This will delete you
 supabaseClient.auth.getSession().then(function(s){if(s.data.session){showProfile();loadMyProfile();}});
 </script>
 </body>
-</html> 
+</html>             

@@ -174,7 +174,7 @@ async function makeMePremium() {
 }
 checkPremium();
 
- async function goPremium(){
+    async function goPremium(){
   let plan = (typeof selectedPlan !== 'undefined' ? selectedPlan : 'monthly');
   let days = 30;
   let amount = 5000;
@@ -190,7 +190,6 @@ checkPremium();
     const { data: { user } } = await client.auth.getUser();
     if(!user){ alert("Please login first Dada!"); return; }
 
-    // THIS IS THE MONEY PART - Save payment request for Admin to see!
     const { error } = await client.from('payments').insert({
       user_id: user.id,
       email: user.email,
@@ -204,6 +203,7 @@ checkPremium();
     if(error){ alert("Error: " + error.message); return; }
     alert("✅ Payment request sent! Wait for Admin to approve you to GOLD VIP!");
   }catch(e){ alert("Error: " + e.message); }
-}<\script>
+}
+</script>
 </body>
-</html>                 
+</html>             

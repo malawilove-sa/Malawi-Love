@@ -51,8 +51,8 @@ button{width:100%;padding:14px;background:linear-gradient(90deg,#ff4d6d,#ff758f)
 <button onclick="copyNum('0982113701')" style="background:#fff;color:#111;border:2px solid #eee;padding:8px;font-size:13px">📋 Copy Airtel</button>
 <p style="margin:10px 0 0;font-size:13px">1. Send money to one number<br>2. Press one button below<br>3. Dada will approve you in Supabase</p>
 </div>
-<button onclick="makeMePremium('MPAMBA')" style="background:linear-gradient(90deg,#FFD700,#FFA500);color:#111">💎 I Paid via Mpamba - Activate</button>
-<button onclick="makeMePremium('AIRTEL')" style="background:#111">💎 I Paid via Airtel - Activate</button>
+<button onclick="goPremium('MPAMBA')" style="background:linear-gradient(90deg,#FFD700,#FFA500);color:#111">💎 I Paid via Mpamba - Activate</button>
+<button onclick="goPremium('AIRTEL')" style="background:#111">💎 I Paid via Airtel - Activate</button>
 <button onclick="cancelPremium()" style="background:#fff;color:#888;border:1px solid #eee;font-size:12px;padding:8px">Cancel Premium (Test)</button>
 <p class="small">South Africa payment coming tomorrow 🇿🇦</p>
 </div>
@@ -174,26 +174,36 @@ async function makeMePremium() {
 }
 checkPremium();
 </script>
- <script>
-async function makeMePremium(a, b){
+ async function goPremium(){
   let plan = (typeof selectedPlan !== 'undefined' ? selectedPlan : 'monthly');
   let days = 30;
-  if(plan === 'weekly') days = 7;
-  if(plan === 'monthly') days = 30;
-  if(plan === '3months') days = 90;
-  if(plan === '3Months') days = 90;
-  alert("Making you GOLD VIP for "+days+" days ("+plan+")... please wait");
+  let amount = 5000;
+  if(plan === 'weekly'){ days = 7; amount = 2000; }
+  if(plan === 'monthly'){ days = 30; amount = 5000; }
+  if(plan === '3months' || plan === '3Months'){ days = 90; amount = 12000; }
+
+  alert("You selected " + plan + " - MK" + amount + ". Please send to Mpamba then tap OK. Admin will approve you.");
+  
   try{
-    const client = window.supabaseClient || window.sb || window.supabase || (typeof supabaseClient !== 'undefined' ? supabaseClient : null);
+    const client = window.supabaseClient || window.sb || window.supabase;
     if(!client){ alert("Error: Cannot find Supabase client."); return; }
     const { data: { user } } = await client.auth.getUser();
     if(!user){ alert("Please login first Dada!"); return; }
-    const { error } = await client.from('profiles').update({ is_premium: true, premium_until: new Date(Date.now()+days*24*60*60*1000).toISOString() }).eq('id', user.id);
-    if(error){ alert("Error: "+error.message); return; }
-    alert("🎉 You are now GOLD VIP for "+days+" days!");
-    location.reload();
-  }catch(e){ alert("Error: "+e.message); }
+
+    // THIS IS THE MONEY PART - Save payment request for Admin to see!
+    const { error } = await client.from('payments').insert({
+      user_id: user.id,
+      email: user.email,
+      plan: plan,
+      amount: amount,
+      days: days,
+      status: 'pending',
+      created_at: new Date().toISOString()
+    });
+
+    if(error){ alert("Error: " + error.message); return; }
+    alert("✅ Payment request sent! Wait for Admin to approve you to GOLD VIP!");
+  }catch(e){ alert("Error: " + e.message); }
 }
-</script> 
 </body>
 </html>                 

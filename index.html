@@ -1,4 +1,4 @@
-        <!DOCTYPE html>
+ <!DOCTYPE html>
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -21,28 +21,38 @@ button{width:100%;padding:14px;background:linear-gradient(90deg,#ff4d6d,#ff758f)
 .msg{padding:10px;border-radius:16px;margin:6px 0;max-width:85%;font-size:14px}
 .mine{background:#ff4d6d;color:#fff;margin-left:auto;text-align:right}
 .theirs{background:#fff;border:1px solid #eee}
+.small{font-size:13px;color:#888;text-align:center}
 </style>
 </head>
 <body>
-<div class="top"><h1>❤️ Malawi Love</h1><p>Malawi Only • Find Love Near You</p></div>
+<div class="top"><h1>❤️ Malawi Love</h1><p>Malawi 🇲🇼 • South Africa 🇿🇦 • Find Love Near You</p></div>
 
 <div id="authCard" class="card">
 <h2 style="margin:0">Welcome Back ❤️</h2>
+<p class="small">No.1 - Accounts & Login</p>
 <input id="email" type="email" placeholder="Email">
-<input id="password" type="password" placeholder="Password">
+<div style="position:relative">
+  <input id="password" type="password" placeholder="Password" style="padding-right:45px">
+  <span onclick="togglePassword()" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);cursor:pointer;font-size:20px">👁️</span>
+</div>
 <button onclick="signUp()">Create Account ❤️</button>
 <button onclick="signIn()" style="background:#111">Login</button>
+<button onclick="forgotPassword()" style="background:#fff;color:#ff4d6d;border:2px solid #ffe0e6">Forgot Password?</button>
 <p id="authMsg"></p>
+<p class="small">By signing up you confirm you are 18+ and agree to Terms & Privacy</p>
 </div>
 
 <div id="profileCard" class="card hidden">
 <h2 style="margin:0">Your Profile ❤️</h2>
-<input id="full_name" placeholder="Full Name">
-<input id="age" type="number" placeholder="Age">
-<select id="gender"><option value="">Gender</option><option>Male</option><option>Female</option></select>
-<input id="city" placeholder="City - Lilongwe, Blantyre, Mzuzu">
-<textarea id="bio" placeholder="About you..."></textarea>
-<p><b>Your Photo 📸</b></p>
+<input id="full_name" placeholder="Full Name *">
+<input id="age" type="number" placeholder="Age * Must be 18+">
+<select id="gender"><option value="">Gender *</option><option>Male</option><option>Female</option></select>
+<select id="country"><option value="">Country *</option><option>Malawi</option><option>South Africa</option><option>Zambia</option><option>Zimbabwe</option><option>Mozambique</option><option>Other</option></select>
+<input id="city" placeholder="City - Lilongwe, Blantyre, Durban *">
+<select id="looking_for"><option value="">Looking For</option><option>Male</option><option>Female</option></select>
+<select id="relationship_type"><option value="">Relationship Type</option><option>Serious</option><option>Friendship</option><option>Marriage</option></select>
+<textarea id="bio" placeholder="About you... What are you looking for?"></textarea>
+<p><b>Your Photo 📸 *</b></p>
 <input type="file" id="photoFile" accept="image/*" onchange="previewPhoto()">
 <img id="photoPreview" style="width:100%;height:280px;object-fit:cover;border-radius:16px;display:none">
 <p id="uploadStatus"></p>
@@ -52,9 +62,10 @@ button{width:100%;padding:14px;background:linear-gradient(90deg,#ff4d6d,#ff758f)
 <button onclick="loadProfiles()" style="background:#111">💘 See People</button>
 <button onclick="loadMyLikes()" style="background:#9c27b0">❤️ Who Liked Me</button>
 <button onclick="signOut()" style="background:#eee;color:#333">Logout</button>
+<button onclick="deleteMyAccount()" style="background:#fff;color:red;border:2px solid red">Delete My Account</button>
 </div>
 
-<div id="listCard" class="card hidden"><h2>💘 People in Malawi</h2><div id="profilesList"></div></div>
+<div id="listCard" class="card hidden"><h2>💘 People</h2><div id="profilesList"></div></div>
 <div id="chatCard" class="card hidden"><h2 id="chatTitle">Chat</h2><div id="chatMessages" class="chatBox"></div><input id="chatInput" placeholder="Type message..."><button onclick="sendMessage()">Send 💬</button><button onclick="closeChat()" style="background:#eee;color:#333">Close Chat</button></div>
 
 <script>
@@ -62,13 +73,74 @@ var SUPABASE_URL="https://clbjynrmnweokavltyvo.supabase.co";
 var SUPABASE_KEY="sb_publishable_PCjjrxAw0z2P-sihiKH04A_QHgdnP4H";
 var supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 var currentChatUser=null;
-async function signUp(){var e=document.getElementById('email').value;var p=document.getElementById('password').value;if(!e||!p)return alert("Type email + password");var r=await supabaseClient.auth.signUp({email:e,password:p});document.getElementById('authMsg').innerText=r.error?r.error.message:"Account created! Press Login";alert(r.error?r.error.message:"Account created! Press Login");if(!r.error)showProfile();}
-async function signIn(){var e=document.getElementById('email').value;var p=document.getElementById('password').value;if(!e||!p)return alert("Type email + password");var r=await supabaseClient.auth.signInWithPassword({email:e,password:p});document.getElementById('authMsg').innerText=r.error?r.error.message:"Welcome back!";alert(r.error?r.error.message:"Welcome back Dada!");if(!r.error)showProfile();}
+
+function togglePassword(){
+  var p=document.getElementById('password');
+  p.type = p.type==='password' ? 'text' : 'password';
+}
+async function signUp(){
+  var e=document.getElementById('email').value.trim();
+  var p=document.getElementById('password').value;
+  if(!e||!p) return alert("Type email + password");
+  if(p.length<6) return alert("Password must be 6+ characters");
+  var r=await supabaseClient.auth.signUp({email:e,password:p});
+  if(r.error) return alert(r.error.message);
+  document.getElementById('authMsg').innerText="Account created! Now fill your profile. Check email if needed.";
+  alert("Account created! Now fill your profile ❤️");
+  showProfile();
+}
+async function signIn(){
+  var e=document.getElementById('email').value.trim();
+  var p=document.getElementById('password').value;
+  if(!e||!p) return alert("Type email + password");
+  var r=await supabaseClient.auth.signInWithPassword({email:e,password:p});
+  if(r.error) return alert(r.error.message);
+  alert("Welcome back Dada! ❤️");
+  showProfile(); await loadMyProfile();
+}
+async function forgotPassword(){
+  var e=document.getElementById('email').value.trim();
+  if(!e) return alert("Type your email first, then press Forgot Password");
+  var r=await supabaseClient.auth.resetPasswordForEmail(e,{redirectTo:window.location.href});
+  alert(r.error?r.error.message:"Reset link sent to "+e+"! Check your email / spam.");
+}
 function showProfile(){document.getElementById('authCard').classList.add('hidden');document.getElementById('profileCard').classList.remove('hidden');}
+async function loadMyProfile(){
+  var u=(await supabaseClient.auth.getUser()).data.user; if(!u) return;
+  var d=(await supabaseClient.from('profiles').select('*').eq('id',u.id).maybeSingle()).data;
+  if(!d) return;
+  document.getElementById('full_name').value=d.full_name||'';
+  document.getElementById('age').value=d.age||'';
+  document.getElementById('gender').value=d.gender||'';
+  document.getElementById('country').value=d.country||'';
+  document.getElementById('city').value=d.city||'';
+  document.getElementById('looking_for').value=d.looking_for||'';
+  document.getElementById('relationship_type').value=d.relationship_type||'';
+  document.getElementById('bio').value=d.bio||'';
+  document.getElementById('photo_url').value=d.photo_url||'';
+  if(d.photo_url){var im=document.getElementById('photoPreview');im.src=d.photo_url;im.style.display='block';}
+}
 function previewPhoto(){var f=document.getElementById('photoFile').files[0];if(!f)return;var rd=new FileReader();rd.onload=function(e){var im=document.getElementById('photoPreview');im.src=e.target.result;im.style.display='block';};rd.readAsDataURL(f);}
 async function uploadPhoto(){var f=document.getElementById('photoFile').files[0];if(!f)return alert('Pick photo first');var fn=Date.now()+'_'+f.name.replace(/\s/g,'_');var r=await supabaseClient.storage.from('photos').upload(fn,f);if(r.error)return alert(r.error.message);var u=supabaseClient.storage.from('photos').getPublicUrl(fn);document.getElementById('photo_url').value=u.data.publicUrl;alert("Photo Uploaded! Press Save Profile");}
-async function saveProfile(){var u=(await supabaseClient.auth.getUser()).data.user;if(!u)return alert("Login first");var r=await supabaseClient.from('profiles').upsert({id:u.id,full_name:document.getElementById('full_name').value,age:parseInt(document.getElementById('age').value),gender:document.getElementById('gender').value,city:document.getElementById('city').value,bio:document.getElementById('bio').value,photo_url:document.getElementById('photo_url').value});alert(r.error?r.error.message:"Profile Saved!");}
-async function loadProfiles(){var u=(await supabaseClient.auth.getUser()).data.user;var d=(await supabaseClient.from('profiles').select('*').order('created_at',{ascending:false})).data;document.getElementById('listCard').classList.remove('hidden');document.getElementById('profilesList').innerHTML=(d||[]).map(function(p){return '<div class="profile">'+(p.photo_url?'<img src="'+p.photo_url+'">':'<div style="height:200px;background:#ffe0e6;display:flex;align-items:center;justify-content:center;font-size:50px">❤️</div>')+'<div class="profile-info"><h3>'+(p.full_name||'')+', '+(p.age||'')+'</h3><p>'+(p.gender||'')+' • '+(p.city||'')+'</p><p>'+(p.bio||'')+'</p></div>'+(p.id!==u?.id?'<div class="actions"><button onclick="passUser(this)" style="background:#fff;color:#ff4d6d;border:2px solid #ffe0e6">✖ Pass</button><button onclick="likeUser(\''+p.id+'\',\''+p.full_name+'\')">❤️ Like</button></div><div style="padding:0 14px 14px"><button onclick="openChat(\''+p.id+'\',\''+p.full_name+'\')" style="background:#111">💬 Chat</button></div>':'<p style="text-align:center;color:#ff4d6d"><b>This is you ❤️</b></p>')+'</div>';}).join('')||"No profiles yet";}
+async function saveProfile(){
+  var u=(await supabaseClient.auth.getUser()).data.user; if(!u) return alert("Login first");
+  var age=parseInt(document.getElementById('age').value);
+  var name=document.getElementById('full_name').value.trim();
+  var gender=document.getElementById('gender').value;
+  var country=document.getElementById('country').value;
+  var city=document.getElementById('city').value.trim();
+  var photo=document.getElementById('photo_url').value.trim();
+  if(!name) return alert("Enter Full Name");
+  if(!age) return alert("Enter Age");
+  if(age<18) return alert("⛔ You must be 18+ to use Malawi Love. Sorry!");
+  if(!gender) return alert("Select Gender");
+  if(!country) return alert("Select Country");
+  if(!city) return alert("Enter City");
+  if(!photo) return alert("Upload Photo first - Real People Only");
+  var r=await supabaseClient.from('profiles').upsert({id:u.id,full_name:name,age:age,gender:gender,country:country,city:city,looking_for:document.getElementById('looking_for').value,relationship_type:document.getElementById('relationship_type').value,bio:document.getElementById('bio').value,photo_url:photo});
+  alert(r.error?r.error.message:"Profile Saved! ❤️");
+}
+async function loadProfiles(){var u=(await supabaseClient.auth.getUser()).data.user;var d=(await supabaseClient.from('profiles').select('*').order('created_at',{ascending:false})).data;document.getElementById('listCard').classList.remove('hidden');document.getElementById('profilesList').innerHTML=(d||[]).map(function(p){return '<div class="profile">'+(p.photo_url?'<img src="'+p.photo_url+'">':'<div style="height:200px;background:#ffe0e6;display:flex;align-items:center;justify-content:center;font-size:50px">❤️</div>')+'<div class="profile-info"><h3>'+(p.full_name||'')+', '+(p.age||'')+'</h3><p>'+(p.gender||'')+' • '+(p.country||'')+' • '+(p.city||'')+'</p><p>'+(p.bio||'')+'</p></div>'+(p.id!==u?.id?'<div class="actions"><button onclick="passUser(this)" style="background:#fff;color:#ff4d6d;border:2px solid #ffe0e6">✖ Pass</button><button onclick="likeUser(\''+p.id+'\',\''+p.full_name+'\')">❤️ Like</button></div><div style="padding:0 14px 14px"><button onclick="openChat(\''+p.id+'\',\''+p.full_name+'\')" style="background:#111">💬 Chat</button></div>':'<p style="text-align:center;color:#ff4d6d"><b>This is you ❤️</b></p>')+'</div>';}).join('')||"No profiles yet";}
 function passUser(b){b.closest('.profile').style.display='none';}
 async function likeUser(id,name){var u=(await supabaseClient.auth.getUser()).data.user;var r=await supabaseClient.from('likes').insert({liker_id:u.id,liked_id:id});if(r.error)return alert(r.error.code==='23505'?"Already liked "+name: r.error.message);alert("You liked "+name+" ❤️");var back=await supabaseClient.from('likes').select('*').eq('liker_id',id).eq('liked_id',u.id).maybeSingle();if(back.data)alert("🎉 MATCH with "+name+"!");}
 async function loadMyLikes(){var u=(await supabaseClient.auth.getUser()).data.user;var likes=(await supabaseClient.from('likes').select('*').eq('liked_id',u.id)).data;if(!likes||!likes.length)return alert("No one liked you yet");var ids=likes.map(function(l){return l.liker_id});var profs=(await supabaseClient.from('profiles').select('*').in('id',ids)).data;document.getElementById('listCard').classList.remove('hidden');document.getElementById('profilesList').innerHTML="<h3>❤️ Who Liked You</h3>"+(profs||[]).map(function(p){return '<div class="profile">'+(p.photo_url?'<img src="'+p.photo_url+'">':'')+'<div class="profile-info"><h3>'+p.full_name+', '+p.age+'</h3></div><div style="padding:0 14px 14px"><button onclick="openChat(\''+p.id+'\',\''+p.full_name+'\')" style="background:#111">💬 Chat</button></div></div>';}).join('');}
@@ -77,7 +149,16 @@ function closeChat(){document.getElementById('chatCard').classList.add('hidden')
 async function loadMessages(){var u=(await supabaseClient.auth.getUser()).data.user;var d=(await supabaseClient.from('messages').select('*').or('and(sender_id.eq.'+u.id+',receiver_id.eq.'+currentChatUser+'),and(sender_id.eq.'+currentChatUser+',receiver_id.eq.'+u.id+')').order('created_at',{ascending:true})).data;document.getElementById('chatMessages').innerHTML=(d||[]).map(function(m){return '<div class="msg '+(m.sender_id===u.id?'mine':'theirs')+'">'+m.message+'</div>';}).join('')||"No messages yet";}
 async function sendMessage(){var u=(await supabaseClient.auth.getUser()).data.user;var t=document.getElementById('chatInput').value.trim();if(!t)return;var r=await supabaseClient.from('messages').insert({sender_id:u.id,receiver_id:currentChatUser,message:t});if(r.error)return alert(r.error.message);document.getElementById('chatInput').value="";await loadMessages();}
 async function signOut(){await supabaseClient.auth.signOut();location.reload();}
-supabaseClient.auth.getSession().then(function(s){if(s.data.session)showProfile();});
+async function deleteMyAccount(){
+  if(!confirm("Are you sure? This will delete your profile and account forever.")) return;
+  var u=(await supabaseClient.auth.getUser()).data.user; if(!u) return;
+  await supabaseClient.from('profiles').delete().eq('id',u.id);
+  await supabaseClient.from('likes').delete().or('liker_id.eq.'+u.id+',liked_id.eq.'+u.id);
+  await supabaseClient.from('messages').delete().or('sender_id.eq.'+u.id+',receiver_id.eq.'+u.id);
+  alert("Profile deleted. Now delete login in Supabase Auth or contact admin. Logging out...");
+  await supabaseClient.auth.signOut(); location.reload();
+}
+supabaseClient.auth.getSession().then(function(s){if(s.data.session){showProfile();loadMyProfile();}});
 </script>
 </body>
-</html>
+</html>  

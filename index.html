@@ -65,12 +65,13 @@ By signing up, you agree to our
 <button onclick="copyNum('0982113701')" style="background:#fff;color:#111;border:2px solid #eee;padding:8px;font-size:13px">📋 Copy Airtel</button> 
   <p style="margin:10px 0 2px"><b>Hello Paisa (South Africa):</b></p><p style="margin:0;font-size:18px;font-weight:bold">📱 0683704925</p><p style="margin:0">Name: Whosayn Twaha</p>
   <button onclick="copyNum('0683704925')" style="background:#fff;color:#111;border:2px solid #eee;padding:8px;font-size:13px">📋 Copy Hello Paisa</button>
-<p style="margin:10px 0 0;font-size:13px">1. Send money to one number<br>2. Press one button below<br>3. Dada will approve you in Supabase</p>
+<p style="margin:10px 0 0;font-size:13px">1. Send money to one number<br>2. Press one button below<br>3. Admin will approve you</p>
 </div>
 <button onclick="goPremium('MPAMBA')" style="background:linear-gradient(90deg,#FFD700,#FFA500);color:#111">💎 I Paid via Mpamba - Activate</button>
 <button onclick="goPremium('AIRTEL')" style="background:#111">💎 I Paid via Airtel - Activate</button>
+ <button onclick="pay('Hello Paisa','0683704925')" style="background:#0b6b3a;color:#fff;padding:14px;width:100%;font-size:16px;font-weight:bold">✅ I Paid via Hello Paisa - Activate</button> 
 <button onclick="cancelPremium()" style="background:#fff;color:#888;border:1px solid #eee;font-size:12px;padding:8px">Cancel Premium (Test)</button>
-<p class="small">South Africa payment coming tomorrow 🇿🇦</p>
+
 </div>
 <div class="verifyBox"><h3 style="margin:0">📸 Photo Verification</h3><p class="small" id="verifyText">Upload selfie holding ✌️</p><div class="photoBox"><img id="verifyPreview"><input type="file" id="verifyFile" accept="image/*" onchange="previewPhoto('verifyFile','verifyPreview')"><button onclick="uploadVerifyPhoto()" style="background:#4caf50">📸 Upload Selfie</button><input id="verify_url" placeholder="Verification URL"></div><button onclick="submitVerification()" style="background:#4caf50">✅ Submit</button></div>
 <input id="full_name" placeholder="Full Name *"><input id="age" type="number" placeholder="Age * 18+"><select id="gender"><option value="">Gender *</option><option>Male</option><option>Female</option></select><select id="country"><option value="">Country *</option><option>Malawi</option><option>South Africa</option><option>Zambia</option><option>Zimbabwe</option><option>Mozambique</option><option>Other</option></select><input id="city" placeholder="City *"><select id="looking_for"><option value="">Looking For</option><option>Male</option><option>Female</option></select><select id="relationship_type"><option value="">Relationship Type</option><option>Serious</option><option>Friendship</option><option>Marriage</option></select><textarea id="bio" placeholder="About Me..."></textarea><textarea id="looking_for_text" placeholder="What are you looking for?"></textarea>

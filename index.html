@@ -83,17 +83,21 @@ async function isPremium(){var u=(await supabaseClient.auth.getUser()).data.user
 function updatePremiumUI(){if(isPremium()){document.getElementById('premiumText').innerText='✅ You are PREMIUM! Plan: '+localStorage.getItem('premiumPlanName');document.getElementById('myPremiumBadge').innerHTML='<span class="badgeGold">💎 PREMIUM</span>';}else{document.getElementById('premiumText').innerText='See Who Liked You + Premium Badge!';document.getElementById('myPremiumBadge').innerHTML='';}}
 // *** SUPABASE PAYMENT - FIXED - NO TYPING ***
 async function goPremium(method){
-  if(isPremium()) return alert("Already Premium!");
+  if(await isPremium()) return alert("Already Premium!");
   if(!method) method="MPAMBA";
   if(!confirm("Did you send "+selectedAmount+" ("+selectedPlanName+") to "+method+"?\n\nMpamba: 0886702139\nAirtel: 0982113701\nName: Whosayn Twaha\n\nPress OK to save payment to Supabase.")) return;
   var u=(await supabaseClient.auth.getUser()).data.user;
+  if(!u) return alert("Please login first!");
   var myName = document.getElementById('full_name').value || "Unknown";
-  var r = await supabaseClient.from('payments').insert({user_id: u ? u.id : null, user_name: myName, plan: selectedPlanName, amount: selectedAmount, method: method, status: 'pending'});
+  var r = await supabaseClient.from('payments').insert({user_id: u.id, user_name: myName, plan: selectedPlanName, amount: selectedAmount, method: method, status: 'pending'});
   if(r.error){ alert("Supabase Error: "+r.error.message); return; }
-  localStorage.setItem('isPremium','yes'); localStorage.setItem('premiumPlanName',selectedPlanName+' - '+selectedAmount);
-  updatePremiumUI(); showToast("🎉 Payment Saved to Supabase! 💎");
-  alert("🎉 Thank you! Payment SAVED to Supabase!\nPlan: "+selectedPlanName+" - "+selectedAmount+"\nPaid via: "+method+"\nStatus: PENDING - Dada will check and approve.");
+  // PROFESSIONAL: Do NOT set VIP here. VIP only after Admin approves.
+  // Do NOT use localStorage for VIP.
+  updatePremiumUI(); showToast("🎉 Payment Saved! Waiting for Approval 💎");
+  alert("🎉 Thank you! Payment SAVED to Supabase!\nPlan: "+selectedPlanName+" - "+selectedAmount+"\nPaid via: "+method+"\nStatus: PENDING - Admin will check and approve.");
 }
+
+  
 function cancelPremium(){localStorage.removeItem('isPremium');updatePremiumUI();alert("Cancelled (Test)");}
 function isVerified(){return localStorage.getItem('isVerified')==='yes';}
 async function uploadVerifyPhoto(){var f=document.getElementById('verifyFile').files[0];if(!f) return alert('Pick selfie');var fn='verify_'+Date.now()+'_'+f.name.replace(/\s/g,'_');var r=await supabaseClient.storage.from('photos').upload(fn,f);if(r.error) return alert(r.error.message);var u=supabaseClient.storage.from('photos').getPublicUrl(fn);document.getElementById('verify_url').value=u.data.publicUrl;alert("Selfie uploaded!");}

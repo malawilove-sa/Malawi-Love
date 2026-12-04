@@ -11,20 +11,47 @@ async function loadPending(){
   const {data, error} = await supabaseClient.from('payments').select('*').eq('status','pending').order('created_at',{ascending:false});
   if(error){ document.getElementById('list').innerHTML = 'Error: '+error.message; return; }
   if(!data || data.length==0){ document.getElementById('list').innerHTML = 'No pending payments 🎉'; return; }
+
+  // Get all user names from profiles
+  const userIds = data.map(p => p.user_id);
+  const {data: profiles} = await supabaseClient.from('profiles').select('id, username, full_name, display_name, email').in('id', userIds);
+
   let html='';
   data.forEach(p=>{
+    let prof = profiles ? profiles.find(x => x.id === p.user_id) : null;
+    let name = prof ? (prof.username || prof.full_name || prof.display_name || prof.email || 'User') : 'User';
     html+=`<div style="background:white; padding:12px; margin:10px 0; border-radius:10px; border:1px solid #ddd;">
-    <b>${p.user_name||'User'}</b><br>${p.plan} - MK ${p.amount} - ${p.method}<br><small>${p.created_at}</small><br>
-    <button onclick="approvePayment('${p.id}')" style="background:green; color:white; padding:10px 18px; border:none; border-radius:8px; margin-top:8px;">✅ APPROVE</button>
+    <b>${name}</b><br><small>${p.user_id}</small><br>${p.plan} - MK ${p.amount}<br><small>${p.created_at}</small><br>
+    <button onclick="approvePayment('${p.id}', '${p.user_id}', '${p.plan}')" style="background:green; color:white; padding:10px 18px; border:none; border-radius:8px; margin-top:8px;">✅ APPROVE</button>
     </div>`;
   });
   document.getElementById('list').innerHTML=html;
 }
-async function approvePayment(id){
-  const {error}=await supabaseClient.from('payments').update({status:'approved'}).eq('id',id);
+async function approvePayment(id, userId, plan){
+  let days = 30;
+  if(plan === 'weekly') days = 7;
+  if(plan === 'monthly') days = 30;
+  if(plan === '3months' || plan === '3Months') days = 90;
+
+  let vipUntil = new Date();
+  vipUntil.setDate(vipUntil.getDate() + days);
+
+  // 1. Approve payment
+  const {error} = await supabaseClient.from('payments').update({status:'approved'}).eq('id', id);
   if(error){ alert(error.message); return; }
-  alert('✅ Approved! Payment is now approved!');
+
+  // 2. MAKE USER VIP - THIS FIXES MESSAGING!
+  const {error: error2} = await supabaseClient.from('profiles').update({
+    is_vip: true,
+    is_premium: true,
+    vip_until: vipUntil.toISOString(),
+    premium_until: vipUntil.toISOString()
+  }).eq('id', userId);
+
+  if(error2){ alert('Payment approved BUT user not made VIP: ' + error2.message); return; }
+
+  alert('✅ Approved! User is now GOLD VIP and can send messages!');
   loadPending();
 }
 loadPending();
-</script></body></html>
+</script></body></html>     

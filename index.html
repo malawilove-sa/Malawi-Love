@@ -98,7 +98,7 @@ async function goPremium(method){
 }
 async function cancelPremium(){ return alert("To cancel VIP, please contact Admin on WhatsApp. Your VIP stays active until it expires."); }
   
-function isVerified(){return localStorage.getItem('isVerified')==='yes';}
+async function isVerified(){ var u=(await supabaseClient.auth.getUser()).data.user; if(!u) return false; var d=await supabaseClient.from('profiles').select('verification_status,is_verified').eq('id',u.id).single(); var p=d.data; if(!p) return false; return p.verification_status==='approved' || p.is_verified===true; }
 async function uploadVerifyPhoto(){var f=document.getElementById('verifyFile').files[0];if(!f) return alert('Pick selfie');var fn='verify_'+Date.now()+'_'+f.name.replace(/\s/g,'_');var r=await supabaseClient.storage.from('photos').upload(fn,f);if(r.error) return alert(r.error.message);var u=supabaseClient.storage.from('photos').getPublicUrl(fn);document.getElementById('verify_url').value=u.data.publicUrl;alert("Selfie uploaded!");}
 async function submitVerification(){var url=document.getElementById('verify_url').value.trim();if(!url) return alert("Upload selfie first");var u=(await supabaseClient.auth.getUser()).data.user;await supabaseClient.from('profiles').update({verification_photo:url,verification_status:'pending'}).eq('id',u.id);alert("Submitted! Approving...");setTimeout(function(){localStorage.setItem('isVerified','yes');showBadge(true);alert("✅ Verified!");},2000);}
 function askNotifPermission(){if('Notification' in window && Notification.permission==='default'){Notification.requestPermission();}}

@@ -96,9 +96,8 @@ async function goPremium(method){
   updatePremiumUI(); showToast("🎉 Payment Saved! Waiting for Approval 💎");
   alert("🎉 Thank you! Payment SAVED to Supabase!\nPlan: "+selectedPlanName+" - "+selectedAmount+"\nPaid via: "+method+"\nStatus: PENDING - Admin will check and approve.");
 }
-
+async function cancelPremium(){ return alert("To cancel VIP, please contact Admin on WhatsApp. Your VIP stays active until it expires."); }
   
-function cancelPremium(){localStorage.removeItem('isPremium');updatePremiumUI();alert("Cancelled (Test)");}
 function isVerified(){return localStorage.getItem('isVerified')==='yes';}
 async function uploadVerifyPhoto(){var f=document.getElementById('verifyFile').files[0];if(!f) return alert('Pick selfie');var fn='verify_'+Date.now()+'_'+f.name.replace(/\s/g,'_');var r=await supabaseClient.storage.from('photos').upload(fn,f);if(r.error) return alert(r.error.message);var u=supabaseClient.storage.from('photos').getPublicUrl(fn);document.getElementById('verify_url').value=u.data.publicUrl;alert("Selfie uploaded!");}
 async function submitVerification(){var url=document.getElementById('verify_url').value.trim();if(!url) return alert("Upload selfie first");var u=(await supabaseClient.auth.getUser()).data.user;await supabaseClient.from('profiles').update({verification_photo:url,verification_status:'pending'}).eq('id',u.id);alert("Submitted! Approving...");setTimeout(function(){localStorage.setItem('isVerified','yes');showBadge(true);alert("✅ Verified!");},2000);}

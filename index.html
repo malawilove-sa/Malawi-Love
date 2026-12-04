@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+uf<!DOCTYPE html>
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -193,12 +193,33 @@ async function makeMePremium() {
   else { alert('Error: ' + error.message); }
 }
 checkPremium();
+             
+async function checkPremium() {
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return;
+  const { data } = await supabase.from('profiles').select('is_premium, premium_until').eq('id', user.id).single();
+  if (data && data.is_premium) {
+    const badge = document.getElementById('myPremiumBadge');
+    if (badge) { badge.style.display = 'inline-block'; badge.innerText = '👑 GOLD VIP'; }
+  }
+}
+
+async function makeMePremium() {
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) { alert('Login first Dada!'); return; }
+  const until = new Date(); until.setDate(until.getDate() + 30);
+  const { error } = await supabase.from('profiles').update({ is_premium: true, premium_until: until.toISOString() }).eq('id', user.id);
+  if (!error) { alert('🎉 You are now GOLD VIP for 30 days!'); location.reload(); }
+  else { alert('Error: ' + error.message); }
+}
+checkPremium();
 async function goPremium(method){
   let plan = (typeof selectedPlan !== 'undefined' ? selectedPlan : 'monthly');
   let days = 30;
   let amount = 5000;
   let money = "MK";
   if(!method) method = "MPAMBA";
+  method = method.toUpperCase();
   let payNumber = "0886702139";
   if(method === "AIRTEL") payNumber = "0982113701";
   if(method === "HELLO PAISA") payNumber = "0683704925";
@@ -238,4 +259,4 @@ async function goPremium(method){
     
 </script>
 </body>
-</html>             
+</html>

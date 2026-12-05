@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+w<!DOCTYPE html>
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -99,7 +99,24 @@ var currentChatUser=null; var allProfiles=[]; var blockedIds=JSON.parse(localSto
 var selectedPlan='monthly'; var selectedAmount='MK 5,000'; var selectedPlanName='Monthly';
 function togglePassword(){var p=document.getElementById('password');p.type=p.type==='password'?'text':'password';}
 function showToast(m){var t=document.getElementById('toast');t.innerText=m;t.style.display='block';setTimeout(function(){t.style.display='none'},4000);}
-function copyNum(n){navigator.clipboard.writeText(n).then(function(){alert("Copied: "+n)},function(){alert(n)});}
+function showCountry(c){
+  var mw = document.getElementById('payMW');
+  var sa = document.getElementById('paySA');
+  var bMw = document.getElementById('btnMW');
+  var bSa = document.getElementById('btnSA');
+  if(c === 'SA'){
+    if(mw) mw.style.display = 'none';
+    if(sa) sa.style.display = 'block';
+    if(bMw){ bMw.style.background = '#eee'; bMw.style.color = '#111'; }
+    if(bSa){ bSa.style.background = '#111'; bSa.style.color = '#fff'; }
+  } else {
+    if(mw) mw.style.display = 'block';
+    if(sa) sa.style.display = 'none';
+    if(bMw){ bMw.style.background = '#111'; bMw.style.color = '#fff'; }
+    if(bSa){ bSa.style.background = '#eee'; bSa.style.color = '#111'; }
+  }
+  }
+  function copyNum(n){navigator.clipboard.writeText(n).then(function(){alert("Copied: "+n)},function(){alert(n)});}
 function selectPlan(id,amount,name,btn){selectedPlan=id;selectedAmount=amount;selectedPlanName=name;document.querySelectorAll('.planBtn').forEach(function(b){b.classList.remove('selected')});btn.classList.add('selected');document.getElementById('payAmount').innerText=amount;}
 function setActiveNav(id){['navDiscovery','navLikes','navMessages','navProfile'].forEach(function(n){document.getElementById(n).classList.remove('active')});document.getElementById(id).classList.add('active')}
 function goMenu(where){if(where==='discovery'){setActiveNav('navDiscovery');document.getElementById('profileCard').classList.add('hidden');document.getElementById('chatCard').classList.add('hidden');document.getElementById('filterBox').style.display='block';document.getElementById('listTitle').innerText='💘 People';loadProfiles();}if(where==='likes'){setActiveNav('navLikes');document.getElementById('profileCard').classList.add('hidden');document.getElementById('chatCard').classList.add('hidden');document.getElementById('dotLikes').style.display='none';document.getElementById('filterBox').style.display='none';document.getElementById('listTitle').innerText='❤️ Who Liked You';loadMyLikes();}if(where==='messages'){setActiveNav('navMessages');document.getElementById('profileCard').classList.add('hidden');document.getElementById('chatCard').classList.add('hidden');document.getElementById('dotMsg').style.display='none';document.getElementById('filterBox').style.display='none';document.getElementById('listTitle').innerText='💬 Your Chats';loadConversations();}if(where==='profile'){setActiveNav('navProfile');document.getElementById('listCard').classList.add('hidden');document.getElementById('chatCard').classList.add('hidden');document.getElementById('profileCard').classList.remove('hidden');loadMyProfile();updatePremiumUI();}}

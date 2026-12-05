@@ -111,19 +111,23 @@ function showCountry(c){
   var bMw = document.getElementById('btnMW');
   var bSa = document.getElementById('btnSA');
   var actMw = document.getElementById('activateMW');
-var actSa = document.getElementById('activateSA');
+  var actSa = document.getElementById('activateSA');
   if(c === 'SA'){
     if(mw) mw.style.display = 'none';
     if(sa) sa.style.display = 'block';
     if(bMw){ bMw.style.background = '#eee'; bMw.style.color = '#111'; }
     if(bSa){ bSa.style.background = '#111'; bSa.style.color = '#fff'; }
+    if(actMw) actMw.style.display = 'none';
+    if(actSa) actSa.style.display = 'block';
   } else {
     if(mw) mw.style.display = 'block';
     if(sa) sa.style.display = 'none';
     if(bMw){ bMw.style.background = '#111'; bMw.style.color = '#fff'; }
     if(bSa){ bSa.style.background = '#eee'; bSa.style.color = '#111'; }
+    if(actMw) actMw.style.display = 'block';
+    if(actSa) actSa.style.display = 'none';
   }
-  }
+}
   function copyNum(n){navigator.clipboard.writeText(n).then(function(){alert("Copied: "+n)},function(){alert(n)});}
 function selectPlan(id,amount,name,btn){selectedPlan=id;selectedAmount=amount;selectedPlanName=name;document.querySelectorAll('.planBtn').forEach(function(b){b.classList.remove('selected')});btn.classList.add('selected');document.getElementById('payAmount').innerText=amount;}
 function setActiveNav(id){['navDiscovery','navLikes','navMessages','navProfile'].forEach(function(n){document.getElementById(n).classList.remove('active')});document.getElementById(id).classList.add('active')}

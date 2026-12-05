@@ -106,7 +106,9 @@ var currentChatUser=null; var allProfiles=[]; var blockedIds=JSON.parse(localSto
 var selectedPlan='monthly'; var selectedAmount='MK 5,000'; var selectedPlanName='Monthly';
 function togglePassword(){var p=document.getElementById('password');p.type=p.type==='password'?'text':'password';}
 function showToast(m){var t=document.getElementById('toast');t.innerText=m;t.style.display='block';setTimeout(function(){t.style.display='none'},4000);}
+var currentCountry = 'MW';
 function showCountry(c){
+  currentCountry = c;
   var mw = document.getElementById('payMW');
   var sa = document.getElementById('paySA');
   var bMw = document.getElementById('btnMW');
@@ -120,6 +122,9 @@ function showCountry(c){
     if(bSa){ bSa.style.background = '#111'; bSa.style.color = '#fff'; }
     if(actMw) actMw.style.display = 'none';
     if(actSa) actSa.style.display = 'block';
+    document.getElementById('planWeekly').innerHTML = "📅 Weekly - <b>R50</b>";
+    document.getElementById('planMonthly').innerHTML = "📅 Monthly - <b>R100</b> ⭐ Popular";
+    document.getElementById('plan3months').innerHTML = "📅 3 Months - <b>R200</b> 🔥 BEST DEAL";
   } else {
     if(mw) mw.style.display = 'block';
     if(sa) sa.style.display = 'none';
@@ -127,29 +132,57 @@ function showCountry(c){
     if(bSa){ bSa.style.background = '#eee'; bSa.style.color = '#111'; }
     if(actMw) actMw.style.display = 'block';
     if(actSa) actSa.style.display = 'none';
+    document.getElementById('planWeekly').innerHTML = "📅 Weekly - <b>MK 2,500</b>";
+    document.getElementById('planMonthly').innerHTML = "📅 Monthly - <b>MK 5,000</b> ⭐ Popular";
+    document.getElementById('plan3months').innerHTML = "📅 3 Months - <b>MK 10,000</b> 🔥 BEST DEAL";
   }
+  selectPlan(selectedPlan, '', selectedPlanName, document.querySelector('.planBtn.selected') || document.getElementById('planMonthly'));
 }
   function copyNum(n){navigator.clipboard.writeText(n).then(function(){alert("Copied: "+n)},function(){alert(n)});}
-function selectPlan(id,amount,name,btn){selectedPlan=id;selectedAmount=amount;selectedPlanName=name;document.querySelectorAll('.planBtn').forEach(function(b){b.classList.remove('selected')});btn.classList.add('selected');document.getElementById('payAmount').innerText=amount;}
+function selectPlan(id,amount,name,btn){
+  selectedPlan=id;
+  selectedPlanName=name;
+  if(currentCountry === 'SA'){
+    if(id==='weekly') selectedAmount='R50';
+    else if(id==='monthly') selectedAmount='R100';
+    else selectedAmount='R200';
+  } else {
+    if(id==='weekly') selectedAmount='MK 2,500';
+    else if(id==='monthly') selectedAmount='MK 5,000';
+    else selectedAmount='MK 10,000';
+  }
+  document.querySelectorAll('.planBtn').forEach(function(b){b.classList.remove('selected')});
+  if(btn) btn.classList.add('selected');
+  var pa=document.getElementById('payAmount');
+  if(pa) pa.innerText=selectedAmount;
+}
 function setActiveNav(id){['navDiscovery','navLikes','navMessages','navProfile'].forEach(function(n){document.getElementById(n).classList.remove('active')});document.getElementById(id).classList.add('active')}
 function goMenu(where){if(where==='discovery'){setActiveNav('navDiscovery');document.getElementById('profileCard').classList.add('hidden');document.getElementById('chatCard').classList.add('hidden');document.getElementById('filterBox').style.display='block';document.getElementById('listTitle').innerText='💘 People';loadProfiles();}if(where==='likes'){setActiveNav('navLikes');document.getElementById('profileCard').classList.add('hidden');document.getElementById('chatCard').classList.add('hidden');document.getElementById('dotLikes').style.display='none';document.getElementById('filterBox').style.display='none';document.getElementById('listTitle').innerText='❤️ Who Liked You';loadMyLikes();}if(where==='messages'){setActiveNav('navMessages');document.getElementById('profileCard').classList.add('hidden');document.getElementById('chatCard').classList.add('hidden');document.getElementById('dotMsg').style.display='none';document.getElementById('filterBox').style.display='none';document.getElementById('listTitle').innerText='💬 Your Chats';loadConversations();}if(where==='profile'){setActiveNav('navProfile');document.getElementById('listCard').classList.add('hidden');document.getElementById('chatCard').classList.add('hidden');document.getElementById('profileCard').classList.remove('hidden');loadMyProfile();updatePremiumUI();}}
 function showMenu(){document.getElementById('bottomNav').classList.remove('hidden')}
 async function isPremium(){var u=(await supabaseClient.auth.getUser()).data.user;if(!u) return false;var d=await supabaseClient.from('profiles').select('is_vip,is_premium,vip_until,premium_until').eq('id',u.id).single();var p=d.data;if(!p) return false;var until=p.vip_until||p.premium_until;if(until&&new Date(until)<new Date()) return false;return p.is_vip===true||p.is_premium===true;}
 function updatePremiumUI(){if(isPremium()){document.getElementById('premiumText').innerText='✅ You are PREMIUM! Plan: '+localStorage.getItem('premiumPlanName');document.getElementById('myPremiumBadge').innerHTML='<span class="badgeGold">💎 PREMIUM</span>';}else{document.getElementById('premiumText').innerText='See Who Liked You + Premium Badge!';document.getElementById('myPremiumBadge').innerHTML='';}}
-// *** SUPABASE PAYMENT - FIXED - NO TYPING ***
+// *** SUPABASE PAYMENT - CLEAN - SAFE - PROFESSIONAL ***
 async function goPremium(method){
   if(await isPremium()) return alert("Already Premium!");
   if(!method) method="MPAMBA";
-  if(!confirm("Did you send "+selectedAmount+" ("+selectedPlanName+") to "+method+"?\n\nMpamba: 0886702139\nAirtel: 0982113701\nName: Whosayn Twaha\n\nPress OK to save payment to Supabase.")) return;
+  method = method.toUpperCase();
+  var num = "0886702139";
+  if(method === "AIRTEL") num = "0982113701";
+  if(method === "HELLO PAISA") num = "0683015925";
+  var msg = "Did you send "+selectedAmount+" ("+selectedPlanName+") to "+method+"?\n\n";
+  if(method === "HELLO PAISA"){
+    msg += "Hello Paisa: 0683015925\nName: Whosayn Twaha\n\nPress OK to save payment to Supabase.";
+  } else {
+    msg += "Mpamba: 0886702139\nAirtel: 0982113701\nName: Whosayn Twaha\n\nPress OK to save payment to Supabase.";
+  }
+  if(!confirm(msg)) return;
   var u=(await supabaseClient.auth.getUser()).data.user;
   if(!u) return alert("Please login first!");
   var myName = document.getElementById('full_name').value || "Unknown";
   var r = await supabaseClient.from('payments').insert({user_id: u.id, user_name: myName, plan: selectedPlanName, amount: selectedAmount, method: method, status: 'pending'});
   if(r.error){ alert("Supabase Error: "+r.error.message); return; }
-  // PROFESSIONAL: Do NOT set VIP here. VIP only after Admin approves.
-  // Do NOT use localStorage for VIP.
   updatePremiumUI(); showToast("🎉 Payment Saved! Waiting for Approval 💎");
-  alert("🎉 Thank you! Payment SAVED to Supabase!\nPlan: "+selectedPlanName+" - "+selectedAmount+"\nPaid via: "+method+"\nStatus: PENDING - Admin will check and approve.");
+  alert("🎉 Thank you! Payment SAVED to Supabase!\nPlan: "+selectedPlanName+" - "+selectedAmount+"\nPaid via: "+method+" ("+num+")\nStatus: PENDING - Admin will check and approve.");
 }
 async function cancelPremium(){ return alert("To cancel VIP, please contact Admin on WhatsApp. Your VIP stays active until it expires."); }
   

@@ -252,50 +252,7 @@ async function makeMePremium() {
   if (!error) { alert('🎉 You are now GOLD VIP for 30 days!'); location.reload(); }
   else { alert('Error: ' + error.message); }
 }
-checkPremium();
-async function goPremium(method){
-  let plan = (typeof selectedPlan !== 'undefined' ? selectedPlan : 'monthly');
-  let days = 30;
-  let amount = 5000;
-  let money = "MK";
-  if(!method) method = "MPAMBA";
-  method = method.toUpperCase();
-  let payNumber = "0886702139";
-  if(method === "AIRTEL") payNumber = "0982113701";
-  if(method === "HELLO PAISA") payNumber = "0683015925";
 
-  if(method === "HELLO PAISA"){
-    money = "R";
-    if(plan === 'weekly'){ days = 7; amount = 50; }
-    if(plan === 'monthly'){ days = 30; amount = 100; }
-    if(plan === '3months' || plan === '3Months'){ days = 90; amount = 200; }
-  } else {
-    if(plan === 'weekly'){ days = 7; amount = 2000; }
-    if(plan === 'monthly'){ days = 30; amount = 5000; }
-    if(plan === '3months' || plan === '3Months'){ days = 90; amount = 12000; }
-  }
-
-  alert("You selected " + plan + " - " + money + amount + ". Please send to " + method + " " + payNumber + " then tap OK. Admin will approve you.");
-  
-  try{
-    const client = window.supabaseClient || window.sb || window.supabase;
-    if(!client){ alert("Error: Cannot find Supabase client."); return; }
-    const { data: { user } } = await client.auth.getUser();
-    if(!user){ alert("Please login first Dada!"); return; }
-
-    const { error } = await client.from('payments').insert({
-      user_id: user.id,
-      plan: plan,
-      amount: amount,
-      method: method,
-      status: 'pending',
-      created_at: new Date().toISOString()
-    });
-
-    if(error){ alert("Error: " + error.message); return; }
-    alert("✅ Payment request sent! Wait for Admin to approve you to GOLD VIP!");
-  }catch(e){ alert("Error: " + e.message); }
-}
     
 
 </script>

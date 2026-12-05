@@ -128,7 +128,7 @@ async function blockUser(id,name,btn){if(!confirm("Block "+name+"?")) return;blo
 async function reportUser(id,name){var reason=prompt("Why report "+name+"?");if(!reason) return;var u=(await supabaseClient.auth.getUser()).data.user;await supabaseClient.from('reports').insert({reporter_id:u.id,reported_id:id,reason:reason});alert("Reported "+name);}
 async function loadConversations(){var u=(await supabaseClient.auth.getUser()).data.user;if(!u) return;var msgs=(await supabaseClient.from('messages').select('*').or('sender_id.eq.'+u.id+',receiver_id.eq.'+u.id).order('created_at',{ascending:false})).data||[];document.getElementById('listCard').classList.remove('hidden');if(!msgs.length){document.getElementById('profilesList').innerHTML="<p>No chats yet</p>";return;}var ids=[];msgs.forEach(function(m){var o=m.sender_id===u.id?m.receiver_id:m.sender_id;if(ids.indexOf(o)===-1) ids.push(o);});var profs=(await supabaseClient.from('profiles').select('*').in('id',ids)).data||[];var map={};profs.forEach(function(p){map[p.id]=p});document.getElementById('profilesList').innerHTML=ids.map(function(id){var p=map[id];if(!p) return '';var last=msgs.find(function(m){return m.sender_id===id||m.receiver_id===id});return '<div class="chatRow" onclick="openChat(\''+p.id+'\',\''+p.full_name+'\')"><img src="'+(p.photo_url||'https://via.placeholder.com/100')+'"><div style="flex:1"><b>'+p.full_name+', '+p.age+'</b><br><span style="font-size:13px;color:#888">'+(last?last.message.substring(0,40):'')+'</span></div><span>💬</span></div>';}).join('');}
 async function signUp(){var e=document.getElementById('email').value.trim();var p=document.getElementById('password').value;var r=await supabaseClient.auth.signUp({email:e,password:p});if(r.error) return alert(r.error.message);alert("Account created!");showProfile();askNotifPermission();}
-async function signIn(){var e=document.getElementById('email').value.trim();var p=document.getElementById('password').value;var r=await supabaseClient.auth.signInWithPassword({email:e,password:p});if(r.error) return alert(r.error.message);alert("Welcome back!") setOnline(true);showProfile();await loadMyProfile();updatePremiumUI();}
+async function signIn(){var e=document.getElementById('email').value.trim();var p=document.getElementById('password').value;var r=await supabaseClient.auth.signInWithPassword({email:e,password:p});if(r.error) return alert(r.error.message);alert("Welcome back!");showProfile();await loadMyProfile();updatePremiumUI();}
 async function forgotPassword(){var e=document.getElementById('email').value.trim();var r=await supabaseClient.auth.resetPasswordForEmail(e,{redirectTo:window.location.href});alert(r.error?r.error.message:"Reset sent");}
 function showProfile(){document.getElementById('authCard').classList.add('hidden');document.getElementById('profileCard').classList.remove('hidden');showMenu();updatePremiumUI();}
 async function showBadge(){ var v=await isVerified(); document.getElementById('myBadge').innerHTML=v?'<span class="badge">✅ Verified</span>':'<span class="badge" style="background:#ff9800">⏳ Not Verified</span>'; }
@@ -259,7 +259,7 @@ async function goPremium(method){
   }catch(e){ alert("Error: " + e.message); }
 }
     
-async function setOnline(v){var u=(await supabaseClient.auth.getUser()).data.user;if(u) await supabaseClient.from('profiles').update({is_online:v,last_seen:new Date().toISOString()}).eq('id',u.id);}
+
 </script>
 </body>
 </html>

@@ -171,9 +171,9 @@ async function goPremium(method){
   if(method === "HELLO PAISA") num = "0683015925";
   var msg = "Did you send "+selectedAmount+" ("+selectedPlanName+") to "+method+"?\n\n";
   if(method === "HELLO PAISA"){
-    msg += "Hello Paisa: 0683015925\nName: Whosayn Twaha\n\nPress OK to save payment to Supabase.";
+    msg += "Hello Paisa: 0683015925\nName: Whosayn Twaha\n\nPress OK to confirm your payment .";
   } else {
-    msg += "Mpamba: 0886702139\nAirtel: 0982113701\nName: Whosayn Twaha\n\nPress OK to save payment to Supabase.";
+    msg += "Mpamba: 0886702139\nAirtel: 0982113701\nName: Whosayn Twaha\n\nPress OK to confirm your payment .";
   }
   if(!confirm(msg)) return;
   var u=(await supabaseClient.auth.getUser()).data.user;
@@ -182,7 +182,7 @@ async function goPremium(method){
   var r = await supabaseClient.from('payments').insert({user_id: u.id, user_name: myName, plan: selectedPlanName, amount: selectedAmount, method: method, status: 'pending'});
   if(r.error){ alert("Supabase Error: "+r.error.message); return; }
   updatePremiumUI(); showToast("🎉 Payment Saved! Waiting for Approval 💎");
-  alert("🎉 Thank you! Payment SAVED to Supabase!\nPlan: "+selectedPlanName+" - "+selectedAmount+"\nPaid via: "+method+" ("+num+")\nStatus: PENDING - Admin will check and approve.");
+  alert("🎉 Thank you! Payment SAVED !\nPlan: "+selectedPlanName+" - "+selectedAmount+"\nPaid via: "+method+" ("+num+")\nStatus: PENDING - Admin will check and approve.");
 }
 async function cancelPremium(){ return alert("To cancel VIP, please contact Admin on WhatsApp. Your VIP stays active until it expires."); }
   

@@ -54,9 +54,10 @@ By signing up, you agree to our
 <h3 style="margin:0">💎 PREMIUM - MALAWI LOVE <span id="myPremiumBadge" style="display:none; background:black; color:gold; padding:3px 8px; border-radius:20px;">👑 GOLD VIP</span></h3>
 <p id="premiumText" class="small">See Who Liked You + Premium Badge!</p>
 <p style="margin:8px 0 0"><b>Choose Your Plan:</b></p>
-<button class="planBtn" onclick="selectPlan('weekly','MK 2,500','Weekly',this)">📅 Weekly - <b>MK 2,500</b></button>
-<button class="planBtn selected" onclick="selectPlan('monthly','MK 5,000','Monthly',this)">📅 Monthly - <b>MK 5,000</b> ⭐ Popular</button>
-<button class="planBtn" onclick="selectPlan('3months','MK 10,000','3 Months',this)">📅 3 Months - <b>MK 10,000</b> 🔥 BEST DEAL</button>
+<button class="planBtn" id="planWeekly" onclick="selectPlan('weekly','MK 2,500','Weekly',this)">📅 Weekly - <b>MK 2,500</b></button>
+<button class="planBtn selected" id="planMonthly" onclick="selectPlan('monthly','MK 5,000','Monthly',this)">📅 Monthly - <b>MK 5,000</b> ⭐ Popular</button>
+<button class="planBtn" id="plan3months" onclick="selectPlan('3months','MK 10,000','3 Months',this)">📅 3 Months - <b>MK 10,000</b> 🔥 BEST DEAL</button>
+
 <div class="payBox">
 <div style="display:flex;gap:8px;margin:6px 0">
 <button onclick="showCountry('MW')" id="btnMW" style="flex:1;background:#111;color:#fff;border:0;padding:10px;font-weight:bold">🇲🇼 Malawi</button>

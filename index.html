@@ -260,7 +260,6 @@ async function goPremium(method){
 }
     
 async function setOnline(v){var u=(await supabaseClient.auth.getUser()).data.user;if(u) await supabaseClient.from('profiles').update({is_online:v,last_seen:new Date().toISOString()}).eq('id',u.id);}
-setOnline(true); setInterval(()=>setOnline(true),15000); window.addEventListener('beforeunload',()=>setOnline(false));
 </script>
 </body>
 </html>

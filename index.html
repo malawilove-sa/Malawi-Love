@@ -51,7 +51,25 @@ button{width:100%;padding:14px;background:linear-gradient(90deg,#ff4d6d,#ff758f)
 <p><b>📸 Extra Photo 4</b></p><div class="photoBox"><img id="photoPreview4"><input type="file" id="photoFile4" accept="image/*" onchange="previewPhoto('photoFile4','photoPreview4')"><button onclick="uploadPhoto('photoFile4','photo_url4')" style="background:#ff9800">Upload Photo 4</button><input id="photo_url4" placeholder="Photo 4 URL"></div>
 <button onclick="saveProfile()">Save Profile ❤️</button><button onclick="signOut()" style="background:#eee;color:#333">Logout</button><button onclick="deleteMyAccount()" style="background:#fff;color:red;border:2px solid red">Delete My Account</button>
 </div>
+<div id="settingsCard" class="card hidden">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<h2 style="margin:0">⚙️ App Settings</h2>
+<button onclick="document.getElementById('settingsCard').classList.add('hidden');document.getElementById('profileCard').classList.remove('hidden');window.scrollTo(0,0)" style="background:#eee;border:none;border-radius:50%;width:38px;height:38px;font-size:18px">✖️</button>
+</div>
 
+<h3 style="margin:18px 0 8px">🔒 Privacy & Safety</h3>
+<div style="background:#f8f8f8;border-radius:14px;padding:14px">
+<p style="margin:0 0 8px"><b>Who can message me?</b></p>
+<select id="settingWhoCanMessage" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;font-size:15px">
+<option value="everyone">Everyone</option>
+<option value="matches">Matches only</option>
+</select>
+<p style="margin:8px 0 0;font-size:13px;color:#666">If you choose "Matches only", only people you liked can message you.</p>
+</div>
+
+<button onclick="alert('✅ Setting saved!')" style="background:#111;color:#fff;width:100%;padding:14px;border:none;border-radius:12px;font-weight:bold;margin-top:14px">Save Settings</button>
+<button onclick="document.getElementById('settingsCard').classList.add('hidden');document.getElementById('profileCard').classList.remove('hidden');window.scrollTo(0,0)" style="background:#fff;color:#111;border:1px solid #eee;width:100%;padding:12px;border-radius:12px;margin-top:8px">← Back to Profile</button>
+</div>
 <div id="listCard" class="card hidden"><h2 id="listTitle">💘 People</h2><div id="filterBox" class="filterBox"><p style="margin:0 0 6px"><b>🔍 Filter People</b></p><select id="fCountry"><option value="">All Countries</option><option>Malawi</option><option>South Africa</option><option>Zambia</option><option>Zimbabwe</option><option>Mozambique</option><option>Other</option></select><input id="fCity" placeholder="City"><select id="fGender"><option value="">All Genders</option><option>Male</option><option>Female</option></select><div style="display:flex;gap:8px"><input id="fAgeMin" type="number" placeholder="Age From"><input id="fAgeMax" type="number" placeholder="Age To"></div><button onclick="applyFilters()" style="background:#111">Apply Filters 🔍</button><button onclick="clearFilters()" style="background:#fff;color:#333;border:2px solid #ffe0e6">Clear Filters</button></div><div id="profilesList"></div></div>
  
 <div id="chatCard" class="card hidden"><div style="display:flex;align-items:center;justify-content:space-between;padding:0 4px 8px"><h2 id="chatTitle" style="margin:0;font-size:18px">Chat</h2><div style="display:flex;gap:6px"><button onclick="closeChat()" style="background:#f1f1f1;color:#333;border:none;border-radius:20px;padding:6px 12px;font-size:13px;cursor:pointer">✕ Close</button></div></div><div id="chatMessages" class="chatBox"></div><div style="display:flex;align-items:center;gap:8px;padding-top:10px"><input id="chatInput" oninput="setTyping()" placeholder="Type message..." style="flex:1;height:44px;border-radius:22px;border:1px solid #e5e5e5;padding:0 16px;font-size:15px;outline:none;background:#f8f8f8"><button onclick="sendVoice()" style="background:#fff;color:#ff4081;border:1px solid #ffe0e6;border-radius:50%;width:44px;height:44px;min-width:44px;font-size:18px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,0.08)">🎤</button><button onclick="sendMessage()" style="background:#ff4081;color:#fff;border:none;border-radius:50%;width:44px;height:44px;min-width:44px;font-size:18px;cursor:pointer;box-shadow:0 2px 6px rgba(255,64,129,0.4)">➤</button></div></div>

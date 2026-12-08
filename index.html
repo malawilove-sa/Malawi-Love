@@ -306,7 +306,17 @@ async function makeMePremium() {
 }
 
     
-
+async function saveSettingsReal(){
+  const val = document.getElementById('settingWhoCanMessage').value;
+  localStorage.setItem('whoCanMessage', val);
+  try{
+    const { data:{ user } } = await supabase.auth.getUser();
+    if(user){
+      await supabase.from('profiles').update({ who_can_message: val }).eq('id', user.id);
+    }
+  }catch(e){}
+  alert('✅ Setting saved!');
+}
 </script>
 </body>
 </html>

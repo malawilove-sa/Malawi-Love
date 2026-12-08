@@ -317,6 +317,16 @@ async function saveSettingsReal(){
   }catch(e){}
   alert('✅ Setting saved!');
 }
+async function loadSettingsReal(){
+  try{
+    const { data:{ user } } = await supabase.auth.getUser();
+    if(!user) return;
+    const { data } = await supabase.from('profiles').select('who_can_message').eq('id', user.id).single();
+    if(data && data.who_can_message){
+      document.getElementById('settingWhoCanMessage').value = data.who_can_message;
+    }
+  }catch(e){}
+}
 </script>
 </body>
 </html>

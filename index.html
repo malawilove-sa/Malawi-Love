@@ -39,44 +39,7 @@ button{width:100%;padding:14px;background:linear-gradient(90deg,#ff4d6d,#ff758f)
 
 <div id="profileCard" class="card hidden">
 <h2 style="margin:0">Your Profile ❤️ <span id="myBadge"></span> <span id="myPremiumBadge"></span></h2>
-<div id="premiumBox" class="premiumBox">
-<h3 style="margin:0">💎 PREMIUM - MALAWI LOVE <span id="myPremiumBadge" style="display:none; background:black; color:gold; padding:3px 8px; border-radius:20px;">👑 GOLD VIP</span></h3>
-<p id="premiumText" class="small">See Who Liked You + Premium Badge!</p>
-<p style="margin:8px 0 0"><b>Choose Your Plan:</b></p>
-<button class="planBtn" id="planWeekly" onclick="selectPlan('weekly','MK 2,500','Weekly',this)">📅 Weekly - <b>MK 2,500</b></button>
-<button class="planBtn selected" id="planMonthly" onclick="selectPlan('monthly','MK 5,000','Monthly',this)">📅 Monthly - <b>MK 5,000</b> ⭐ Popular</button>
-<button class="planBtn" id="plan3months" onclick="selectPlan('3months','MK 10,000','3 Months',this)">📅 3 Months - <b>MK 10,000</b> 🔥 BEST DEAL</button>
 
-<div class="payBox">
-<div style="display:flex;gap:8px;margin:6px 0">
-<button onclick="showCountry('MW')" id="btnMW" style="flex:1;background:#111;color:#fff;border:0;padding:10px;font-weight:bold">🇲🇼 Malawi</button>
-<button onclick="showCountry('SA')" id="btnSA" style="flex:1;background:#eee;color:#111;border:0;padding:10px;font-weight:bold">🇿🇦 South Africa</button>
-</div>
-
-<div id="payMW">
-<p style="margin:8px 0 2px"><b>TNM Mpamba:</b></p><p style="margin:0;font-size:18px;font-weight:bold">📱 0886702139</p><p style="margin:0">Name: Whosayn Twaha</p>
-<button onclick="copyNum('0886702139')" style="background:#fff;color:#111;border:2px solid #eee;padding:8px;font-size:13px">📋 Copy Mpamba</button>
-<p style="margin:10px 0 2px"><b>Airtel Money:</b></p><p style="margin:0;font-size:18px;font-weight:bold">📱 0982113701</p><p style="margin:0">Name: Whosayn Twaha</p>
-<button onclick="copyNum('0982113701')" style="background:#fff;color:#111;border:2px solid #eee;padding:8px;font-size:13px">📋 Copy Airtel</button> 
-</div>
-<div id="paySA" style="display:none">
-  <p style="margin:10px 0 2px"><b>Hello Paisa (South Africa):</b></p><p style="margin:0;font-size:18px;font-weight:bold">📱 0683015925</p><p style="margin:0">Name: Whosayn Twaha</p>
-  <button onclick="copyNum('0683015925')" style="background:#fff;color:#111;border:2px solid #eee;padding:8px;font-size:13px">📋 Copy Hello Paisa</button>
-</div>
-<p style="margin:10px 0 0;font-size:13px">1. Send money to one number<br>2. Press one button below<br>3. Admin will approve you</p>
-</div>
-<div id="activateMW">
-<button onclick="goPremium('MPAMBA')" style="background:linear-gradient(90deg,#FFD700,#FFA500);color:#111">💎 I Paid via Mpamba - Activate</button>
-<button onclick="goPremium('AIRTEL')" style="background:#111">💎 I Paid via Airtel - Activate</button>
-</div>
-<div id="activateSA" style="display:none">
-
-</div>
-  
- <button onclick="goPremium('Hello Paisa','0683015925')" style="background:#0b6b3a;color:#fff;padding:14px;width:100%;font-size:16px;font-weight:bold">✅ I Paid via Hello Paisa - Activate</button> 
-<button onclick="cancelPremium()" style="background:#fff;color:#888;border:1px solid #eee;font-size:12px;padding:8px">Cancel Premium (Test)</button>
-
-</div>
 <div class="verifyBox"><h3 style="margin:0">📸 Photo Verification</h3><p class="small" id="verifyText">Upload selfie holding ✌️</p><div class="photoBox"><img id="verifyPreview"><input type="file" id="verifyFile" accept="image/*" onchange="previewPhoto('verifyFile','verifyPreview')"><button onclick="uploadVerifyPhoto()" style="background:#4caf50">📸 Upload Selfie</button><input id="verify_url" placeholder="Verification URL"></div><button onclick="submitVerification()" style="background:#4caf50">✅ Submit</button></div>
 <input id="full_name" placeholder="Full Name *"><input id="age" type="number" placeholder="Age * 18+"><select id="gender"><option value="">Gender *</option><option>Male</option><option>Female</option></select><select id="country"><option value="">Country *</option><option>Malawi</option><option>South Africa</option><option>Zambia</option><option>Zimbabwe</option><option>Mozambique</option><option>Other</option></select><input id="city" placeholder="City *"><select id="looking_for"><option value="">Looking For</option><option>Male</option><option>Female</option></select><select id="relationship_type"><option value="">Relationship Type</option><option>Serious</option><option>Friendship</option><option>Marriage</option></select><textarea id="bio" placeholder="About Me..."></textarea><textarea id="looking_for_text" placeholder="What are you looking for?"></textarea>
 <p><b>📸 Main Photo *</b></p><div class="photoBox"><img id="photoPreview"><input type="file" id="photoFile" accept="image/*" onchange="previewPhoto('photoFile','photoPreview')"><button onclick="uploadPhoto('photoFile','photo_url')" style="background:#ff9800">Upload Main Photo</button><input id="photo_url" placeholder="Main Photo URL"></div>

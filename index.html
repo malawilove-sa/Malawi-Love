@@ -68,51 +68,7 @@ button{width:100%;padding:14px;background:linear-gradient(90deg,#ff4d6d,#ff758f)
 </div>
 
 <button onclick="saveSettingsReal()" style="background:#111;color:#fff;width:100%;padding:14px;border:none;border-radius:12px;font-weight:bold;margin-top:14px">Save Settings</button>
-<button onclick="document.getElementById('settingsCard').classList.add('hidden'); document.getElementById('settingsCard2').classList.add('hidden');">Close</button>
-</div>
-<div id="settingsCard2" class="card">
-<div id="settingsCard2" class="card hidden">
-<div style="text-align:center">
-<img id="settingsAvatar" src="" style="width:90px;height:90px;border-radius:50%;object-fit:cover;display:none">
-<br><br>
-<input type="file" id="avatarInput" accept="image/*" style="display:none" onchange="uploadAvatar(this)">
-<button onclick="document.getElementById('avatarInput').click()">Change Profile Picture</button>
-<p id="avatarStatus"></p>
-</div>
-<hr>
-<h4>Privacy</h4>
-<label>Who can see my profile</label><select id="set_profile_visibility" onchange="saveSetting('profile_visibility',this.value)"><option value="everyone">Everyone</option><option value="matches">Matches Only</option><option value="nobody">Nobody</option></select><br>
-<label>Show online status</label><input type="checkbox" id="set_show_online" onchange="saveSetting('show_online',this.checked)"><br>
-<label>Show last seen</label><input type="checkbox" id="set_show_last_seen" onchange="saveSetting('show_last_seen',this.checked)"><br>
-<label>Read receipts</label><input type="checkbox" id="set_read_receipts" onchange="saveSetting('read_receipts',this.checked)"><br>
-<hr>
-<h4>Notifications</h4>
-<label>New Match</label><input type="checkbox" id="set_notify_match" onchange="saveSetting('notify_match',this.checked)"><br>
-<label>New Message</label><input type="checkbox" id="set_notify_message" onchange="saveSetting('notify_message',this.checked)"><br>
-<label>New Like</label><input type="checkbox" id="set_notify_like" onchange="saveSetting('notify_like',this.checked)"><br>
-<label>Sound</label><input type="checkbox" id="set_notify_sound" onchange="saveSetting('notify_sound',this.checked)"><br>
-<hr>
-<h4>Discovery</h4>
-<label>Show me</label><select id="set_show_gender" onchange="saveSetting('show_gender',this.value)"><option value="everyone">Everyone</option><option value="male">Men</option><option value="female">Women</option></select><br>
-<label>Age Min</label><input type="number" id="set_age_min" value="18" onchange="saveSetting('age_min',parseInt(this.value))"><br>
-<label>Age Max</label><input type="number" id="set_age_max" value="35" onchange="saveSetting('age_max',parseInt(this.value))"><br>
-<label>Max Distance (km)</label><input type="number" id="set_max_distance" value="50" onchange="saveSetting('max_distance',parseInt(this.value))"><br>
-<hr>
-<h4>Account</h4>
-<button onclick="changePassword()">Change Password</button><br><br>
-<button onclick="logoutUser()">Log Out</button><br><br>
-<button onclick="deleteAccount()" style="color:red">Delete Account</button>
-</div>
-<script>
-async function loadSettings(){var u=(await supabaseClient.auth.getUser()).data.user;if(!u)return;var r=await supabaseClient.from('profiles').select('*').eq('id',u.id).single();var p=r.data||{};if(p.avatar_url){var img=document.getElementById('settingsAvatar');img.src=p.avatar_url;img.style.display='block';}['profile_visibility','show_gender'].forEach(function(k){var el=document.getElementById('set_'+k);if(el&&p[k])el.value=p[k];});['show_online','show_last_seen','read_receipts','notify_match','notify_message','notify_like','notify_sound'].forEach(function(k){var el=document.getElementById('set_'+k);if(el)el.checked=p[k]!==false;});['age_min','age_max','max_distance'].forEach(function(k){var el=document.getElementById('set_'+k);if(el&&p[k])el.value=p[k];});}
-async function saveSetting(k,v){var u=(await supabaseClient.auth.getUser()).data.user;if(!u)return;var o={};o[k]=v;await supabaseClient.from('profiles').update(o).eq('id',u.id);}
-async function uploadAvatar(inp){var f=inp.files[0];if(!f)return;document.getElementById('avatarStatus').innerText='Uploading...';var u=(await supabaseClient.auth.getUser()).data.user;var path=u.id+'/'+Date.now()+'_'+f.name;var up=await supabaseClient.storage.from('avatars').upload(path,f,{upsert:true});if(up.error){document.getElementById('avatarStatus').innerText='Upload failed: '+up.error.message;return;}var pub=supabaseClient.storage.from('avatars').getPublicUrl(path);await supabaseClient.from('profiles').update({avatar_url:pub.data.publicUrl}).eq('id',u.id);document.getElementById('settingsAvatar').src=pub.data.publicUrl;document.getElementById('settingsAvatar').style.display='block';document.getElementById('avatarStatus').innerText='Profile picture updated!';}
-async function changePassword(){var em=prompt('Enter your email for password reset:');if(!em)return;await supabaseClient.auth.resetPasswordForEmail(em);alert('Password reset link sent to '+em);}
-async function logoutUser(){await supabaseClient.auth.signOut();location.reload();}
-async function deleteAccount(){if(!confirm('Delete your account forever? This cannot be undone.'))return;var u=(await supabaseClient.auth.getUser()).data.user;await supabaseClient.from('profiles').delete().eq('id',u.id);await supabaseClient.auth.signOut();alert('Account deleted');location.reload();}
-loadSettings();
-</script>
- <script>setInterval(function(){var a=document.getElementById('settingsCard');var b=document.getElementById('settingsCard2');if(a&&b){if(a.classList.contains('hidden'))b.classList.add('hidden');else b.classList.remove('hidden');}},500);</script>
+<button onclick="document.getElementById('settingsCard').classList.add('hidden');">Close</button>
 <div id="listCard" class="card hidden"><h2 id="listTitle">💘 People</h2><div id="filterBox" class="filterBox"><p style="margin:0 0 6px"><b>🔍 Filter People</b></p><select id="fCountry"><option value="">All Countries</option><option>Malawi</option><option>South Africa</option><option>Zambia</option><option>Zimbabwe</option><option>Mozambique</option><option>Other</option></select><input id="fCity" placeholder="City"><select id="fGender"><option value="">All Genders</option><option>Male</option><option>Female</option></select><div style="display:flex;gap:8px"><input id="fAgeMin" type="number" placeholder="Age From"><input id="fAgeMax" type="number" placeholder="Age To"></div><button onclick="applyFilters()" style="background:#111">Apply Filters 🔍</button><button onclick="clearFilters()" style="background:#fff;color:#333;border:2px solid #ffe0e6">Clear Filters</button></div><div id="profilesList"></div></div>
  
 <div id="chatCard" class="card hidden"><div style="display:flex;align-items:center;justify-content:space-between;padding:0 4px 8px"><h2 id="chatTitle" style="margin:0;font-size:18px">Chat</h2><div style="display:flex;gap:6px"><button onclick="closeChat()" style="background:#f1f1f1;color:#333;border:none;border-radius:20px;padding:6px 12px;font-size:13px;cursor:pointer">✕ Close</button></div></div><div id="chatMessages" class="chatBox"></div><div style="display:flex;align-items:center;gap:8px;padding-top:10px"><input id="chatInput" oninput="setTyping()" placeholder="Type message..." style="flex:1;height:44px;border-radius:22px;border:1px solid #e5e5e5;padding:0 16px;font-size:15px;outline:none;background:#f8f8f8"><button onclick="sendVoice()" style="background:#fff;color:#ff4081;border:1px solid #ffe0e6;border-radius:50%;width:44px;height:44px;min-width:44px;font-size:18px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,0.08)">🎤</button><button onclick="sendMessage()" style="background:#ff4081;color:#fff;border:none;border-radius:50%;width:44px;height:44px;min-width:44px;font-size:18px;cursor:pointer;box-shadow:0 2px 6px rgba(255,64,129,0.4)">➤</button></div></div>

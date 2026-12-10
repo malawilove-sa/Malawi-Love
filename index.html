@@ -252,7 +252,7 @@ async function sendVoice(){var micBtn=document.querySelector('[onclick="sendVoic
 async function signOut(){await supabaseClient.auth.signOut();location.reload();}
   
 async function deleteMyAccount(){if(!confirm("Delete forever?")) return;var u=(await supabaseClient.auth.getUser()).data.user;await supabaseClient.from('profiles').delete().eq('id',u.id);await supabaseClient.auth.signOut();location.reload();}
-supabaseClient.auth.getSession().then(function(s){if(s.data.session){showProfile();loadMyProfile();updatePremiumUI();checkNotifications();}});
+supabaseClient.auth.getSession().then(function(s){if(s.data.session){showProfile();loadMyProfile();updatePremiumUI();checkNotifications();setInterval(checkNotifications,30000);}});
 </script>
 <!-- INSTALL BUTTON -->
 <div id="installBox" style="display:none; text-align:center; margin:10px;">

@@ -346,9 +346,10 @@ async function loadSettingsReal(){
 if('serviceWorker' in navigator){navigator.serviceWorker.register('service-worker.js').then(function(){console.log('Malawi Love installed ready');}).catch(function(e){console.log('SW error',e);});}
  </script>
  <script>
+<script>
 var deferredPrompt=null;
-window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;var b=document.getElementById('installBtn');if(b)b.style.display='flex';});
-async function installApp(){if(deferredPrompt){deferredPrompt.prompt();var r=await deferredPrompt.userChoice;deferredPrompt=null;}else{alert('To install: Tap Chrome 3 dots > Add to Home screen');}}
- </script>
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;var box=document.getElementById('installBox');if(box)box.style.display='block';});
+async function installApp(){if(deferredPrompt){deferredPrompt.prompt();var r=await deferredPrompt.userChoice;deferredPrompt=null;var box=document.getElementById('installBox');if(box)box.style.display='none';}else{alert('To install: Tap Chrome 3 dots > Add to Home screen > Install');}}
+</script>
 </body>
 </html>

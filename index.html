@@ -205,7 +205,7 @@ async function goPremium(method){
   var myName = document.getElementById('full_name').value || "Unknown";
   var r = await supabaseClient.from('payments').insert({user_id: u.id, user_name: myName, plan: selectedPlanName, amount: selectedAmount, method: method, status: 'pending'});
   if(r.error){ alert("Supabase Error: "+r.error.message); return; }
-  updatePremiumUI(); showToast("🎉 Payment Saved! Waiting for Approval 💎");
+  (); showToast("🎉 Payment Saved! Waiting for Approval 💎");
   alert("🎉 Thank you! Payment SAVED !\nPlan: "+selectedPlanName+" - "+selectedAmount+"\nPaid via: "+method+" ("+num+")\nStatus: PENDING - Admin will check and approve.");
 }
          async function cancelPremium(){ return alert("To cancel VIP, please contact Admin on WhatsApp. Your VIP stays active until it expires."); }

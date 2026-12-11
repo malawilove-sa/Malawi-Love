@@ -19,12 +19,14 @@ async function loadPending(){
   let html='';
   data.forEach(p=>{
     let prof = profiles ? profiles.find(x => x.id === p.user_id) : null;
-    let name = prof ? (prof.username || prof.full_name || prof.display_name || prof.email || 'User') : 'User';
+    let name = prof ? (prof.username || prof.full_name || prof.display_name || prof.email || 'User') : (p.user_name || 'User');
     // HELLO PAISA ADDED - supports both countries, does not change Kwacha
     // If payment is Hello Paisa, show R / ZAR, else show MK / Kwacha as before
-    let isHelloPaisa = (p.payment_method === 'hello_paisa' || p.payment_method === 'Hello Paisa' || p.currency === 'ZAR');
+    // FIXED: checks both payment_method AND method, and any case HELLO PAISA
+    let rawMethod = p.payment_method || p.method || '';
+    let isHelloPaisa = (rawMethod.toLowerCase().includes('hello') || rawMethod.toLowerCase().includes('paisa') || p.currency === 'ZAR');
     let moneyText = isHelloPaisa ? `R ${p.amount} (ZAR - Hello Paisa 🇿🇦)` : `MK ${p.amount} (Kwacha 🇲🇼)`;
-    let methodText = p.payment_method || (isHelloPaisa ? 'Hello Paisa' : 'Kwacha');
+    let methodText = rawMethod || (isHelloPaisa ? 'Hello Paisa' : 'Kwacha');
     html+=`<div style="background:white; padding:12px; margin:10px 0; border-radius:10px; border:1px solid #ddd;">
     <b>${name}</b><br><small>${p.user_id}</small><br>${p.plan} - ${moneyText}<br><small>💳 ${methodText}</small><br><small>${p.created_at}</small><br>
     <button onclick="approvePayment('${p.id}', '${p.user_id}', '${p.plan}')" style="background:green; color:white; padding:10px 18px; border:none; border-radius:8px; margin-top:8px;">✅ APPROVE</button>
@@ -34,9 +36,11 @@ async function loadPending(){
 }
 async function approvePayment(id, userId, plan){
   let days = 30;
-  if(plan === 'weekly') days = 7;
-  if(plan === 'monthly') days = 30;
-  if(plan === '3months' || plan === '3Months') days = 90;
+  // FIXED: works even if plan is "Weekly", "WEEKLY", "Weekly MK 500", etc.
+  let pl = (plan || "").toLowerCase();
+  if(pl.includes('week')) days = 7;
+  else if(pl.includes('3')) days = 90;
+  else days = 30;
 
   let vipUntil = new Date();
   vipUntil.setDate(vipUntil.getDate() + days);
@@ -93,4 +97,4 @@ async function rejectVerification(userId){
 }
 loadVerifications();
 </script>  
-</body></html>    
+</body></html>      

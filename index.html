@@ -203,7 +203,9 @@ async function goPremium(method){
   var u=(await supabaseClient.auth.getUser()).data.user;
   if(!u) return alert("Please login first!");
 var myName = (document.getElementById('full_name') ? document.getElementById('full_name').value : "") || "Unknown";
-  var r = await supabaseClient.from('payments').insert({user_id: u.id, user_name: myName, plan: selectedPlanName, amount: selectedAmount, method: method, status: 'pending'});
+ var myName = (document.getElementById('full_name') ? document.getElementById('full_name').value : "") || "";
+if(!myName){ var profRes = await supabaseClient.from('profiles').select('username, full_name, display_name').eq('id', u.id).single(); if(profRes.data) myName = profRes.data.full_name || profRes.data.username || profRes.data.display_name || ""; }
+if(!myName) myName = u.email || "Unknown"; 
   if(r.error){ alert("Supabase Error: "+r.error.message); return; }
   if(window.showToast) showToast("🎉 Payment Saved! Waiting for Approval 💎");
   alert("🎉 Thank you! Payment SAVED !\nPlan: "+selectedPlanName+" - "+selectedAmount+"\nPaid via: "+method+" ("+num+")\nStatus: PENDING - Please wait for Admin to approve your payment.");

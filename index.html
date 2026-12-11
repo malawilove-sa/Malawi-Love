@@ -202,12 +202,12 @@ async function goPremium(method){
   if(!confirm(msg)) return;
   var u=(await supabaseClient.auth.getUser()).data.user;
   if(!u) return alert("Please login first!");
-  var myName = document.getElementById('full_name').value || "Unknown";
+var myName = (document.getElementById('full_name') ? document.getElementById('full_name').value : "") || "Unknown";
   var r = await supabaseClient.from('payments').insert({user_id: u.id, user_name: myName, plan: selectedPlanName, amount: selectedAmount, method: method, status: 'pending'});
   if(r.error){ alert("Supabase Error: "+r.error.message); return; }
-  showToast("🎉 Payment Saved! Waiting for Approval 💎");
-  alert("🎉 Thank you! Payment SAVED !\nPlan: "+selectedPlanName+" - "+selectedAmount+"\nPaid via: "+method+" ("+num+")\nStatus: PENDING - Admin will check and approve.");
-}
+  if(window.showToast) showToast("🎉 Payment Saved! Waiting for Approval 💎");
+  alert("🎉 Thank you! Payment SAVED !\nPlan: "+selectedPlanName+" - "+selectedAmount+"\nPaid via: "+method+" ("+num+")\nStatus: PENDING - Please wait for Admin to approve your payment.");
+}  
          async function cancelPremium(){ return alert("To cancel VIP, please contact Admin on WhatsApp. Your VIP stays active until it expires."); }
   
 async function isVerified(){ var u=(await supabaseClient.auth.getUser()).data.user; if(!u) return false; var d=await supabaseClient.from('profiles').select('verification_status,is_verified').eq('id',u.id).single(); var p=d.data; if(!p) return false; return p.verification_status==='approved' || p.is_verified===true; }

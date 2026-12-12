@@ -284,70 +284,40 @@ if ('serviceWorker' in navigator) {
 }
 </script>
 <script>
+    
 // --- PREMIUM AUTOMATIC ---
 async function checkPremium() {
-  const { data: { user } } = await supabase.auth.getUser();
+  const { data: { user } } = await supabaseClient.auth.getUser();
   if (!user) return;
-  const { data } = await supabase.from('profiles').select('is_premium, premium_until').eq('id', user.id).single();
+  const { data } = await supabaseClient.from('profiles').select('is_premium, premium_until').eq('id', user.id).single();
   if (data && data.is_premium) {
     const badge = document.getElementById('myPremiumBadge');
     if (badge) { badge.style.display = 'inline-block'; badge.innerText = '👑 GOLD VIP'; }
   }
-}
-
-async function makeMePremium() {
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) { alert('Login first Dada!'); return; }
-  const until = new Date(); until.setDate(until.getDate() + 30);
-  const { error } = await supabase.from('profiles').update({ is_premium: true, premium_until: until.toISOString() }).eq('id', user.id);
-  if (!error) { alert('🎉 You are now GOLD VIP for 30 days!'); location.reload(); }
-  else { alert('Error: ' + error.message); }
 }
 checkPremium();
-             
-async function checkPremium() {
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return;
-  const { data } = await supabase.from('profiles').select('is_premium, premium_until').eq('id', user.id).single();
-  if (data && data.is_premium) {
-    const badge = document.getElementById('myPremiumBadge');
-    if (badge) { badge.style.display = 'inline-block'; badge.innerText = '👑 GOLD VIP'; }
-  }
-}
-
-async function makeMePremium() {
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) { alert('Login first Dada!'); return; }
-  const until = new Date(); until.setDate(until.getDate() + 30);
-  const { error } = await supabase.from('profiles').update({ is_premium: true, premium_until: until.toISOString() }).eq('id', user.id);
-  if (!error) { alert('🎉 You are now GOLD VIP for 30 days!'); location.reload(); }
-  else { alert('Error: ' + error.message); }
-}
 
 async function saveSettingsReal(){
   const val = document.getElementById('settingWhoCanMessage').value;
   localStorage.setItem('whoCanMessage', val);
   try{
-    const db = (typeof supabaseClient !== 'undefined' ? supabaseClient : supabase);
-    const { data:{ user } } = await db.auth.getUser();
+    const { data:{ user } } = await supabaseClient.auth.getUser();
     if(user){
-      await db.from('profiles').update({ who_can_message: val }).eq('id', user.id);
+      await supabaseClient.from('profiles').update({ who_can_message: val }).eq('id', user.id);
     }
   }catch(e){}
   alert('✅ Setting saved!');
 }
 async function loadSettingsReal(){
   try{
-    const db = (typeof supabaseClient !== 'undefined' ? supabaseClient : supabase);
-    const { data:{ user } } = await db.auth.getUser();
+    const { data:{ user } } = await supabaseClient.auth.getUser();
     if(!user) return;
-    const { data } = await db.from('profiles').select('who_can_message').eq('id', user.id).single();
+    const { data } = await supabaseClient.from('profiles').select('who_can_message').eq('id', user.id).single();
     if(data && data.who_can_message){
       document.getElementById('settingWhoCanMessage').value = data.who_can_message;
     }
   }catch(e){}
-}    
-
+}
 </script>
  <script>
 if('serviceWorker' in navigator){navigator.serviceWorker.register('service-worker.js').then(function(){console.log('Malawi Love installed ready');}).catch(function(e){console.log('SW error',e);});}

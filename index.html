@@ -58,7 +58,41 @@ button[onclick*="startAudioCall"], .call-btn, .like-btn, .primary-btn{
 .interest, .tag, .pill{ background:#fff0eb !important; color:#c2410c !important; border-radius:999px !important; padding:6px 12px !important; font-size:13px !important; font-weight:600 !important; display:inline-block; margin:3px; }
 input, textarea, select{ border-radius:14px !important; border:1px solid #ffd9cc !important; padding:12px !important; }
 #bottomNav, .bottom-nav, .nav-bar{ background:#fff !important; border-top:1px solid #eee !important; border-radius:20px 20px 0 0 !important; } 
-</style>
+/* ===== PEOPLE SCREEN - Professional Card Look ===== */
+#peopleTab, #discoveryTab, #discovery{
+  background:#fff8f5 !important; padding:16px !important;
+}
+#peopleTab h2, #discoveryTab h2{
+  font-size:28px !important; font-weight:800 !important; letter-spacing:-0.5px !important;
+}
+/* Filter Card - White, Neat */
+#filterBox, .filter-box, .filters{
+  background:#ffffff !important; border-radius:20px !important;
+  padding:16px !important; box-shadow:0 8px 24px rgba(0,0,0,0.08) !important;
+  border:1px solid #ffe8e0 !important;
+}
+#filterBox input, #filterBox select, .filters input, .filters select{
+  background:#fff8f5 !important; border:1px solid #ffd9cc !important;
+  border-radius:14px !important; padding:12px !important; font-size:15px !important;
+}
+/* Apply Filters - Sunset Gradient like design */
+button[onclick*="Filter"], button[onclick*="filter"]{
+  background:linear-gradient(135deg,#ff5a3c,#ff8a00) !important;
+  color:#fff !important; border:none !important; padding:14px !important;
+  font-size:16px !important; font-weight:700 !important;
+  box-shadow:0 6px 16px rgba(255,90,60,0.35) !important;
+}
+/* Profile Cards - Big Photo Style */
+#peopleList > div, .person-card, .user-card{
+  background:#fff !important; border-radius:20px !important;
+  overflow:hidden !important; box-shadow:0 8px 24px rgba(0,0,0,0.10) !important;
+  margin-bottom:16px !important; border:none !important;
+}
+#peopleList img, .person-card img{
+  width:100% !important; height:320px !important; object-fit:cover !important;
+  border-radius:20px 20px 0 0 !important;
+}
+ </style>
 
 </head>
 <body>

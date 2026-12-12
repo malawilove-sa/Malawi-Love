@@ -92,6 +92,16 @@ button[onclick*="Filter"], button[onclick*="filter"]{
   width:100% !important; height:320px !important; object-fit:cover !important;
   border-radius:20px 20px 0 0 !important;
 }
+/* ===== FIX: Clear Filters + Bottom Space ===== */
+/* Clear Filters - Secondary - White */
+button[onclick*="clearFilters"], button[onclick*="Clear"]{
+  background:#fff !important; color:#111 !important;
+  border:1.5px solid #eee !important; box-shadow:none !important;
+}
+/* Bottom space so last card is not hidden behind nav */
+#peopleList, #peopleTab, #discoveryTab{
+  padding-bottom:120px !important;
+}
  </style>
 
 </head>

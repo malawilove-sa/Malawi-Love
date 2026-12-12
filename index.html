@@ -30,7 +30,35 @@ button{width:100%;padding:15px;background:#111;color:#fff;border:none;border-rad
 .payBox{background:#fff;border:2px dashed #FFA500;border-radius:14px;padding:12px;margin:10px 0;text-align:left}
 .planBtn{padground:#fff;color:#111;border:2px solid #eee;border-radius:14px;font-size:14px;margin-top:8px} .planBtn.selected{background:linear-gradient(90deg,#FFD700,#FFA500);border-color:gold;color:#111}
 #profileCard{overflow-x:hidden !important;max-width:100% !important} #profileCard *{max-width:100% !important;box-sizing:border-box !important}
- </style>
+
+/* ===== MALAWI LOVE - International Professional Theme - Safe CSS Only ===== */
+:root{
+  --ml-sunset:#ff5a3c;
+  --ml-sunset2:#ff8a00;
+  --ml-green:#0f9d58;
+  --ml-black:#111111;
+  --ml-bg:#fff8f5;
+  --ml-card:#ffffff;
+  --ml-text:#1a1a1a;
+  --ml-muted:#8a8a8a;
+  --ml-radius:20px;
+}
+body{ background:var(--ml-bg) !important; color:var(--ml-text) !important; font-family:system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important; }
+button, .btn, [onclick*="like"], [onclick*="pass"]{ border-radius:999px !important; font-weight:700 !important; }
+#chatBox, #messagesBox, .message, .card, .profile-card, .user-card{
+  background:var(--ml-card) !important; border-radius:var(--ml-radius) !important;
+  box-shadow:0 8px 24px rgba(0,0,0,0.08) !important; border:1px solid #ffe8e0 !important;
+}
+#chatTitle, .header, .topbar{ background:linear-gradient(135deg, var(--ml-sunset), var(--ml-sunset2)) !important; color:#fff !important; border-radius:0 0 20px 20px !important; }
+button[onclick*="endAudioCall"], .decline, .pass-btn{ background:#ff3b30 !important; color:#fff !important; }
+button[onclick*="startAudioCall"], .call-btn, .like-btn, .primary-btn{
+  background:linear-gradient(135deg, var(--ml-sunset), var(--ml-sunset2)) !important; color:#fff !important;
+}
+.online-dot, .online{ background:var(--ml-green) !important; }
+.interest, .tag, .pill{ background:#fff0eb !important; color:#c2410c !important; border-radius:999px !important; padding:6px 12px !important; font-size:13px !important; font-weight:600 !important; display:inline-block; margin:3px; }
+input, textarea, select{ border-radius:14px !important; border:1px solid #ffd9cc !important; padding:12px !important; }
+#bottomNav, .bottom-nav, .nav-bar{ background:#fff !important; border-top:1px solid #eee !important; border-radius:20px 20px 0 0 !important; } 
+</style>
 
 </head>
 <body>

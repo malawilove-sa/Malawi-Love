@@ -340,7 +340,9 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('service-worke
 var deferredPrompt=null;
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;var box=document.getElementById('installBox');if(box)box.style.display='block';});
 async function installApp(){if(deferredPrompt){deferredPrompt.prompt();var r=await deferredPrompt.userChoice;deferredPrompt=null;var box=document.getElementById('installBox');if(box)box.style.display='none';}else{alert('To install: Tap Chrome 3 dots > Add to Home screen > Install');}}
-
+function showDiscovery(){document.querySelectorAll('.card').forEach(c=>c.classList.add('hidden'));document.getElementById('listCard').classList.remove('hidden');document.getElementById('listTitle').innerText='💘 Discovery';if(typeof loadProfiles==='function')loadProfiles();if(typeof applyFilters==='function')applyFilters();window.scrollTo(0,0);}
+function showLikedMe(){document.querySelectorAll('.card').forEach(c=>c.classList.add('hidden'));document.getElementById('listCard').classList.remove('hidden');document.getElementById('listTitle').innerText='❤️ Who Liked Me';if(typeof loadLikedMe==='function')loadLikedMe();window.scrollTo(0,0);}
+function showMessagesTab(){document.querySelectorAll('.card').forEach(c=>c.classList.add('hidden'));var m=document.getElementById('messagesCard')||document.getElementById('chatCard')||document.getElementById('listCard');m.classList.remove('hidden');if(typeof loadMessages==='function')loadMessages();window.scrollTo(0,0);}
 </script>
 </body>
 </html>

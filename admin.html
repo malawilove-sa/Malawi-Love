@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html><head><meta name="viewport" content="width=device-width, initial-scale=1"><title>Admin - Malawi Love</title>
+  <html><head><meta name="viewport" content="width=device-width, initial-scale=1"><title>Admin - Malawi Love</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head><body style="font-family:sans-serif; padding:15px; background:#fff8e1;">
 <h2>👑 ADMIN - Pending Payments</h2>
@@ -12,54 +12,55 @@ async function loadPending(){
   if(error){ document.getElementById('list').innerHTML = 'Error: '+error.message; return; }
   if(!data || data.length==0){ document.getElementById('list').innerHTML = 'No pending payments 🎉'; return; }
 
-  // Get all user names from profiles
   const userIds = data.map(p => p.user_id);
   const {data: profiles} = await supabaseClient.from('profiles').select('id, username, full_name, display_name, email').in('id', userIds);
 
   let html='';
   data.forEach(p=>{
     let prof = profiles ? profiles.find(x => x.id === p.user_id) : null;
-    let name = prof ? (prof.username || prof.full_name || prof.display_name || prof.email || 'User') : (p.user_name || 'User');
-    // HELLO PAISA ADDED - supports both countries, does not change Kwacha
-    // If payment is Hello Paisa, show R / ZAR, else show MK / Kwacha as before
-    // FIXED: checks both payment_method AND method, and any case HELLO PAISA
+    let name = (prof && (prof.full_name || prof.username || prof.display_name)) || p.name || p.email || 'User';
+    let emailText = p.email || (prof && prof.email) || '';
     let rawMethod = p.payment_method || p.method || '';
     let isHelloPaisa = (rawMethod.toLowerCase().includes('hello') || rawMethod.toLowerCase().includes('paisa') || p.currency === 'ZAR');
-    let moneyText = isHelloPaisa ? `R ${p.amount} (ZAR - Hello Paisa 🇿🇦)` : `MK ${p.amount} (Kwacha 🇲🇼)`;
+    let moneyText = p.amount || '';
+    if(isHelloPaisa && !moneyText.includes('R')) moneyText = 'R ' + moneyText;
+    if(!isHelloPaisa && !moneyText.includes('MK')) moneyText = 'MK ' + moneyText;
+    if(isHelloPaisa) moneyText += ' (ZAR - Hello Paisa 🇿🇦)';
+    else moneyText += ' (Kwacha 🇲🇼)';
     let methodText = rawMethod || (isHelloPaisa ? 'Hello Paisa' : 'Kwacha');
     html+=`<div style="background:white; padding:12px; margin:10px 0; border-radius:10px; border:1px solid #ddd;">
-    <b>${name}</b><br><small>${p.user_id}</small><br>${p.plan} - ${moneyText}<br><small>💳 ${methodText}</small><br><small>${p.created_at}</small><br>
+    <b>${name}</b><br><small>${emailText}</small><br><small>${p.user_id}</small><br>${p.plan_name || p.plan} - ${moneyText}<br><small>💳 ${methodText}</small><br><small>📱 Sent to: ${p.phone_sent_to || ''}</small><br><small>${p.created_at || ''}</small><br>
     <button onclick="approvePayment('${p.id}', '${p.user_id}', '${p.plan}')" style="background:green; color:white; padding:10px 18px; border:none; border-radius:8px; margin-top:8px;">✅ APPROVE</button>
+    <button onclick="rejectPayment('${p.id}')" style="background:red; color:white; padding:10px 18px; border:none; border-radius:8px; margin-top:8px;">❌ REJECT</button>
     </div>`;
   });
   document.getElementById('list').innerHTML=html;
 }
 async function approvePayment(id, userId, plan){
   let days = 30;
-  // FIXED: works even if plan is "Weekly", "WEEKLY", "Weekly MK 500", etc.
   let pl = (plan || "").toLowerCase();
   if(pl.includes('week')) days = 7;
   else if(pl.includes('3')) days = 90;
   else days = 30;
-
   let vipUntil = new Date();
   vipUntil.setDate(vipUntil.getDate() + days);
-
-  // 1. Approve payment
   const {error} = await supabaseClient.from('payments').update({status:'approved'}).eq('id', id);
   if(error){ alert(error.message); return; }
-
-  // 2. MAKE USER VIP - THIS FIXES MESSAGING!
   const {error: error2} = await supabaseClient.from('profiles').update({
     is_vip: true,
     is_premium: true,
     vip_until: vipUntil.toISOString(),
     premium_until: vipUntil.toISOString()
   }).eq('id', userId);
-
   if(error2){ alert('Payment approved BUT user not made VIP: ' + error2.message); return; }
-
   alert('✅ Approved! User is now GOLD VIP and can send messages!');
+  loadPending();
+}
+async function rejectPayment(id){
+  if(!confirm('Reject this payment?')) return;
+  const {error} = await supabaseClient.from('payments').update({status:'rejected'}).eq('id', id);
+  if(error){ alert(error.message); return; }
+  alert('❌ Rejected');
   loadPending();
 }
 loadPending();
@@ -75,7 +76,7 @@ async function loadVerifications(){
   let html='';
   data.forEach(p=>{
     html+=`<div style="background:white; padding:12px; margin:10px 0; border-radius:10px; border:1px solid #ddd;">
-    <b>${p.full_name||'User'}</b><br><small>${p.id}</small><br>
+    <b>${p.full_name||p.username||'User'}</b><br><small>${p.id}</small><br>
     <img src="${p.verification_photo||''}" style="width:200px; border-radius:10px;"><br>
     <button onclick="approveVerification('${p.id}')" style="background:green; color:white; padding:10px 18px; border:none; border-radius:8px; margin-top:8px;">✅ APPROVE VERIFIED</button>
     <button onclick="rejectVerification('${p.id}')" style="background:red; color:white; padding:10px 18px; border:none; border-radius:8px; margin-top:8px;">❌ REJECT</button>
@@ -96,5 +97,5 @@ async function rejectVerification(userId){
   loadVerifications();
 }
 loadVerifications();
-</script>  
-</body></html>      
+</script>
+</body></html>     

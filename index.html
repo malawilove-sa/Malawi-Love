@@ -67,12 +67,7 @@ button{width:100%;padding:15px;background:#111;color:#fff;border:none;border-rad
 <div id="settingsCard" class="card hidden">
 <div style="display:flex;justify-content:space-between;align-items:center">
 <h2 style="margin:0">⚙️ App Settings</h2>
-<div style="background:#FFF5F7;border-radius:14px;padding:14px;margin-top:14px">
-<p style="margin:0 0 8px"><b>🌍 Language / Chiyankhulo</b></p>
-<select id="langSelect" onchange="setLanguage(this.value)" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;font-size:15px">
-<option value="en">English</option>
-<option value="ny">Chichewa 🇲🇼</option>
-</select>
+
 </div> 
 <button onclick="document.getElementById('settingsCard').classList.add('hidden');document.getElementById('profileCard').classList.remove('hidden');window.scrollTo(0,0)" style="background:#eee;border:none;border-radius:50%;width:38px;height:38px;font-size:18px">✖️</button>
 </div>
@@ -334,33 +329,7 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('service-worke
 var deferredPrompt=null;
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;var box=document.getElementById('installBox');if(box)box.style.display='block';});
 async function installApp(){if(deferredPrompt){deferredPrompt.prompt();var r=await deferredPrompt.userChoice;deferredPrompt=null;var box=document.getElementById('installBox');if(box)box.style.display='none';}else{alert('To install: Tap Chrome 3 dots > Add to Home screen > Install');}}
-</script>
-<script>
-// MALAWI LOVE - Language - Safe, No Break
-const ML_LANG = {
-en:{welcome:"Welcome ❤️",findLove:"Find love in Malawi & Beyond",create:"Create Account",login:"Login",profile:"Your Profile ❤️",settings:"⚙️ App Settings",people:"💘 People",chat:"Chat",saveProfile:"Save Profile ❤️",logout:"Logout",getStarted:"Get Started ❤️",findLove2:"Find your love in Malawi & South Africa",typeMsg:"Type message..."},
-ny:{welcome:"Takulandirani ❤️",findLove:"Pezani chikondi ku Malawi & Beyond",create:"Pangani Akaunti",login:"Lowani",profile:"Mbiri Yanu ❤️",settings:"⚙️ Zokonda",people:"💘 Anthu",chat:"Cheza",saveProfile:"Sungani Mbiri ❤️",logout:"Tulukani",getStarted:"Yambani ❤️",findLove2:"Pezani chikondi chanu ku Malawi & South Africa",typeMsg:"Lembani uthenga..."}
-};
-function setLanguage(l){
-localStorage.setItem('ml_lang',l);
-applyLanguage();
-}
-function applyLanguage(){
-let l = localStorage.getItem('ml_lang') || 'en';
-let t = ML_LANG[l] || ML_LANG.en;
-let sel = document.getElementById('langSelect'); if(sel) sel.value = l;
-let chatInput = document.getElementById('chatInput'); if(chatInput) chatInput.placeholder = t.typeMsg;
-// Safe - only changes if element exists
-let map = {'authCard h2':t.welcome};
-try{
-let h = document.querySelector('#authCard h2'); if(h) h.innerText = t.welcome;
-let b1 = document.getElementById('tabSignup'); if(b1) b1.innerText = t.create;
-let b2 = document.getElementById('tabLogin'); if(b2) b2.innerText = t.login;
-let listT = document.getElementById('listTitle'); if(listT) listT.innerText = t.people;
-}catch(e){}
-}
-// Run on load
-setTimeout(applyLanguage,500);
+
 </script>
 </body>
 </html>

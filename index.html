@@ -102,6 +102,30 @@ button[onclick*="clearFilters"], button[onclick*="Clear"]{
 #peopleList, #peopleTab, #discoveryTab{
   padding-bottom:120px !important;
 }
+/* ===== FIX: Like / Chat Buttons - Force Sunset Style ===== */
+#peopleList button, #discoveryTab button, .person-card button{
+  border-radius:999px !important;
+}
+/* Like - By Action - MUST be Orange */
+#peopleList button[onclick*="like"], #peopleList button[onclick*="Like"],
+#discoveryTab button[onclick*="like"], #discoveryTab button[onclick*="Like"]{
+  background:linear-gradient(135deg,#ff5a3c,#ff8a00) !important;
+  color:#fff !important; border:none !important;
+  box-shadow:0 6px 16px rgba(255,90,60,0.35) !important;
+}
+/* Chat - By Action - MUST be White */
+#peopleList button[onclick*="chat"], #peopleList button[onclick*="Chat"],
+#discoveryTab button[onclick*="chat"], #discoveryTab button[onclick*="Chat"]{
+  background:#fff !important; color:#111 !important;
+  border:1.5px solid #eee !important; box-shadow:none !important;
+}
+/* If your buttons have no onclick - Fallback by order in card */
+#peopleList > div > button:first-of-type{
+  background:linear-gradient(135deg,#ff5a3c,#ff8a00) !important; color:#fff !important; border:none !important;
+}
+#peopleList > div > button:nth-of-type(2){
+  background:#fff !important; color:#111 !important; border:1.5px solid #eee !important;
+}
  </style>
 
 </head>

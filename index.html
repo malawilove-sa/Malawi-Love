@@ -509,7 +509,23 @@ async function saveMissedCall(fromName){
   }
 }
 
- </script>
+var currentTab = 'create';
+function showTab(tab){
+  currentTab = tab;
+  document.getElementById('tabCreate').classList.toggle('active', tab === 'create');
+  document.getElementById('tabLogin').classList.toggle('active', tab === 'login');
+  var mainBtn = document.getElementById('mainAuthBtn');
+  var signupFields = document.getElementById('signupFields');
+  if(tab === 'create'){
+    mainBtn.textContent = 'Create Account';
+    mainBtn.setAttribute('onclick', 'signUp()');
+    signupFields.style.display = 'block';
+  } else {
+    mainBtn.textContent = 'Login';
+    mainBtn.setAttribute('onclick', 'signIn()');
+    signupFields.style.display = 'none';
+  }
+} </script>
 <script>
 // Layout only - Hide Welcome if already logged in, else hide app
 supabaseClient.auth.getSession().then(function(r){

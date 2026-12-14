@@ -171,9 +171,10 @@ button[onclick*="clearFilters"], button[onclick*="Clear"]{
 </div>
 <input id="email" type="email" placeholder="Email">
 <div style="position:relative"><input id="password" type="password" placeholder="Password" style="padding-right:45px"><span onclick="togglePassword()" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);cursor:pointer;font-size:20px">👁️</span></div>
-<button id="btnSignup" onclick="signUp()">Create Account ❤️</button>
-<button id="btnLogin" onclick="signIn()" style="background:#111;display:none">Login</button>
-<p id="toggleLogin" style="text-align:center;font-size:14px;margin:12px 0 0;cursor:pointer;color:#ff4081;font-weight:700" onclick="var s=document.getElementById('signupFields');var bS=document.getElementById('btnSignup');var bL=document.getElementById('btnLogin');var isLogin=bL.style.display!=='none';if(isLogin){s.style.display='block';bS.style.display='block';bL.style.display='none';this.innerText='Already have an account? Login ›';}else{s.style.display='none';bS.style.display='none';bL.style.display='block';this.innerText='‹ No account? Create Account'}">Already have an account? Login ›</p>
+<div style="display:flex;gap:10px;margin-top:10px">
+<button id="btnSignup" onclick="signUp()" style="flex:1;margin-top:0">Create Account ❤️</button>
+<button id="btnLogin" onclick="signIn()" style="flex:1;margin-top:0;background:#fff;color:#111;border:2px solid #111">Login</button>
+</div>
 <button onclick="forgotPassword()" style="background:#fff;color:#111;border:2px solid #eee">Forgot Password?</button>
 <p id="authMsg"></p>
 </div>

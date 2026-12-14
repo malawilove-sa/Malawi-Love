@@ -500,8 +500,8 @@ async function saveMissedCall(fromName){
     chatBox.appendChild(m);
   }
 }
-let currentTab = 'create';
 
+let currentTab = 'create';
 function showTab(tab){
   currentTab = tab;
   var cBtn = document.getElementById('tabCreate');
@@ -520,15 +520,9 @@ function showTab(tab){
     signupFields.style.display = 'none';
   }
 }
-
 function handleAuth(){
-  if(currentTab === 'create'){
-    signUp();
-  } else {
-    signIn();
-  }
-}
- </script>
+  if(currentTab === 'create'){ signUp(); } else { signIn(); }
+} </script>
 <script>
 // Layout only - Hide Welcome if already logged in, else hide app
 supabaseClient.auth.getSession().then(function(r){

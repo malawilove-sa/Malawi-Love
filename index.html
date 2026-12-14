@@ -124,7 +124,7 @@ button[onclick*="startAudioCall"],.call-btn,.like-btn,.primary-btn{background:li
 <div style="position:relative"><input id="password" type="password" placeholder="Password" style="padding-right:45px"><span onclick="togglePassword()" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);cursor:pointer;font-size:20px">👁️</span></div>
 
 <!-- ONE BUTTON - Changes: Create Account / Login -->
-<button id="mainAuthBtn" onclick="handleAuth()" style="width:100%; padding:14px; border:none; border-radius:50px; background:#111; color:white; font-weight:bold; font-size:16px; margin-top:10px;">Create Account</button>
+<button type="button" id="mainAuthBtn" onclick="signUp()" class="mainAuthBtn">Create Account</button> 
 
 <button onclick="forgotPassword()" style="background:#fff;color:#111;border:2px solid #eee">Forgot Password?</button>
 <p id="authMsg"></p>

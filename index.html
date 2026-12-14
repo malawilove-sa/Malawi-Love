@@ -551,5 +551,23 @@ async function saveMissedCall(fromName){
   }
 }
  </script>
+<script>
+// Layout only - Hide Welcome if already logged in, else hide app
+supabaseClient.auth.getSession().then(function(r){
+  var u = r.data && r.data.session && r.data.session.user;
+  if(u){
+    document.getElementById('authCard').classList.add('hidden');
+    showMenu();
+    goMenu('discovery');
+  } else {
+    document.getElementById('authCard').classList.remove('hidden');
+    document.getElementById('listCard').classList.add('hidden');
+    document.getElementById('profileCard').classList.add('hidden');
+    document.getElementById('chatCard').classList.add('hidden');
+    document.getElementById('goldCard').classList.add('hidden');
+    document.getElementById('bottomNav').classList.add('hidden');
+  }
+});
+</script>
 </body>
 </html>

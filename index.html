@@ -94,17 +94,15 @@ button[onclick*="startAudioCall"],.call-btn,.like-btn,.primary-btn{background:li
 
 <div id="authCard" class="card">
 <h2 style="margin:0">Welcome ❤️</h2>
- <!-- TOP TABS - CREATE / LOGIN -->
-<div style="display:flex; background:#f0f0f0; border-radius:50px; padding:4px; margin-bottom:20px;">
-  <button type="button" id="tabCreate" onclick="showTab('create')" style="flex:1; padding:12px; border:none; border-radius:50px; background:#111; color:white; font-weight:bold; font-size:15px;">
-    Create Account
-  </button>
-  <button type="button" id="tabLogin" onclick="showTab('login')" style="flex:1; padding:12px; border:none; border-radius:50px; background:transparent; color:#333; font-weight:bold; font-size:15px;">
-    Login
-  </button>
+ <!-- TOP TABS -->
+<div style="display:flex; background:#f0f0f0; border-radius:50px; padding:4px; margin-bottom:15px;">
+  <button type="button" id="tabCreate" onclick="showTab('create')" style="flex:1; padding:12px; border:none; border-radius:50px; background:#111; color:white; font-weight:bold; font-size:15px;">Create Account</button>
+  <button type="button" id="tabLogin" onclick="showTab('login')" style="flex:1; padding:12px; border:none; border-radius:50px; background:transparent; color:#333; font-weight:bold; font-size:15px;">Login</button>
 </div>
-<p style="color:#666;font-size:14px;margin:6px 0 12px">Find love in Malawi & Beyond</p>
+
+<!-- NEW USER FORM - Shows only on Create -->
 <div id="signupFields">
+<p style="color:#666;font-size:14px;margin:6px 0 12px">Find love in Malawi & Beyond</p>
 <input id="fullNameSignup" placeholder="Full Name">
 <input id="ageSignup" type="number" placeholder="Age">
 <select id="genderSignup"><option value="">Select Gender</option><option>Male</option><option>Female</option></select>
@@ -115,10 +113,12 @@ button[onclick*="startAudioCall"],.call-btn,.like-btn,.primary-btn{background:li
 <input id="photoSignup" type="file" accept="image/*" required style="display:none">
 <p id="photoError" style="display:none;color:#CE1126;font-size:13px;font-weight:700;margin:4px 0">⚠️ Please upload your profile photo - Photo is required</p>
 </div>
+
+<!-- OLD USER - Email + Password - Always visible, together with button -->
 <input id="email" type="email" placeholder="Email">
 <div style="position:relative"><input id="password" type="password" placeholder="Password" style="padding-right:45px"><span onclick="togglePassword()" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);cursor:pointer;font-size:20px">👁️</span></div>
 
-<!-- ONE MAIN BUTTON - Changes with Tab -->
+<!-- ONE BUTTON - Changes: Create Account / Login -->
 <button id="mainAuthBtn" onclick="handleAuth()" style="width:100%; padding:14px; border:none; border-radius:50px; background:#111; color:white; font-weight:bold; font-size:16px; margin-top:10px;">Create Account</button>
 
 <button onclick="forgotPassword()" style="background:#fff;color:#111;border:2px solid #eee">Forgot Password?</button>

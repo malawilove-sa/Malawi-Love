@@ -499,6 +499,20 @@ async function saveMissedCall(fromName){
     chatBox.appendChild(m);
   }
 }
+function showTab(tab){
+  let cBtn = document.getElementById('tabCreate');
+  let lBtn = document.getElementById('tabLogin');
+  if(tab === 'create'){
+    cBtn.style.background = '#111'; cBtn.style.color = 'white';
+    lBtn.style.background = 'transparent'; lBtn.style.color = '#333';
+    // Show Create form, Hide Login form - we will connect in STEP 1b
+    alert("Create tab clicked - STEP 1 test OK");
+  } else {
+    lBtn.style.background = '#111'; lBtn.style.color = 'white';
+    cBtn.style.background = 'transparent'; cBtn.style.color = '#333';
+    alert("Login tab clicked - STEP 1 test OK");
+  }
+}
  </script>
 <script>
 // Layout only - Hide Welcome if already logged in, else hide app

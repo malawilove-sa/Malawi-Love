@@ -500,7 +500,34 @@ async function saveMissedCall(fromName){
     chatBox.appendChild(m);
   }
 }
+let currentTab = 'create';
 
+function showTab(tab){
+  currentTab = tab;
+  var cBtn = document.getElementById('tabCreate');
+  var lBtn = document.getElementById('tabLogin');
+  var mainBtn = document.getElementById('mainAuthBtn');
+  var signupFields = document.getElementById('signupFields');
+  if(tab === 'create'){
+    cBtn.style.background = '#111'; cBtn.style.color = 'white';
+    lBtn.style.background = 'transparent'; lBtn.style.color = '#333';
+    mainBtn.textContent = 'Create Account';
+    signupFields.style.display = 'block';
+  } else {
+    lBtn.style.background = '#111'; lBtn.style.color = 'white';
+    cBtn.style.background = 'transparent'; cBtn.style.color = '#333';
+    mainBtn.textContent = 'Login';
+    signupFields.style.display = 'none';
+  }
+}
+
+function handleAuth(){
+  if(currentTab === 'create'){
+    signUp();
+  } else {
+    signIn();
+  }
+}
  </script>
 <script>
 // Layout only - Hide Welcome if already logged in, else hide app

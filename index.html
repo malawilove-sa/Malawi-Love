@@ -94,6 +94,15 @@ button[onclick*="startAudioCall"],.call-btn,.like-btn,.primary-btn{background:li
 
 <div id="authCard" class="card">
 <h2 style="margin:0">Welcome ❤️</h2>
+ <!-- TOP TABS - CREATE / LOGIN -->
+<div style="display:flex; background:#f0f0f0; border-radius:50px; padding:4px; margin-bottom:20px;">
+  <button type="button" id="tabCreate" onclick="showTab('create')" style="flex:1; padding:12px; border:none; border-radius:50px; background:#111; color:white; font-weight:bold; font-size:15px;">
+    Create Account
+  </button>
+  <button type="button" id="tabLogin" onclick="showTab('login')" style="flex:1; padding:12px; border:none; border-radius:50px; background:transparent; color:#333; font-weight:bold; font-size:15px;">
+    Login
+  </button>
+</div>
 <p style="color:#666;font-size:14px;margin:6px 0 12px">Find love in Malawi & Beyond</p>
 <div id="signupFields">
 <input id="fullNameSignup" placeholder="Full Name">

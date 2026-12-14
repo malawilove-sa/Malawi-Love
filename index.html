@@ -465,7 +465,7 @@ async function loadSettingsReal(){
   }catch(e){}
 }
 </script>
- <script>
+  <script>
 if('serviceWorker' in navigator){navigator.serviceWorker.register('service-worker.js').then(function(){console.log('Malawi Love installed ready');}).catch(function(e){console.log('SW error',e);});}
  </script>
  <script>
@@ -528,6 +528,25 @@ function showTab(tab){
 
  </script>
 <script>
+var currentTab = 'create';
+function showTab(tab){
+  currentTab = tab;
+  document.getElementById('tabCreate').classList.toggle('active', tab === 'create');
+  document.getElementById('tabLogin').classList.toggle('active', tab === 'login');
+  var mainBtn = document.getElementById('mainAuthBtn');
+  var signupFields = document.getElementById('signupFields');
+  if(tab === 'create'){
+    mainBtn.textContent = 'Create Account';
+    mainBtn.setAttribute('onclick', 'signUp()');
+    signupFields.style.display = 'block';
+  } else {
+    mainBtn.textContent = 'Login';
+    mainBtn.setAttribute('onclick', 'signIn()');
+    signupFields.style.display = 'none';
+  }
+}
+</script>
+ <script>
 // Layout only - Hide Welcome if already logged in, else hide app
 supabaseClient.auth.getSession().then(function(r){
   var u = r.data && r.data.session && r.data.session.user;

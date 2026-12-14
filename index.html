@@ -69,6 +69,10 @@ button:active{transform:scale(.98)}
 .interest,.tag,.pill{background:#fff0eb;color:#c2410c;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;display:inline-block;margin:3px}
 button[onclick*="endAudioCall"],.decline,.pass-btn{background:#ff3b30 !important;color:#fff !important}
 button[onclick*="startAudioCall"],.call-btn,.like-btn,.primary-btn{background:linear-gradient(135deg,var(--ml-sunset),var(--ml-sunset2)) !important;color:#fff !important}
+/* Chat header - no overlap */
+#chatHeader{display:flex !important;align-items:center !important;gap:8px !important;flex-wrap:nowrap !important;padding:10px !important}
+#chatHeader h3,#chatHeader div:first-child,#chatTitle{flex:1 !important;min-width:0 !important;white-space:nowrap !important;overflow:hidden !important;text-overflow:ellipsis !important;font-size:16px !important}
+#chatHeader button{width:auto !important;flex-shrink:0 !important;padding:8px 12px !important;font-size:13px !important;margin:0 !important}
 </style>
 </head>
 <body>

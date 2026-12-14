@@ -100,6 +100,11 @@ button[onclick*="startAudioCall"],.call-btn,.like-btn,.primary-btn{background:li
   <button type="button" id="tabCreate" class="authTab active" onclick="showTab('create')">Create Account</button>
   <button type="button" id="tabLogin" class="authTab" onclick="showTab('login')">Login</button>
 </div>
+<style>
+.authTabs{display:flex; background:#f0f0f0; border-radius:50px; padding:4px; margin-bottom:15px;}
+.authTab{flex:1; padding:12px; border:none; border-radius:50px; background:transparent; color:#333; font-weight:700; font-size:15px; cursor:pointer;}
+.authTab.active{background:#111; color:#fff;}
+</style> 
 <!-- NEW USER FORM - Shows only on Create -->
 <div id="signupFields">
 <p style="color:#666;font-size:14px;margin:6px 0 12px">Find love in Malawi & Beyond</p>

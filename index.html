@@ -406,7 +406,7 @@ var myName = (document.getElementById('full_name') ? document.getElementById('fu
 if(!myName){ var profRes = await supabaseClient.from('profiles').select('username, full_name, display_name').eq('id', u.id).single(); if(profRes.data) myName = profRes.data.full_name || profRes.data.username || profRes.data.display_name || ""; }
 if(!myName) myName = u.email || "Unknown";
 
-var r = await supabaseClient.from('payments').insert([{ user_id: u.id, name: myName, email: u.email, plan: selectedPlan, plan_name: selectedPlanName, amount: selectedAmount, method: method, phone_sent_to: num, status: 'pending' }]);
+var r = await supabaseClient.from('payments').insert([{ user_id: u.id, name: myName, email: u.email, plan: selectedPlan, plan_name: selectedPlanName, amount: selectedAmount, method: method, phone_sent_to: num, status: 'pending', proof_screenshot: window._lastProofScreenshot || proofScreenshotDataUrl || null }]);
 if(r.error){ alert("Supabase Error: "+r.error.message); return; }
   
   alert("🎉 Thank you! Payment SAVED !\nPlan: "+selectedPlanName+" - "+selectedAmount+"\nPaid via: "+method+" ("+num+")\nStatus: PENDING - Please wait for Admin to approve your payment.");

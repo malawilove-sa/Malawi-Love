@@ -469,7 +469,7 @@ async function sendVoice(){var micBtn=document.querySelector('[onclick="sendVoic
  
 
  async function signOut(){await supabaseClient.auth.signOut();localStorage.clear();sessionStorage.clear();location.reload();} 
-async function deleteMyAccount(){if(!confirm("Delete forever?"))return;var u=(await supabaseClient.auth.getUser()).data.user;await supabaseClient.from('payments').delete().eq('user_id',u.id);await supabaseClient.from('profiles').delete().eq('id',u.id);await supabaseClient.auth.signOut();localStorage.clear();sessionStorage.clear();localStorage.setItem('deleted_'+u.email,'yes');alert("Account deleted forever.");location.reload();}
+async function deleteMyAccount(){if(!confirm("Delete forever? This cannot be undone."))return;var u=(await supabaseClient.auth.getUser()).data.user;if(!u)return;await supabaseClient.from('deleted_users').insert([{email:u.email}]);await supabaseClient.from('payments').delete().eq('user_id',u.id);await supabaseClient.from('profiles').delete().eq('id',u.id);await supabaseClient.auth.signOut();localStorage.clear();sessionStorage.clear();alert("Account deleted forever.");location.reload();}
 supabaseClient.auth.getSession().then(function(s){if(s.data.session){if(localStorage.getItem('deleted_'+s.data.session.user.email)==='yes'){supabaseClient.auth.signOut();localStorage.clear();return;}showProfile();loadMyProfile();updatePremiumUI();checkNotifications();setInterval(checkNotifications,30000);}});
 </script>
 <!-- INSTALL BUTTON -->

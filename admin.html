@@ -5,24 +5,38 @@
 <h2>👑 ADMIN - Malawi Love</h2>
 <div style="background:#e8f5e9; padding:10px; border-radius:10px; border:1px solid #a5d6a7;">
 <b>📞 Admin Number:</b> +27683015925<br>
-<b>📧 Admin Email:</b> www.whosayntwaha@gmail.com<br>
-<small>Payments must be sent to this number</small>
+<b>📧 Owner:</b> www.whosayntwaha@gmail.com<br>
+<small>Owner can add more admins when team grows</small>
 </div><br>
 <div id="loginBox" style="background:white; padding:15px; border-radius:10px; border:1px solid #ddd;">
-<b>🔐 Admin Login - ONLY www.whosayntwaha@gmail.com</b><br><br>
-<input id="adminEmailInput" type="email" value="www.whosayntwaha@gmail.com" placeholder="Admin Email" style="padding:10px; width:90%; border-radius:8px; border:1px solid #ddd; margin-bottom:8px;"><br>
-<input id="adminPassInput" type="password" placeholder="Password" style="padding:10px; width:90%; border-radius:8px; border:1px solid #ddd; margin-bottom:8px;"><br>
+<b>🔐 Admin Login</b><br><br>
+<input id="adminEmailInput" type="email" value="www.whosayntwaha@gmail.com" style="padding:10px; width:90%; border-radius:8px; border:1px solid #ddd; margin-bottom:8px;"><br>
+<div style="display:flex; align-items:center; gap:5px;">
+<input id="adminPassInput" type="password" placeholder="Password" style="padding:10px; width:80%; border-radius:8px; border:1px solid #ddd;">
+<button onclick="toggleEye()" style="padding:10px 12px; background:#eee; border:1px solid #ddd; border-radius:8px; font-size:18px;">👁️</button>
+</div><br>
 <button onclick="adminLogin()" style="padding:10px 20px; background:#ff4081; color:white; border:none; border-radius:8px;">LOGIN</button>
+<button onclick="createAdmin()" style="padding:10px 20px; background:green; color:white; border:none; border-radius:8px; margin-left:5px;">CREATE ADMIN ACCOUNT</button>
 <p><small id="loginMsg"></small></p>
+<p><small>👉 First time? Press CREATE ADMIN ACCOUNT.<br>👁️ Press eye to see password.</small></p>
 </div>
 <div id="adminContent" style="display:none;">
 <p><small id="adminEmail"></small></p>
 <div style="background:white; padding:12px; border-radius:10px; border:1px solid #ddd;"><b>📊 DASHBOARD</b><br><span id="dashText">Loading...</span><br><button onclick="loadDashboard()" style="padding:8px 16px; background:#ff4081; color:white; border:none; border-radius:8px; margin-top:8px;">🔄 Refresh Dashboard</button></div>
+
+<!-- ADD NEW ADMIN - ONLY OWNER SEES THIS -->
+<div id="addAdminBox" style="background:#fff3e0; padding:12px; border-radius:10px; border:1px solid #ffcc80; margin-top:12px; display:none;">
+<b>➕ Add New Admin Staff</b><br><small>Only Owner can add. New admin will then CREATE their own account with their own password.</small><br><br>
+<input id="newAdminEmail" type="email" placeholder="New admin email e.g. helper@gmail.com" style="padding:10px; width:70%; border-radius:8px; border:1px solid #ddd;">
+<button onclick="addNewAdmin()" style="padding:10px 16px; background:orange; color:white; border:none; border-radius:8px;">ADD ADMIN</button>
+<div id="adminList" style="margin-top:8px;"></div>
+</div>
+
 <h2>👑 Pending Payments</h2>
 <button onclick="loadPending()" style="padding:10px 20px; background:#ff4081; color:white; border:none; border-radius:8px;">🔄 Refresh</button>
 <div style="margin-top:10px;"><button onclick="loadPaymentsByStatus('pending')">⏳ Pending</button> <button onclick="loadPaymentsByStatus('approved')">✅ Approved</button> <button onclick="loadPaymentsByStatus('rejected')">❌ Rejected</button> <button onclick="loadPaymentsByStatus('all')">📋 All</button></div>
 <div id="list" style="margin-top:15px;">Loading...</div>
-<h2>✅ VERIFICATION - Pending Selfies</h2>
+<h2>✅ VERIFICATION</h2>
 <button onclick="loadVerifications()" style="padding:10px 20px; background:green; color:white; border:none; border-radius:8px;">🔄 Refresh Verifications</button>
 <div id="verifyList" style="margin-top:15px;"></div>
 <h2>👥 ALL USERS</h2>
@@ -31,28 +45,70 @@
 <div id="usersList" style="margin-top:15px;"></div>
 </div>
 <script>
-const ADMIN_EMAIL = "www.whosayntwaha@gmail.com";
+const OWNER_EMAIL = "www.whosayntwaha@gmail.com";
 const ADMIN_NUMBER = "+27683015925";
 const supabaseClient = supabase.createClient("https://clbjynrmnweokavltyvo.supabase.co", "sb_publishable_PCjjrxAw0z2P-sihiKH04A_QHgdnP4H");
+function getAdminList(){
+  let extra = JSON.parse(localStorage.getItem('extra_admins') || '[]');
+  return [OWNER_EMAIL, ...extra];
+}
+function isAdmin(email){ return getAdminList().map(e=>e.toLowerCase()).includes(email.toLowerCase()); }
+function showAdminList(){
+  let list = getAdminList();
+  document.getElementById('adminList').innerHTML = "<small><b>Current Admins:</b><br>" + list.map((e,i)=> (i==0? "👑 Owner: ":"👤 Staff: ") + e + (i>0 ? ` <button onclick="removeAdmin('${e}')" style="background:red; color:white; border:none; border-radius:5px; padding:2px 8px;">Remove</button>` : "") ).join("<br>") + "</small>";
+}
+function addNewAdmin(){
+  let em = document.getElementById('newAdminEmail').value.trim().toLowerCase();
+  if(!em || !em.includes('@')){ alert('Type a valid email'); return; }
+  let extra = JSON.parse(localStorage.getItem('extra_admins') || '[]');
+  if(extra.includes(em) || em===OWNER_EMAIL){ alert('Already admin'); return; }
+  extra.push(em);
+  localStorage.setItem('extra_admins', JSON.stringify(extra));
+  document.getElementById('newAdminEmail').value='';
+  showAdminList();
+  alert('✅ Added ' + em + '\\nNow tell them to go to Admin link, type their email + choose password, press CREATE ADMIN ACCOUNT, then LOGIN');
+}
+function removeAdmin(email){
+  if(!confirm('Remove ' + email + ' as admin?')) return;
+  let extra = JSON.parse(localStorage.getItem('extra_admins') || '[]').filter(e=>e!==email);
+  localStorage.setItem('extra_admins', JSON.stringify(extra));
+  showAdminList();
+}
+function toggleEye(){
+  let p = document.getElementById('adminPassInput');
+  p.type = (p.type === 'password' ? 'text' : 'password');
+}
 async function adminLogin(){
   let em = document.getElementById('adminEmailInput').value.trim();
   let pw = document.getElementById('adminPassInput').value;
   document.getElementById('loginMsg').innerText = "Logging in...";
   const {data, error} = await supabaseClient.auth.signInWithPassword({email: em, password: pw});
-  if(error){ document.getElementById('loginMsg').innerText = "❌ " + error.message; return; }
+  if(error){ document.getElementById('loginMsg').innerText = "❌ " + error.message + " - If first time, press CREATE ADMIN ACCOUNT"; return; }
   checkAdmin();
+}
+async function createAdmin(){
+  let em = document.getElementById('adminEmailInput').value.trim();
+  let pw = document.getElementById('adminPassInput').value;
+  if(!pw || pw.length < 6){ document.getElementById('loginMsg').innerText = "❌ Password must be 6+ letters."; return; }
+  if(!isAdmin(em)){ document.getElementById('loginMsg').innerText = "❌ " + em + " is NOT in admin list. Ask Owner to ADD you first."; return; }
+  document.getElementById('loginMsg').innerText = "Creating admin account...";
+  const {data, error} = await supabaseClient.auth.signUp({email: em, password: pw});
+  if(error){ document.getElementById('loginMsg').innerText = "❌ " + error.message; return; }
+  document.getElementById('loginMsg').innerText = "✅ Admin account created! Now press LOGIN.";
+  alert("✅ Admin created for " + em + "\\nNow press LOGIN");
 }
 async function checkAdmin(){
   const {data:{user}} = await supabaseClient.auth.getUser();
   if(!user) return;
-  if(user.email.toLowerCase() !== ADMIN_EMAIL.toLowerCase()){
-    document.body.innerHTML = "<h2>⛔ Access Denied</h2><p>You logged in as: <b>"+user.email+"</b><br>Admin is ONLY for: <b>"+ADMIN_EMAIL+"</b><br>Admin Number: <b>"+ADMIN_NUMBER+"</b></p><button onclick='localStorage.clear(); location.reload();' style='padding:10px 20px; background:#ff4081; color:white; border:none; border-radius:8px;'>LOGOUT & TRY AGAIN</button>";
+  if(!isAdmin(user.email)){
+    document.body.innerHTML = "<h2>⛔ Access Denied</h2><p>You logged in as: <b>"+user.email+"</b><br>Not in Admin list. Ask Owner to add you.</p><button onclick='localStorage.clear(); location.reload();' style='padding:10px 20px; background:#ff4081; color:white; border:none; border-radius:8px;'>LOGOUT</button>";
     await supabaseClient.auth.signOut();
     return;
   }
   document.getElementById('loginBox').style.display='none';
   document.getElementById('adminContent').style.display='block';
-  document.getElementById('adminEmail').innerText = "Logged in as: " + user.email + " | Admin Number: " + ADMIN_NUMBER;
+  document.getElementById('adminEmail').innerText = "Logged in as: " + user.email + (user.email.toLowerCase()===OWNER_EMAIL.toLowerCase() ? " 👑 OWNER" : " 👤 STAFF") + " | Admin Number: " + ADMIN_NUMBER;
+  if(user.email.toLowerCase()===OWNER_EMAIL.toLowerCase()){ document.getElementById('addAdminBox').style.display='block'; showAdminList(); }
   loadDashboard(); loadPending(); loadVerifications(); loadUsers();
 }
 async function loadDashboard(){
@@ -85,8 +141,7 @@ async function loadPaymentsByStatus(status){
     let moneyText = p.amount || '';
     if(isHelloPaisa && !String(moneyText).includes('R')) moneyText = 'R ' + moneyText;
     if(!isHelloPaisa && !String(moneyText).includes('MK')) moneyText = 'MK ' + moneyText;
-    if(isHelloPaisa) moneyText += ' (ZAR - Hello Paisa 🇿🇦)'; else moneyText += ' (Kwacha 🇲🇼)';
-    html+=`<div style="background:white; padding:12px; margin:10px 0; border-radius:10px; border:1px solid #ddd;"><b>${name}</b> - 👤 ${genderText}<br><small>${emailText}</small><br><small>${p.user_id}</small><br>${p.plan_name || p.plan} - ${moneyText}<br><small>📱 Sent to: ${p.phone_sent_to || ADMIN_NUMBER + ' (Admin)'}</small><br><small>Status: ${p.status}</small><br><small>${p.created_at || ''}</small><br>${shot ? `<br><b>🧾 Screenshot:</b><br><a href="${shot}" target="_blank"><img src="${shot}" style="width:100%; max-width:300px; border-radius:10px;"></a>` : `<br><small style="color:red;">⚠️ No screenshot</small>`}<br>${p.status==='pending' ? `<button onclick="approvePayment('${p.id}', '${p.user_id}', '${p.plan}')" style="background:green; color:white; padding:10px 18px; border:none; border-radius:8px; margin-top:8px;">✅ APPROVE</button> <button onclick="rejectPayment('${p.id}')" style="background:red; color:white; padding:10px 18px; border:none; border-radius:8px;">❌ REJECT</button>` : ''}</div>`;
+    html+=`<div style="background:white; padding:12px; margin:10px 0; border-radius:10px; border:1px solid #ddd;"><b>${name}</b> - 👤 ${genderText}<br><small>${emailText}</small><br>${p.plan_name || p.plan} - ${moneyText}<br><small>📱 Sent to: ${p.phone_sent_to || ADMIN_NUMBER}</small><br><small>Status: ${p.status}</small><br>${shot ? `<br><img src="${shot}" style="width:100%; max-width:300px; border-radius:10px;">` : `<br><small style="color:red;">⚠️ No screenshot</small>`}<br>${p.status==='pending' ? `<button onclick="approvePayment('${p.id}', '${p.user_id}', '${p.plan}')" style="background:green; color:white; padding:10px 18px; border:none; border-radius:8px; margin-top:8px;">✅ APPROVE</button> <button onclick="rejectPayment('${p.id}')" style="background:red; color:white; padding:10px 18px; border:none; border-radius:8px;">❌ REJECT</button>` : ''}</div>`;
   });
   document.getElementById('list').innerHTML=html;
 }
@@ -109,7 +164,7 @@ async function loadVerifications(){
   const {data, error} = await supabaseClient.from('profiles').select('*').eq('verification_status','pending');
   if(error){ document.getElementById('verifyList').innerHTML = 'Error: '+error.message; return; }
   if(!data || data.length==0){ document.getElementById('verifyList').innerHTML = 'No pending verifications 🎉'; return; }
-  let html=''; data.forEach(p=>{ html+=`<div style="background:white; padding:12px; margin:10px 0; border-radius:10px; border:1px solid #ddd;"><b>${p.full_name||p.display_name||'User'}</b> - 👤 ${p.gender||'Unknown'}<br><small>${p.id}</small><br><img src="${p.verification_photo||''}" style="width:200px; border-radius:10px;"><br><button onclick="approveVerification('${p.id}')" style="background:green; color:white; padding:10px 18px; border:none; border-radius:8px; margin-top:8px;">✅ APPROVE</button> <button onclick="rejectVerification('${p.id}')" style="background:red; color:white; padding:10px 18px; border:none; border-radius:8px;">❌ REJECT</button></div>`; });
+  let html=''; data.forEach(p=>{ html+=`<div style="background:white; padding:12px; margin:10px 0; border-radius:10px; border:1px solid #ddd;"><b>${p.full_name||p.display_name||'User'}</b><br><img src="${p.verification_photo||''}" style="width:200px; border-radius:10px;"><br><button onclick="approveVerification('${p.id}')" style="background:green; color:white; padding:10px 18px; border:none; border-radius:8px; margin-top:8px;">✅ APPROVE</button> <button onclick="rejectVerification('${p.id}')" style="background:red; color:white; padding:10px 18px; border:none; border-radius:8px;">❌ REJECT</button></div>`; });
   document.getElementById('verifyList').innerHTML=html;
 }
 async function approveVerification(userId){ const {error} = await supabaseClient.from('profiles').update({verification_status:'approved', is_verified:true}).eq('id', userId); if(error){ alert(error.message); return; } alert('✅ Verified!'); loadVerifications(); }
@@ -120,11 +175,11 @@ async function loadUsers(){
   if(error){ document.getElementById('usersList').innerHTML = 'Error: '+error.message; return; }
   let filtered = data || []; if(search) filtered = filtered.filter(u => ((u.full_name||'')+(u.email||'')).toLowerCase().includes(search.toLowerCase()));
   if(filtered.length==0){ document.getElementById('usersList').innerHTML='No users found'; return; }
-  let html=''; filtered.forEach(u=>{ html+=`<div style="background:white; padding:12px; margin:10px 0; border-radius:10px; border:1px solid #ddd;"><b>${u.full_name||'User'}</b> - 👤 ${u.gender||'Unknown'} - ${u.is_vip?'⭐ VIP':'Free'} - ${u.is_verified?'✅ Verified':'Not Verified'} - ${u.is_blocked?'🚫 BLOCKED':''}<br><small>${u.email||''}</small><br><small>${u.id}</small><br><button onclick="blockUser('${u.id}', ${u.is_blocked?false:true})" style="background:orange; color:white; padding:8px 14px; border:none; border-radius:8px; margin-top:8px;">${u.is_blocked?'✅ UNBLOCK':'🚫 BLOCK'}</button> <button onclick="deleteUser('${u.id}')" style="background:red; color:white; padding:8px 14px; border:none; border-radius:8px;">🗑️ DELETE</button></div>`; });
+  let html=''; filtered.forEach(u=>{ html+=`<div style="background:white; padding:12px; margin:10px 0; border-radius:10px; border:1px solid #ddd;"><b>${u.full_name||'User'}</b> - 👤 ${u.gender||'Unknown'} - ${u.is_vip?'⭐ VIP':'Free'}<br><small>${u.email||''}</small><br><button onclick="blockUser('${u.id}', ${u.is_blocked?false:true})" style="background:orange; color:white; padding:8px 14px; border:none; border-radius:8px; margin-top:8px;">${u.is_blocked?'✅ UNBLOCK':'🚫 BLOCK'}</button> <button onclick="deleteUser('${u.id}')" style="background:red; color:white; padding:8px 14px; border:none; border-radius:8px;">🗑️ DELETE</button></div>`; });
   document.getElementById('usersList').innerHTML=html;
 }
 async function blockUser(id, block){ const {error} = await supabaseClient.from('profiles').update({is_blocked: block}).eq('id', id); if(error){ alert(error.message); return; } alert(block?'🚫 Blocked':'✅ Unblocked'); loadUsers(); }
 async function deleteUser(id){ if(!confirm('Delete?')) return; const {error} = await supabaseClient.from('profiles').delete().eq('id', id); if(error){ alert(error.message); return; } alert('🗑️ Deleted'); loadUsers(); loadDashboard(); }
 checkAdmin();
 </script>
-</body></html>    
+</body></html>   

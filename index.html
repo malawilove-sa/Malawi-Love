@@ -364,8 +364,18 @@ function selectPlan(id,amount,name,btn){
     else if(id==='monthly') selectedAmount='MK 1000';
     else selectedAmount='MK 1500';
   }
-  document.querySelectorAll('.planBtn').forEach(function(b){b.classList.remove('selected')});
-  if(btn) btn.classList.add('selected');
+  document.querySelectorAll('.planBtn').forEach(function(b){
+    b.classList.remove('selected');
+    b.style.background = '#fff';
+    b.style.color = '#111';
+    b.style.border = '2px solid #FFD700';
+  });
+  if(btn){
+    btn.classList.add('selected');
+    btn.style.background = '#FFD700';
+    btn.style.color = '#111';
+    btn.style.border = '2px solid #111';
+  }
   var pa=document.getElementById('payAmount');
   if(pa) pa.innerText=selectedAmount;
 }

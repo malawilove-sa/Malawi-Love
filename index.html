@@ -217,53 +217,6 @@ button[onclick*="startAudioCall"],.call-btn,.like-btn,.primary-btn{background:li
 <h2 style="margin:8px 0 4px;font-size:24px">Malawi Love Gold</h2>
 <p style="margin:0;color:#FFD700;font-size:14px">Unlock more love ❤️</p>
 </div>
-<div style="padding:18px">
-<div style="background:#FFF8E1;border:1px solid #FFD700;border-radius:16px;padding:14px;margin-bottom:14px;font-size:15px;line-height:2">✅ See who liked you<br>✅ Chat unlimited<br>✅ Boost your profile</div>
-<div id="premiumBox" class="premiumBox" style="border:none;padding:0;margin:0;background:none;text-align:left">
-<h3 style="margin:0;font-size:16px;text-align:center">💎 PREMIUM - MALAWI LOVE</h3>
-<p id="premiumText" class="small" style="text-align:center">See Who Liked You + Premium Badge!</p>
-<p style="margin:12px 0 8px"><b>Choose Your Plan:</b></p>
-<button class="planBtn" id="planWeekly" onclick="selectPlan('weekly','MK 500','Weekly',this)" style="background:#fff;color:#111;border:2px solid #FFD700">📅 Weekly - <b>MK 500</b></button>
-<button class="planBtn selected" id="planMonthly" onclick="selectPlan('monthly','MK 1000','Monthly',this)" style="background:#fff;color:#111;border:2px solid #FFD700">📅 Monthly - <b>MK 1000</b> ⭐ Popular</button>
-<button class="planBtn" id="plan3months" onclick="selectPlan('3months','MK 1500','3 Months',this)" style="background:#fff;color:#111;border:2px solid #FFD700">📅 3 Months - <b>MK 1500</b> 🔥 BEST DEAL</button>
-<div class="payBox">
-<div style="display:flex;gap:8px;margin:6px 0">
-<button onclick="showCountry('MW')" id="btnMW" style="flex:1;background:#111;color:#fff;border:0;padding:10px;font-weight:bold">🇲🇼 Malawi</button>
-<button onclick="showCountry('SA')" id="btnSA" style="flex:1;background:#eee;color:#111;border:0;padding:10px;font-weight:bold">🇿🇦 South Africa</button>
-</div>
-<div id="payMW">
-<p style="margin:8px 0 2px"><b>TNM Mpamba:</b></p><p style="margin:0;font-size:18px;font-weight:bold">📱 0886702139</p><p style="margin:0">Name: Whosayn Twaha</p>
-<button onclick="copyNum('0886702139')" style="background:#fff;color:#111;border:2px solid #eee;padding:8px;font-size:13px">📋 Copy Mpamba</button>
-<p style="margin:10px 0 2px"><b>Airtel Money:</b></p><p style="margin:0;font-size:18px;font-weight:bold">📱 0982113701</p><p style="margin:0">Name: Whosayn Twaha</p>
-<button onclick="copyNum('0982113701')" style="background:#fff;color:#111;border:2px solid #eee;padding:8px;font-size:13px">📋 Copy Airtel</button>
-</div>
-<div id="paySA" style="display:none">
-<p style="margin:10px 0 2px"><b>Hello Paisa (South Africa):</b></p><p style="margin:0;font-size:18px;font-weight:bold">📱 0683015925</p><p style="margin:0">Name: Whosayn Twaha</p>
-<button onclick="copyNum('0683015925')" style="background:#fff;color:#111;border:2px solid #eee;padding:8px;font-size:13px">📋 Copy Hello Paisa</button>
-</div>
-<p style="margin:10px 0 0;font-size:13px">1. Send money to one number<br>2. Upload screenshot below<br>3. Press Activate button<br>4. Admin will approve you</p>
-</div>
-
-<!-- ✅ ONLY ADDED - PROOF OF PAYMENT SCREENSHOT - NOTHING ELSE CHANGED -->
-<div style="background:#FFF8E1;border:1px solid #FFD700;border-radius:16px;padding:14px;margin:12px 0;">
-<p style="margin:0 0 6px;"><b>📸 Step 2 - Upload Proof of Payment</b></p>
-<p style="margin:0 0 10px;font-size:13px;color:#555;">Take a screenshot of your payment receipt, then upload it here. Admin will verify it.</p>
-<input type="file" id="proofScreenshot" accept="image/*" onchange="previewProofScreenshot(this)" style="display:none;">
-<button type="button" onclick="document.getElementById('proofScreenshot').click()" style="background:#fff;color:#111;border:2px solid #FFD700;padding:10px;width:100%;font-weight:bold;border-radius:10px;">📸 Upload Payment Screenshot</button>
-<div id="proofPreview" style="margin-top:10px;"></div>
-<p id="proofMsg" style="margin:6px 0 0;font-size:13px;color:#0b6b3a;"></p>
-</div>
-
-<div id="activateMW">
-<button onclick="goPremium('MPAMBA')" style="background:linear-gradient(90deg,#FFD700,#FFA500);color:#111">💎 I Paid via Mpamba - Activate</button>
-<button onclick="goPremium('AIRTEL')" style="background:#111">💎 I Paid via Airtel - Activate</button>
-</div>
-<div id="activateSA" style="display:none"></div>
-<button onclick="goPremium('Hello Paisa','0683015925')" style="background:#0b6b3a;color:#fff;padding:14px;width:100%;font-size:16px;font-weight:bold">✅ I Paid via Hello Paisa - Activate</button>
- <\div>
-<button onclick="cancelPremium()" style="background:#fff;color:#888;border:1px solid #eee;font-size:12px;padding:8px">Cancel Premium </button>
-</div>
-</div>
 </div>
 
 <script>

@@ -195,7 +195,7 @@ button[onclick*="startAudioCall"],.call-btn,.like-btn,.primary-btn{background:li
 <p style="margin:0 0 6px"><b>🔍 Filter People</b></p>
 <select id="fCountry"><option value="">All Countries</option><option>Malawi</option><option>South Africa</option><option>Zambia</option><option>Zimbabwe</option><option>Mozambique</option><option>Other</option></select>
 <input id="fCity" placeholder="City">
-<select id="fGender"><option value="">All Genders</option><option>Male</option><option>Female</option></select>
+<select id="fGender" style="display:none"><option value=""></option></select>
 <div style="display:flex;gap:8px"><input id="fAgeMin" type="number" placeholder="Age From"><input id="fAgeMax" type="number" placeholder="Age To"></div>
 <button onclick="applyFilters()" style="background:#CE1126">Apply Filters 🔍</button>
 <button onclick="clearFilters()" style="background:#fff;color:#333;border:2px solid #ffe0e6">Clear Filters</button>

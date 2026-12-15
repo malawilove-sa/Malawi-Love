@@ -276,6 +276,7 @@ function previewProofScreenshot(input){
   let reader = new FileReader();
   reader.onload = function(e){
     proofScreenshotDataUrl = e.target.result;
+  ['activateMpambaBtn','activateAirtelBtn','activateHelloPaisaBtn'].forEach(id=>{var b=document.getElementById(id);if(b){b.disabled=false;b.style.opacity='1';}}); 
     document.getElementById('proofPreview').innerHTML = '<img src="'+e.target.result+'" style="width:100%;border-radius:10px;border:1px solid #FFD700;"><br><small style="color:#0b6b3a;">✅ Screenshot ready - Admin will see this</small>';
     document.getElementById('proofMsg').innerText = '';
   };

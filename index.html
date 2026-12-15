@@ -387,31 +387,8 @@ async function isPremium(){var u=(await supabaseClient.auth.getUser()).data.user
 async function updatePremiumUI(){var u=(await supabaseClient.auth.getUser()).data.user;var gold=false;if(u){var p=await supabaseClient.from('profiles').select('is_gold').eq('id',u.id).single();gold=p.data&&p.data.is_gold;}if((await isPremium())||gold){document.getElementById('premiumText').innerText='PROFESSIONAL';document.getElementById('myPremiumBadge').innerText=gold?'👑 GOLD - Women FREE':'👑 VIP';}else{document.getElementById('premiumText').innerText='FREE';document.getElementById('myPremiumBadge').innerText='';}updateMyPlanBox();}
  async function updateMyPlanBox(){var u=(await supabaseClient.auth.getUser()).data.user;var nameEl=document.getElementById('myPlanName');var untilEl=document.getElementById('myPlanUntil');var statusEl=document.getElementById('myPlanStatus');if(!nameEl) return;if(!u){nameEl.innerText='FREE';untilEl.innerText='';statusEl.innerText='FREE';return;}var d=await supabaseClient.from('profiles').select('is_vip,is_premium,is_gold,vip_until,premium_until').eq('id',u.id).single();var p=d.data||{};var isPaid=p.is_vip===true||p.is_premium===true||p.is_gold===true;var until=p.vip_until||p.premium_until||'';var plan='FREE';if(p.is_gold) plan='GOLD';else if(p.is_vip||p.is_premium) plan='VIP';nameEl.innerText=plan;if(isPaid&&until){var dt=new Date(until);untilEl.innerText='Valid until '+dt.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});statusEl.innerText='ACTIVE';statusEl.style.background='#D1FAE5';}else if(isPaid){untilEl.innerText='Unlimited access';statusEl.innerText='ACTIVE';statusEl.style.background='#D1FAE5';}else{untilEl.innerText='3 messages / day • Upgrade for unlimited';statusEl.innerText='FREE';statusEl.style.background='#E5E7EB';}}
 // *** SUPABASE PAYMENT - CLEAN - SAFE - PROFESSIONAL ***
-async function goPremium(method){
-  if(await isPremium()) return alert("Already Premium!");
-  if(!method) method="MPAMBA";
-  method = method.toUpperCase();
-  var num = "0886702139";
-  if(method === "AIRTEL") num = "0982113701";
-  if(method === "HELLO PAISA") num = "0683015925";
-  var msg = "Did you send "+selectedAmount+" ("+selectedPlanName+") to "+method+"?\n\n";
-  if(method === "HELLO PAISA"){
-    msg += "Hello Paisa: 0683015925\nName: Whosayn Twaha\n\nPress OK to confirm your payment .";
-  } else {
-    msg += "Mpamba: 0886702139\nAirtel: 0982113701\nName: Whosayn Twaha\n\nPress OK to confirm your payment .";
-  }
-  if(!confirm(msg)) return;
-  var u=(await supabaseClient.auth.getUser()).data.user;
-  if(!u) return alert("Please login first!");
-var myName = (document.getElementById('full_name') ? document.getElementById('full_name').value : "") || "";
-if(!myName){ var profRes = await supabaseClient.from('profiles').select('username, full_name, display_name').eq('id', u.id).single(); if(profRes.data) myName = profRes.data.full_name || profRes.data.username || profRes.data.display_name || ""; }
-if(!myName) myName = u.email || "Unknown";
 
-var r = await supabaseClient.from('payments').insert([{ user_id: u.id, name: myName, email: u.email, plan: selectedPlan, plan_name: selectedPlanName, amount: selectedAmount, method: method, phone_sent_to: num, status: 'pending', proof_screenshot: window._lastProofScreenshot || proofScreenshotDataUrl || null }]);
-if(r.error){ alert("Supabase Error: "+r.error.message); return; }
   
-  alert("🎉 Thank you! Payment SAVED !\nPlan: "+selectedPlanName+" - "+selectedAmount+"\nPaid via: "+method+" ("+num+")\nStatus: PENDING - Please wait for Admin to approve your payment.");
-}  
          async function cancelPremium(){ return alert("To cancel VIP, please contact Admin on WhatsApp. Your VIP stays active until it expires."); }
   
 async function isVerified(){ var u=(await supabaseClient.auth.getUser()).data.user; if(!u) return false; var d=await supabaseClient.from('profiles').select('verification_status,is_verified').eq('id',u.id).single(); var p=d.data; if(!p) return false; return p.verification_status==='approved' || p.is_verified===true; }

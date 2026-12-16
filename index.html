@@ -167,42 +167,6 @@ button[onclick*="startAudioCall"],.call-btn,.like-btn,.primary-btn{background:li
 
 <p id="authMsg"></p>
 </div>
-<div id="profileCard" class="card">
-<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-<h2 style="margin:0;font-size:20px;white-space:nowrap">Your Profile ❤️</h2>
-<div style="display:flex;gap:6px;align-items:center">
-<span id="myBadge"></span>
-<span id="myPremiumBadge"></span>
-<button onclick="document.getElementById('profileCard').classList.add('hidden');document.getElementById('settingsCard').classList.remove('hidden');window.scrollTo(0,0);loadSettingsReal()" style="background:#eee;border:none;border-radius:50%;width:38px;height:38px;font-size:18px;flex-shrink:0">⚙️</button>
-</div>
-</div>
- <div id="myPlanBox" style="background:#F8F9FA;border:1px solid #E5E7EB;border-radius:12px;padding:12px;margin-top:10px;display:flex;justify-content:space-between;align-items:center;"><div><div style="font-size:12px;color:#666;">MY PLAN</div><div id="myPlanName" style="font-weight:800;font-size:16px;">FREE</div><div id="myPlanUntil" style="font-size:12px;color:#666;"></div></div><div id="myPlanStatus" style="font-weight:700;font-size:12px;background:#E5E7EB;padding:6px 10px;border-radius:20px;">FREE</div></div> 
-<details style="background:#F8F9FA;border:1px solid #EEE;border-radius:14px;padding:12px;margin:12px 0">
-<summary style="cursor:pointer;font-weight:700;font-size:14px;list-style:none">📸 Photo Verification ›</summary>
-<p style="font-size:13px;color:#666;margin:8px 0" id="verifyText">Upload selfie holding ✌️</p>
-<div class="photoBox"><img id="verifyPreview"><input type="file" id="verifyFile" accept="image/*" onchange="previewPhoto('verifyFile','verifyPreview')"><button onclick="uploadVerifyPhoto()" style="background:#111">📸 Upload Selfie</button><input id="verify_url" placeholder="Verification URL"></div>
-<button onclick="submitVerification()" style="background:#111">✅ Submit for Verification</button>
-</details>
-<input id="full_name" placeholder="Full Name *">
-<input id="age" type="number" placeholder="Age * 18+">
-<select id="gender"><option value="">Gender *</option><option>Male</option><option>Female</option></select>
-<select id="country"><option value="">Country *</option><option>Malawi</option><option>South Africa</option><option>Zambia</option><option>Zimbabwe</option><option>Mozambique</option><option>Other</option></select>
-<input id="city" placeholder="City *">
-<select id="looking_for"><option value="">Looking For</option><option>Male</option><option>Female</option></select>
-<select id="relationship_type"><option value="">Relationship Type</option><option>Friendship</option><option>Dating</option><option>Serious</option><option>Marriage</option></select>
-<textarea id="bio" placeholder="About Me..."></textarea>
-<textarea id="looking_for_text" placeholder="What are you looking for?"></textarea>
-<p><b>📸 Main Photo *</b></p>
-<div class="photoBox"><img id="photoPreview"><input type="file" id="photoFile" accept="image/*" onchange="previewPhoto('photoFile','photoPreview')"><button onclick="uploadPhoto('photoFile','photo_url')" style="background:#ff9800">Upload Main Photo</button><input id="photo_url" placeholder="Main Photo URL"></div>
-<p><b>📸 Extra Photo 2</b></p>
-<div class="photoBox"><img id="photoPreview2"><input type="file" id="photoFile2" accept="image/*" onchange="previewPhoto('photoFile2','photoPreview2')"><button onclick="uploadPhoto('photoFile2','photo_url2')" style="background:#ff9800">Upload Photo 2</button><input id="photo_url2" placeholder="Photo 2 URL"></div>
-<p><b>📸 Extra Photo 3</b></p>
-<div class="photoBox"><img id="photoPreview3"><input type="file" id="photoFile3" accept="image/*" onchange="previewPhoto('photoFile3','photoPreview3')"><button onclick="uploadPhoto('photoFile3','photo_url3')" style="background:#ff9800">Upload Photo 3</button><input id="photo_url3" placeholder="Photo 3 URL"></div>
-<p><b>📸 Extra Photo 4</b></p>
-<div class="photoBox"><img id="photoPreview4"><input type="file" id="photoFile4" accept="image/*" onchange="previewPhoto('photoFile4','photoPreview4')"><button onclick="uploadPhoto('photoFile4','photo_url4')" style="background:#ff9800">Upload Photo 4</button><input id="photo_url4" placeholder="Photo 4 URL"></div>
-<button onclick="saveProfile()">Save Profile ❤️</button>
-<button onclick="signOut()" style="background:#eee;color:#333">Logout</button>
-<button onclick="deleteMyAccount()" style="background:#fff;color:red;border:2px solid red">Delete My Account</button>
 </div>
 
 <div id="settingsCard" class="card hidden">

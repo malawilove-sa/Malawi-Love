@@ -325,6 +325,7 @@ setInterval(function(){var a=document.getElementById('profileAvatarTop');if(!a)r
 </div>
 <div id="activateSA" style="display:none">
 <button id="activateHelloPaisaBtn" disabled onclick="goPremium('Hello Paisa','0683015925')" style="background:#0b6b3a;color:#fff;padding:14px;width:100%;font-size:16px;font-weight:bold;opacity:0.5">✅ I Paid via Hello Paisa - Activate</button>
+<button id="activateVoucherBtn" disabled onclick="goPremium('VOUCHER-'+(document.getElementById('voucherType').value||'VOUCHER'),(document.getElementById('voucherPin').value||'')+' | R'+(document.getElementById('voucherAmount').value||''))" style="background:#111;color:#fff;padding:14px;width:100%;font-size:16px;font-weight:bold;opacity:0.5;margin-top:10px">✅ I Paid via Voucher - Activate</button>
 </div>
 <button onclick="cancelPremium()" style="background:#fff;color:#888;border:1px solid #eee;font-size:12px;padding:8px">Cancel Premium </button>
 </div>

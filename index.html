@@ -634,14 +634,20 @@ function showTab(tab){
   document.getElementById('tabLogin').classList.toggle('active', tab === 'login');
   var mainBtn = document.getElementById('mainAuthBtn');
   var signupFields = document.getElementById('signupFields');
+  var toggleText = document.getElementById('toggleText');
+  var toggleLink = document.getElementById('toggleLink');
   if(tab === 'create'){
     mainBtn.textContent = 'Create Account';
     mainBtn.setAttribute('onclick', 'signUp()');
     signupFields.style.display = 'block';
+    if(toggleText) toggleText.textContent = 'Already have an account?';
+    if(toggleLink) { toggleLink.textContent = 'Login'; toggleLink.setAttribute('onclick', "showTab('login')"); }
   } else {
     mainBtn.textContent = 'Login';
     mainBtn.setAttribute('onclick', 'signIn()');
     signupFields.style.display = 'none';
+    if(toggleText) toggleText.textContent = "Don't have an account?";
+    if(toggleLink) { toggleLink.textContent = 'Create Account'; toggleLink.setAttribute('onclick', "showTab('create')"); }
   }
 }
 </script>

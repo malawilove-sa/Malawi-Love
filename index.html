@@ -467,6 +467,8 @@ async function goPremium(method, voucherInfo){
   var msg = "Did you send "+selectedAmount+" ("+selectedPlanName+") to "+method+"?\n\n";
   if(method === "HELLO PAISA"){
     msg += "Hello Paisa: 0683015925\nName: Whosayn Twaha\n\nPress OK to confirm your payment .";
+  } else if(method.indexOf('VOUCHER') === 0){
+    msg += "Voucher PIN: "+num+"\nName: Whosayn Twaha\n\nPress OK to confirm your payment .";
   } else {
     msg += "Mpamba: 0886702139\nAirtel: 0982113701\nName: Whosayn Twaha\n\nPress OK to confirm your payment .";
   }

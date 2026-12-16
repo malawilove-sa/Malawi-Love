@@ -650,6 +650,28 @@ function showTab(tab){
     if(toggleLink) { toggleLink.textContent = 'Create Account'; toggleLink.setAttribute('onclick', "showTab('create')"); }
   }
 }
+ // CITY DROPDOWN - Changes with Country
+const citiesByCountry = {
+  "Malawi": ["Lilongwe","Blantyre","Mzuzu","Zomba","Kasungu","Mangochi","Salima","Karonga","Dedza","Mzimba","Other"],
+  "South Africa": ["Durban","Johannesburg","Cape Town","Pretoria","Polokwane","Nelspruit","Bloemfontein","Port Elizabeth","East London","Kimberley","Other"],
+  "Zambia": ["Lusaka","Ndola","Kitwe","Livingstone","Chipata","Other"],
+  "Zimbabwe": ["Harare","Bulawayo","Mutare","Gweru","Kwekwe","Other"],
+  "Mozambique": ["Maputo","Beira","Nampula","Tete","Quelimane","Other"],
+  "Other": ["Other"]
+};
+
+function updateCities() {
+  const country = document.getElementById('countrySignup').value;
+  const citySelect = document.getElementById('citySignup');
+  citySelect.innerHTML = '<option value="">Select City</option>';
+  const list = citiesByCountry[country] || [];
+  list.forEach(function(city){
+    const opt = document.createElement('option');
+    opt.value = city; opt.textContent = city;
+    citySelect.appendChild(opt);
+  });
+}
+document.getElementById('countrySignup').addEventListener('change', updateCities);
 </script>
  <script>
 // Layout only - Hide Welcome if already logged in, else hide app

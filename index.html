@@ -730,6 +730,10 @@ document.getElementById('photoSignup').addEventListener('change', function(e){
   };
   reader.readAsDataURL(file);
 });
+async function deleteMessage(id,el){if(!confirm('Delete this message?'))return;var r=await supabaseClient.from('messages').delete().eq('id',id);if(r.error)return alert(r.error.message);if(el)el.remove();await loadMessages();}
+var _lpTimer=null;
+function _askDelete(id,el){if(confirm('Delete this message?'))deleteMessage(id,el);}
+async function loadMessages(){if(!currentChatUser)return;var u=(await supabaseClient.auth.getUser()).data.user;if(!u)return;var d=await supabaseClient.from('messages').select('*').or('and(sender_id.eq.'+u.id+',receiver_id.eq.'+currentChatUser+'),and(sender_id.eq.'+currentChatUser+',receiver_id.eq.'+u.id+')').order('created_at',{ascending:true});var msgs=d.data||[];lastMsgCount=msgs.length;var box=document.getElementById('chatMessages');box.innerHTML=msgs.map(function(m){var mine=m.sender_id===u.id;var t='';try{t=new Date(m.created_at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});}catch(e){}var body='';if(m.audio_url||m.voice_url||m.audio){body='<audio controls style="width:200px;max-width:100%" src="'+(m.audio_url||m.voice_url||m.audio)+'"></audio>';}else{var txt=escapeHtml(m.message||'');if(txt.match(/\.mp3|\.wav|\.m4a|\.ogg/i))body='<audio controls style="width:200px;max-width:100%" src="'+txt+'"></audio>';else body=txt;}return '<div class="msg '+(mine?'mine':'theirs')+'" data-mid="'+m.id+'" oncontextmenu="event.preventDefault();_askDelete(\''+m.id+'\',this);return false;" ontouchstart="clearTimeout(_lpTimer);_lpTimer=setTimeout(function(){_askDelete(\''+m.id+'\',document.querySelector(\'[data-mid=\\\''+m.id+'\\\']\'))},600)" ontouchend="clearTimeout(_lpTimer)" ontouchmove="clearTimeout(_lpTimer)" style="'+(mine?'background:#ff4081;color:#fff;margin-left:auto':'background:#fff;color:#111;margin-right:auto')+'"><div>'+body+'</div><div style="font-size:11px;opacity:.7;text-align:right;margin-top:4px">'+t+(mine?' ✓✓':'')+'</div></div>';}).join('');box.scrollTop=box.scrollHeight;} 
 </script>
  <script>
 // Layout only - Hide Welcome if already logged in, else hide app

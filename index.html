@@ -825,7 +825,52 @@ fetch('https://ipapi.co/json/').then(function(r){return r.json();}).then(functio
   });
 }).catch(function(){});  
 </script>
+ 
+<script>
+// Malawi Love Gold - Locked Prices - Clean v1
+const GOLD_PRICES = {
+  MW: { weekly: 'MK 2500', monthly: 'MK 5000', months3: 'MK 12000' },
+  SA: { weekly: 'R50', monthly: 'R100', months3: 'R250' }
+};
+let currentCountry = 'MW';
 
+function updatePlanButtons() {
+  const p = GOLD_PRICES[currentCountry];
+  const w = document.getElementById('planWeekly');
+  const m = document.getElementById('planMonthly');
+  const t = document.getElementById('plan3months');
+  if (w) { w.innerHTML = '📅 Weekly - <b>' + p.weekly + '</b>'; w.onclick = function() { selectPlan('weekly', p.weekly, 'Weekly', this); }; }
+  if (m) { m.innerHTML = '📅 Monthly - <b>' + p.monthly + '</b> ⭐ Popular'; m.onclick = function() { selectPlan('monthly', p.monthly, 'Monthly', this); }; }
+  if (t) { t.innerHTML = '📅 3 Months - <b>' + p.months3 + '</b> 🔥 BEST DEAL'; t.onclick = function() { selectPlan('3months', p.months3, '3 Months', this); }; }
+}
+
+const _oldShowCountry = window.showCountry;
+window.showCountry = function(country) {
+  currentCountry = country;
+  if (typeof _oldShowCountry === 'function') _oldShowCountry(country);
+  const mw = document.getElementById('payMW');
+  const sa = document.getElementById('paySA');
+  const v = document.getElementById('payVoucher');
+  const aMW = document.getElementById('activateMW');
+  const aSA = document.getElementById('activateSA');
+  if (country === 'SA') {
+    if (mw) mw.style.display = 'none';
+    if (sa) sa.style.display = 'block';
+    if (v) v.style.display = 'block';
+    if (aMW) aMW.style.display = 'none';
+    if (aSA) aSA.style.display = 'block';
+  } else {
+    if (mw) mw.style.display = 'block';
+    if (sa) sa.style.display = 'none';
+    if (v) v.style.display = 'none';
+    if (aMW) aMW.style.display = 'block';
+    if (aSA) aSA.style.display = 'none';
+  }
+  updatePlanButtons();
+  const mBtn = document.getElementById('planMonthly');
+  if (mBtn) selectPlan('monthly', GOLD_PRICES[country].monthly, 'Monthly', mBtn);
+};
+</script>
 <div id="toast" class="toast"></div>
 </body>
 </html>

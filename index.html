@@ -318,7 +318,59 @@ setInterval(function(){var a=document.getElementById('profileAvatarTop');if(!a)r
 <div style="display:flex;align-items:center;gap:8px;padding:10px 10px 12px;background:#fff;border-top:1px solid #f0f0f0;flex-shrink:0"><button onclick="var p=document.getElementById('emojiPanel');p.style.display=(p.style.display==='none'?'block':'none')" style="background:none;border:none;font-size:24px;cursor:pointer;padding:4px;flex-shrink:0">😊</button><input id="chatInput" oninput="setTyping()" placeholder="Type message..." style="flex:1;min-width:0;height:46px;border-radius:24px;border:1px solid #eee;padding:0 16px;font-size:15px;outline:none;background:#f8f8f8"><button onclick="sendVoice()" style="background:#f8f8f8;border:none;border-radius:50%;width:46px;height:46px;min-width:46px;font-size:18px;cursor:pointer;flex-shrink:0">🎤</button><button onclick="sendMessage()" style="background:linear-gradient(135deg,#ff4081,#ff6b9d);color:#fff;border:none;border-radius:50%;width:46px;height:46px;min-width:46px;font-size:18px;cursor:pointer;flex-shrink:0;box-shadow:0 2px 8px rgba(255,64,129,0.4)">➤</button></div>
 <div id="emojiPanel" style="display:none;background:#fff;border:1px solid #e5e5e5;border-radius:14px;padding:10px;margin:0 10px 10px;font-size:24px;line-height:2;text-align:center;max-height:180px;overflow-y:auto;flex-shrink:0"><span onclick="document.getElementById('chatInput').value+='❤️';document.getElementById('chatInput').focus()" style="cursor:pointer">❤️</span> <span onclick="document.getElementById('chatInput').value+='💘';document.getElementById('chatInput').focus()" style="cursor:pointer">💘</span> <span onclick="document.getElementById('chatInput').value+='💕';document.getElementById('chatInput').focus()" style="cursor:pointer">💕</span> <span onclick="document.getElementById('chatInput').value+='💖';document.getElementById('chatInput').focus()" style="cursor:pointer">💖</span> <span onclick="document.getElementById('chatInput').value+='💋';document.getElementById('chatInput').focus()" style="cursor:pointer">💋</span> <span onclick="document.getElementById('chatInput').value+='😍';document.getElementById('chatInput').focus()" style="cursor:pointer">😍</span> <span onclick="document.getElementById('chatInput').value+='🥰';document.getElementById('chatInput').focus()" style="cursor:pointer">🥰</span> <span onclick="document.getElementById('chatInput').value+='😘';document.getElementById('chatInput').focus()" style="cursor:pointer">😘</span> <span onclick="document.getElementById('chatInput').value+='😊';document.getElementById('chatInput').focus()" style="cursor:pointer">😊</span> <span onclick="document.getElementById('chatInput').value+='😂';document.getElementById('chatInput').focus()" style="cursor:pointer">😂</span> <span onclick="document.getElementById('chatInput').value+='🤣';document.getElementById('chatInput').focus()" style="cursor:pointer">🤣</span> <span onclick="document.getElementById('chatInput').value+='😭';document.getElementById('chatInput').focus()" style="cursor:pointer">😭</span> <span onclick="document.getElementById('chatInput').value+='😢';document.getElementById('chatInput').focus()" style="cursor:pointer">😢</span> <span onclick="document.getElementById('chatInput').value+='😅';document.getElementById('chatInput').focus()" style="cursor:pointer">😅</span> <span onclick="document.getElementById('chatInput').value+='😉';document.getElementById('chatInput').focus()" style="cursor:pointer">😉</span> <span onclick="document.getElementById('chatInput').value+='😎';document.getElementById('chatInput').focus()" style="cursor:pointer">😎</span> <span onclick="document.getElementById('chatInput').value+='🤔';document.getElementById('chatInput').focus()" style="cursor:pointer">🤔</span> <span onclick="document.getElementById('chatInput').value+='😡';document.getElementById('chatInput').focus()" style="cursor:pointer">😡</span> <span onclick="document.getElementById('chatInput').value+='🔥';document.getElementById('chatInput').focus()" style="cursor:pointer">🔥</span> <span onclick="document.getElementById('chatInput').value+='👋';document.getElementById('chatInput').focus()" style="cursor:pointer">👋</span> <span onclick="document.getElementById('chatInput').value+='👍';document.getElementById('chatInput').focus()" style="cursor:pointer">👍</span> <span onclick="document.getElementById('chatInput').value+='👎';document.getElementById('chatInput').focus()" style="cursor:pointer">👎</span> <span onclick="document.getElementById('chatInput').value+='🙏';document.getElementById('chatInput').focus()" style="cursor:pointer">🙏</span> <span onclick="document.getElementById('chatInput').value+='👏';document.getElementById('chatInput').focus()" style="cursor:pointer">👏</span> <span onclick="document.getElementById('chatInput').value+='💪';document.getElementById('chatInput').focus()" style="cursor:pointer">💪</span> <span onclick="document.getElementById('chatInput').value+='🎉';document.getElementById('chatInput').focus()" style="cursor:pointer">🎉</span> <span onclick="document.getElementById('chatInput').value+='🌹';document.getElementById('chatInput').focus()" style="cursor:pointer">🌹</span> <span onclick="document.getElementById('chatInput').value+='✨';document.getElementById('chatInput').focus()" style="cursor:pointer">✨</span> <span onclick="document.getElementById('chatInput').value+='⭐';document.getElementById('chatInput').focus()" style="cursor:pointer">⭐</span> <span onclick="document.getElementById('chatInput').value+='💯';document.getElementById('chatInput').focus()" style="cursor:pointer">💯</span></div>
 </div>
-
+<div id="goldCard" class="card hidden" style="padding:0;overflow:hidden">
+<div style="background:linear-gradient(135deg,#111,#1a1a1a);color:#fff;padding:22px 20px;text-align:center">
+<div style="font-size:42px">👑</div>
+<h2 style="margin:8px 0 4px;font-size:24px">Malawi Love Gold</h2>
+<p style="margin:0;color:#FFD700;font-size:14px">Unlock more love ❤️</p>
+</div>
+<div style="padding:18px">
+<div style="background:#FFF8E1;border:1px solid #FFD700;border-radius:16px;padding:14px;margin-bottom:14px;font-size:15px;line-height:2">✅ See who liked you<br>✅ Chat unlimited<br>✅ Boost your profile</div>
+<div id="premiumBox" class="premiumBox" style="border:none;padding:0;margin:0;background:none;text-align:left">
+<h3 style="margin:0;font-size:16px;font-size:16px;text-align:center">💎 PREMIUM - MALAWI LOVE</h3>
+<p id="premiumText" class="small" style="text-align:center">See Who Liked You + Premium Badge!</p>
+<p style="margin:12px 0 8px"><b>Choose Your Plan:</b></p>
+<button class="planBtn" id="planWeekly" onclick="selectPlan('weekly','MK 2500','Weekly',this)" style="background:#fff;color:#111;border:2px solid #FFD700">📅 Weekly - <b>MK 2500</b></button>
+<button class="planBtn selected" id="planMonthly" onclick="selectPlan('monthly','MK 5000','Monthly',this)" style="background:#fff;color:#111;border:2px solid #FFD700">📅 Monthly - <b>MK 5000</b> ⭐ Popular</button>
+<button class="planBtn" id="plan3months" onclick="selectPlan('3months','MK 12000','3 Months',this)" style="background:#fff;color:#111;border:2px solid #FFD700">📅 3 Months - <b>MK 12000</b> 🔥 BEST DEAL</button>
+<div class="payBox">
+<div style="display:flex;gap:8px;margin:6px 0">
+<button onclick="showCountry('MW')" id="btnMW" style="flex:1;background:#111;color:#fff;border:0;padding:10px;font-weight:bold">🇲🇼 Malawi</button>
+<button onclick="showCountry('SA')" id="btnSA" style="flex:1;background:#eee;color:#111;border:0;padding:10px;font-weight:bold">🇿🇦 South Africa</button>
+</div>
+<div id="payMW">
+<p style="margin:8px 0 2px"><b>TNM Mpamba:</b></p><p style="margin:0;font-size:18px;font-weight:bold">📱 0886702139</p><p style="margin:0">Name: Whosayn Twaha</p>
+<button onclick="copyNum('0886702139')" style="background:#fff;color:#111;border:2px solid #eee;padding:8px;font-size:13px">📋 Copy Mpamba</button>
+<p style="margin:10px 0 2px"><b>Airtel Money:</b></p><p style="margin:0;font-size:18px;font-weight:bold">📱 0982113701</p><p style="margin:0">Name: Whosayn Twaha</p>
+<button onclick="copyNum('0982113701')" style="background:#fff;color:#111;border:2px solid #eee;padding:8px;font-size:13px">📋 Copy Airtel</button>
+</div>
+<div id="paySA" style="display:none">
+<p style="margin:10px 0 2px"><b>Hello Paisa (South Africa):</b></p><p style="margin:0;font-size:18px;font-weight:bold">📱 0683015925</p><p style="margin:0">Name: Whosayn Twaha</p>
+<button onclick="copyNum('0683015925')" style="background:#fff;color:#111;border:2px solid #eee;padding:8px;font-size:13px">📋 Copy Hello Paisa</button>
+</div>
+ <div id="payVoucher" style="display:none">
+<p style="margin:10px 0 2px"><b>Voucher (South Africa):</b></p>
+<p style="margin:0;font-size:13px;color:#555">Buy at Shoprite, Checkers, Pep, Boxer.</p>
+<label style="font-size:12px;font-weight:700;display:block;margin-top:10px">Voucher Type *</label>
+<select id="voucherType" style="width:100%;padding:12px;border:1px solid #E5E7EB;border-radius:10px;margin-top:4px">
+<option value="">Select Voucher</option>
+<option value="1Voucher">1Voucher</option>
+<option value="OTT Voucher">OTT Voucher</option>
+<option value="Blu Voucher">Blu Voucher</option>
+</select>
+<label style="font-size:12px;font-weight:700;display:block;margin-top:10px">Voucher PIN / Code *</label>
+<input id="voucherPin" placeholder="Enter voucher PIN" style="width:100%;padding:12px;border:1px solid #E5E7EB;border-radius:10px;margin-top:4px">
+<label style="font-size:12px;font-weight:700;display:block;margin-top:10px">Voucher Amount (R) *</label>
+<select id="voucherAmount" style="width:100%;padding:12px;border:1px solid #E5E7EB;border-radius:10px;margin-top:4px">
+<option value="">Select Amount - SA Prices</option>
+<option value="50">R50 - Weekly</option>
+<option value="100">R100 - Monthly</option>
+<option value="250">R250 - 3 Months</option>
+</select>
+<p style="margin:8px 0 0;font-size:12px;color:#888">Then upload proof screenshot below and press Activate.</p>
+</div>
+<p style="margin:10px 0 0;font-size:13px">1. Send money to one number<br>2. Upload screenshot below<br>3. Press Activate button<br>4. Admin will approve you</p>
+</div>
 <!-- ✅ ONLY ADDED - PROOF OF PAYMENT SCREENSHOT - NOTHING ELSE CHANGED -->
 <div style="background:#FFF8E1;border:1px solid #FFD700;border-radius:16px;padding:14px;margin:12px 0;">
 <p style="margin:0 0 6px;"><b>📸 Step 2 - Upload Proof of Payment</b></p>

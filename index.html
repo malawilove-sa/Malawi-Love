@@ -813,6 +813,18 @@ supabaseClient.auth.getSession().then(function(r){
     document.getElementById('bottomNav').classList.add('hidden');
   }
 });
+// Auto-detect phone code for LOGIN
+fetch('https://ipapi.co/json/').then(function(r){return r.json();}).then(function(d){
+  var codeMap={MW:'+265',ZA:'+27',ZM:'+260',ZW:'+263',MZ:'+258'};
+  var code=codeMap[d.country_code];
+  if(!code) return;
+  var selects=document.querySelectorAll('select');
+  selects.forEach(function(s){
+    var hasCode=false;
+    for(var i=0;i<s.options.length;i++){ if(s.options[i].value===code||s.options[i].text.indexOf(code)>-1){hasCode=true;break;} }
+    if(hasCode) s.value=code;
+  });
+}).catch(function(){});  
 </script>
 <div id="toast" class="toast"></div>
 </body>

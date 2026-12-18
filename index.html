@@ -445,7 +445,7 @@ if(window._originalGoPremium === undefined){
  
 var SUPABASE_URL="https://clbjynrmnweokavltyvo.supabase.co"; var SUPABASE_KEY="sb_publishable_PCjjrxAw0z2P-sihiKH04A_QHgdnP4H"; var supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 var currentChatUser=null; var allProfiles=[]; var blockedIds=JSON.parse(localStorage.getItem('blockedIds')||'[]'); var lastLikeCount=0; var lastMsgCount=0;
-var selectedPlan='monthly'; var selectedAmount='MK 1000'; var selectedPlanName='Monthly';
+var selectedPlan='monthly'; var selectedAmount='MK 5000'; var selectedPlanName='Monthly';
 function togglePassword(){var p=document.getElementById('password');p.type=p.type==='password'?'text':'password';}
 function showToast(m){var t=document.getElementById('toast');t.innerText=m;t.style.display='block';setTimeout(function(){t.style.display='none'},4000);}
 var currentCountry = 'MW';
@@ -468,7 +468,7 @@ function showCountry(c){
     if(actSa) actSa.style.display = 'block';
     document.getElementById('planWeekly').innerHTML = "📅 Weekly - <b>R50</b>";
     document.getElementById('planMonthly').innerHTML = "📅 Monthly - <b>R100</b> ⭐ Popular";
-    document.getElementById('plan3months').innerHTML = "📅 3 Months - <b>R150</b> 🔥 BEST DEAL";
+    document.getElementById('plan3months').innerHTML = "📅 3 Months - <b>R250</b> 🔥 BEST DEAL";
   } else {
     if(mw) mw.style.display = 'block';
     if(sa) sa.style.display = 'none';

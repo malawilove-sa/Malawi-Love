@@ -825,6 +825,58 @@ fetch('https://ipapi.co/json/').then(function(r){return r.json();}).then(functio
   });
 }).catch(function(){});  
 </script>
+ // ✅ LOCKED PRICES - MW + SA toggle
+const GOLD_PRICES = {
+  MW: { weekly: 'MK 2500', monthly: 'MK 5000', months3: 'MK 12000', cur: 'MK' },
+  SA: { weekly: 'R50', monthly: 'R100', months3: 'R250', cur: 'R' }
+};
+let currentCountry = 'MW';
+
+function updatePlanButtons(){
+  const p = GOLD_PRICES[currentCountry];
+  const w = document.getElementById('planWeekly');
+  const m = document.getElementById('planMonthly');
+  const t = document.getElementById('plan3months');
+  if(w) { w.innerHTML = '📅 Weekly - <b>'+p.weekly+'</b>'; w.onclick = function(){ selectPlan('weekly', p.weekly, 'Weekly', this); }; }
+  if(m) { m.innerHTML = '📅 Monthly - <b>'+p.monthly+'</b> ⭐ Popular'; m.onclick = function(){ selectPlan('monthly', p.monthly, 'Monthly', this); }; }
+  if(t) { t.innerHTML = '📅 3 Months - <b>'+p.months3+'</b> 🔥 BEST DEAL'; t.onclick = function(){ selectPlan('3months', p.months3, '3 Months', this); }; }
+}
+
+// Wrap your old showCountry - keep your old show/hide, just add prices
+const _oldShowCountry = window.showCountry;
+window.showCountry = function(country){
+  currentCountry = country;
+  if(typeof _oldShowCountry === 'function') _oldShowCountry(country);
+  // Fallback show/hide if you had none
+  const mw = document.getElementById('payMW');
+  const sa = document.getElementById('paySA');
+  const v = document.getElementById('payVoucher');
+  const aMW = document.getElementById('activateMW');
+  const aSA = document.getElementById('activateSA');
+  if(country === 'SA'){
+    if(mw) mw.style.display = 'none';
+    if(sa) sa.style.display = 'block';
+    if(v) v.style.display = 'block';
+    if(aMW) aMW.style.display = 'none';
+    if(aSA) aSA.style.display = 'block';
+    const bMW = document.getElementById('btnMW'); const bSA = document.getElementById('btnSA');
+    if(bMW) { bMW.style.background = '#eee'; bMW.style.color = '#111'; }
+    if(bSA) { bSA.style.background = '#111'; bSA.style.color = '#fff'; }
+  } else {
+    if(mw) mw.style.display = 'block';
+    if(sa) sa.style.display = 'none';
+    if(v) v.style.display = 'none';
+    if(aMW) aMW.style.display = 'block';
+    if(aSA) aSA.style.display = 'none';
+    const bMW = document.getElementById('btnMW'); const bSA = document.getElementById('btnSA');
+    if(bMW) { bMW.style.background = '#111'; bMW.style.color = '#fff'; }
+    if(bSA) { bSA.style.background = '#eee'; bSA.style.color = '#111'; }
+  }
+  updatePlanButtons();
+  // Re-select Monthly as default with new price
+  const mBtn = document.getElementById('planMonthly');
+  if(mBtn) selectPlan('monthly', GOLD_PRICES[country].monthly, 'Monthly', mBtn);
+};
 <div id="toast" class="toast"></div>
 </body>
 </html>

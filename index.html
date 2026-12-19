@@ -438,6 +438,13 @@ function previewProofScreenshot(input){
     t.setAttribute('onclick',"selectPlan('3months','MK 12000','3 Months',this)");
   }
 }
+ async function loadGoldCountry(){
+  var u=(await supabaseClient.auth.getUser()).data.user;
+  var p=await supabaseClient.from('profiles').select('country').eq('id',u.id).maybeSingle();
+  window.myCountry = (p.data && p.data.country) ? p.data.country : '';
+  window.myEmail = u.email;
+  updateGoldPrices();
+}
 // Keep your original goPremium, just require screenshot first
 if(window._originalGoPremium === undefined){
   window._originalGoPremium = window.goPremium;

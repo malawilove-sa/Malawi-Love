@@ -522,7 +522,7 @@ function showCountry(c){
 function selectPlan(id,amount,name,btn){
   selectedPlan=id;
   selectedPlanName=name;
-  if(currentCountry === 'SA'){
+if(currentCountry==='SA' || currentCountry==='South Africa' || window.myCountry==='South Africa' || (window.myEmail && window.myEmail.indexOf('27')===0)){  
     if(id==='weekly') selectedAmount='R50';
     else if(id==='monthly') selectedAmount='R100';
     else selectedAmount='R250';

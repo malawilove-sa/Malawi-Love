@@ -939,8 +939,10 @@ async function applyGoldCountry(){
     }
   }catch(e){console.log('GOLD COUNTRY:',e);}
 }
-var _goldObs=new MutationObserver(function(){var g=document.getElementById('goldCard'); if(g && !g.classList.contains('hidden')) applyGoldCountry();});
-var _goldEl=document.getElementById('goldCard'); if(_goldEl) _goldObs.observe(_goldEl,{attributes:true,attributeFilter:['class']});
+
+ var _goldObs=new MutationObserver(function(){var g=document.getElementById('goldCard'); if(g && !g.classList.contains('hidden')) applyGoldCountry();});
+var sel=document.querySelector('.planBtn.selected'); if(sel) sel.click();
+ var _goldEl=document.getElementById('goldCard'); if(_goldEl) _goldObs.observe(_goldEl,{attributes:true,attributeFilter:['class']});
 </script>
 <div id="toast" class="toast"></div>
 </body>

@@ -413,6 +413,31 @@ function previewProofScreenshot(input){
   };
   reader.readAsDataURL(proofScreenshotFile);
 }
+ function updateGoldPrices(){
+  var isSA = false;
+  if(window.myCountry){ isSA = (window.myCountry==='South Africa'); }
+  if(window.myEmail && window.myEmail.indexOf('27')===0){ isSA = true; }
+  if(window.myEmail && window.myEmail.indexOf('265')===0){ isSA = false; }
+  var w = document.getElementById('planWeekly');
+  var m = document.getElementById('planMonthly');
+  var t = document.getElementById('plan3months');
+  if(!w) return;
+  if(isSA){
+    w.innerHTML='📅 Weekly - <b>R50</b>';
+    w.setAttribute('onclick',"selectPlan('weekly','R50','Weekly',this)");
+    m.innerHTML='📅 Monthly - <b>R100</b> ⭐ Popular';
+    m.setAttribute('onclick',"selectPlan('monthly','R100','Monthly',this)");
+    t.innerHTML='📅 3 Months - <b>R250</b> 🔥 BEST DEAL';
+    t.setAttribute('onclick',"selectPlan('3months','R250','3 Months',this)");
+  } else {
+    w.innerHTML='📅 Weekly - <b>MK 2500</b>';
+    w.setAttribute('onclick',"selectPlan('weekly','MK 2500','Weekly',this)");
+    m.innerHTML='📅 Monthly - <b>MK 5000</b> ⭐ Popular';
+    m.setAttribute('onclick',"selectPlan('monthly','MK 5000','Monthly',this)");
+    t.innerHTML='📅 3 Months - <b>MK 12000</b> 🔥 BEST DEAL';
+    t.setAttribute('onclick',"selectPlan('3months','MK 12000','3 Months',this)");
+  }
+}
 // Keep your original goPremium, just require screenshot first
 if(window._originalGoPremium === undefined){
   window._originalGoPremium = window.goPremium;

@@ -906,7 +906,8 @@ window.showCountry = function(country) {
   if (mBtn) selectPlan('monthly', GOLD_PRICES[country].monthly, 'Monthly', mBtn);
 };
 function showToast(msg){var t=document.getElementById('toast');if(!t)return alert(msg);t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>{t.classList.remove('show');},2500);}
-
+</script>
+<script>
 async function applyGoldCountry(){
   try{
     var u=(await supabaseClient.auth.getUser()).data.user; if(!u) return;

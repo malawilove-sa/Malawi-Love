@@ -870,6 +870,41 @@ window.showCountry = function(country) {
   if (mBtn) selectPlan('monthly', GOLD_PRICES[country].monthly, 'Monthly', mBtn);
 };
 </script>
+ <script>
+async function applyGoldCountry(){
+  try{
+    var u=(await supabaseClient.auth.getUser()).data.user; if(!u) return;
+    var email=u.email||'';
+    var country='';
+    var pr=await supabaseClient.from('profiles').select('country').eq('id',u.id).maybeSingle();
+    if(pr.data && pr.data.country) country=pr.data.country;
+    var isSA = (country==='South Africa') || (email.indexOf('27')===0);
+    var isMW = (country==='Malawi') || (email.indexOf('265')===0);
+    if(!isSA && !isMW) return;
+    var btnMW=document.getElementById('btnMW'); var btnSA=document.getElementById('btnSA');
+    var payMW=document.getElementById('payMW'); var paySA=document.getElementById('paySA'); var payV=document.getElementById('payVoucher');
+    var actMW=document.getElementById('activateMW'); var actSA=document.getElementById('activateSA');
+    var pW=document.getElementById('planWeekly'); var pM=document.getElementById('planMonthly'); var p3=document.getElementById('plan3months');
+    if(isSA){
+      if(btnMW) btnMW.style.display='none'; if(btnSA){btnSA.style.display='block'; btnSA.style.flex='1';}
+      if(payMW) payMW.style.display='none'; if(paySA) paySA.style.display='block'; if(payV) payV.style.display='block';
+      if(actMW) actMW.style.display='none'; if(actSA) actSA.style.display='block';
+      if(pW){pW.innerHTML='📅 Weekly - <b>R50</b>'; pW.setAttribute('onclick',"selectPlan('weekly','R50','Weekly',this)");}
+      if(pM){pM.innerHTML='📅 Monthly - <b>R100</b> ⭐ Popular'; pM.setAttribute('onclick',"selectPlan('monthly','R100','Monthly',this)");}
+      if(p3){p3.innerHTML='📅 3 Months - <b>R250</b> 🔥 BEST DEAL'; p3.setAttribute('onclick',"selectPlan('3months','R250','3 Months',this)");}
+    } else {
+      if(btnSA) btnSA.style.display='none'; if(btnMW){btnMW.style.display='block'; btnMW.style.flex='1';}
+      if(paySA) paySA.style.display='none'; if(payV) payV.style.display='none'; if(payMW) payMW.style.display='block';
+      if(actSA) actSA.style.display='none'; if(actMW) actMW.style.display='block';
+      if(pW){pW.innerHTML='📅 Weekly - <b>MK 2500</b>'; pW.setAttribute('onclick',"selectPlan('weekly','MK 2500','Weekly',this)");}
+      if(pM){pM.innerHTML='📅 Monthly - <b>MK 5000</b> ⭐ Popular'; pM.setAttribute('onclick',"selectPlan('monthly','MK 5000','Monthly',this)");}
+      if(p3){p3.innerHTML='📅 3 Months - <b>MK 12000</b> 🔥 BEST DEAL'; p3.setAttribute('onclick',"selectPlan('3months','MK 12000','3 Months',this)");}
+    }
+  }catch(e){console.log('GOLD COUNTRY:',e);}
+}
+var _goldObs=new MutationObserver(function(){var g=document.getElementById('goldCard'); if(g && !g.classList.contains('hidden')) applyGoldCountry();});
+var _goldEl=document.getElementById('goldCard'); if(_goldEl) _goldObs.observe(_goldEl,{attributes:true,attributeFilter:['class']});
+</script>
 <div id="toast" class="toast"></div>
 </body>
 </html>

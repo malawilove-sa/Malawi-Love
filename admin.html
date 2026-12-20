@@ -104,7 +104,15 @@ async function loadUsers(){
   let html=''; filtered.forEach(u=>{ html+=`<div style="background:white; padding:12px; margin:10px 0; border-radius:10px; border:1px solid #ddd;"><b>${u.full_name||'User'}</b> - 👤 ${u.gender||'Unknown'} - ${u.is_vip?'⭐ VIP':'Free'} - ${u.is_verified?'✅ Verified':'Not Verified'}<br><small>${u.email||''}</small><br><button onclick="deleteUser('${u.id}')" style="background:red; color:white; padding:8px 14px; border:none; border-radius:8px; margin-top:8px;">🗑️ DELETE</button></div>`; });
   document.getElementById('usersList').innerHTML=html;
 }
-async function deleteUser(id){ if(!confirm('Delete?')) return; const {error} = await supabaseClient.from('profiles').delete().eq('id', id); if(error){ alert(error.message); return; } alert('🗑️ Deleted'); loadUsers(); loadDashboard(); }
+async function deleteUser(id){
+  if(!confirm('Delete FOREVER? User will NOT be able to login again.')) return;
+  // FIXED: Call Edge Function smooth-api - deletes Auth login + profile
+  const { data, error } = await supabaseClient.functions.invoke('smooth-api', { body: { user_id: id } });
+  if(error){ alert('❌ Delete failed: ' + error.message); return; }
+  if(data && data.error){ alert('❌ Delete failed: ' + data.error); return; }
+  alert('🗑️ Deleted FOREVER - cannot login again!');
+  loadUsers(); loadDashboard();
+}
 checkAdmin();
 </script>
-</body></html>        
+</body></html>          

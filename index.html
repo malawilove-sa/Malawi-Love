@@ -352,11 +352,18 @@ setInterval(function(){var a=document.getElementById('profileAvatarTop');if(!a)r
   <button onclick="shareReferral()" style="width:100%;padding:14px;background:#FF2E63;color:white;border:none;border-radius:12px;font-weight:700;margin-top:12px">Share on WhatsApp</button>
 </div>
 <script>
-async function loadReferral(){
+
+ async function loadReferral(){
   let { data: { user } } = await supabase.auth.getUser();
-  if(!user){ document.getElementById("referralText").innerText = "Login to see your code"; return; }
+  if(!user) return;
   let { data: profile } = await supabase.from('profiles').select('*').eq('id', user.id).single();
   if(profile){
+    // If old user has no code, make one now!
+    if(!profile.referral_code){
+      let newCode = "ML-" + (profile.name||"USER").toUpperCase().replace(/ /g,"") + Math.floor(100 + Math.random()*900);
+      await supabase.from('profiles').update({ referral_code: newCode }).eq('id', user.id);
+      profile.referral_code = newCode;
+    }
     document.getElementById("myCodeText").innerText = profile.referral_code;
     document.getElementById("referralText").innerText = "You invited " + (profile.referral_count||0) + "/3 friends - Invite " + Math.max(0, 3 - (profile.referral_count||0)) + " more for 1 Week Premium!";
     document.getElementById("referralBar").style.width = Math.min(100, ((profile.referral_count||0)/3)*100) + "%";

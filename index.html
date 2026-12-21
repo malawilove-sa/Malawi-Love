@@ -433,7 +433,25 @@ async function loadGoldCountry(){
   window.myEmail = u.email;
   updateGoldPrices();
 }
- 
+// Require proof of payment before activation
+if(window._originalGoPremium === undefined){
+  window._originalGoPremium = window.goPremium;
+  window.goPremium = async function(){
+    if(!proofScreenshotDataUrl){
+      var msg = 'Please upload your proof of payment before activating Gold.';
+      var el = document.getElementById('proofMsg');
+      if(el) el.innerText = msg;
+      var input = document.getElementById('proofScreenshot');
+      if(input) input.scrollIntoView({behavior:'smooth', block:'center'});
+      alert(msg);
+      return;
+    }
+    // Save proof so your existing goPremium can use it
+    window._lastProofScreenshot = proofScreenshotDataUrl;
+    window._lastProofFile = proofScreenshotFile;
+    return window._originalGoPremium.apply(this, arguments);
+  };
+} 
 
 </script>
 

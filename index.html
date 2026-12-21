@@ -983,5 +983,16 @@ var sel=document.querySelector('.planBtn.selected'); if(sel) sel.click();
  var _goldEl=document.getElementById('goldCard'); if(_goldEl) _goldObs.observe(_goldEl,{attributes:true,attributeFilter:['class']});
 </script>
 <div id="toast" class="toast"></div>
+<script>
+function setMeOffline(){ supabaseClient.auth.getUser().then(r=>{ var u=r.data.user; if(u) supabaseClient.from('profiles').update({is_online:false,last_seen:new Date().toISOString()}).eq('id',u.id); }); }
+window.addEventListener('pagehide', setMeOffline);
+window.addEventListener('beforeunload', setMeOffline);
+setInterval(async function(){
+  var u = (await supabaseClient.auth.getUser()).data.user;
+  if(!u) return;
+  if(document.hidden) return;
+  await supabaseClient.from('profiles').update({is_online:true,last_seen:new Date().toISOString()}).eq('id',u.id);
+}, 60000);
+ </script>
 </body>
 </html>

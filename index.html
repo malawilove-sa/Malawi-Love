@@ -975,5 +975,37 @@ setInterval(async function(){
   await supabaseClient.from('profiles').update({is_online:true,last_seen:new Date().toISOString()}).eq('id',u.id);
 }, 60000);
  </script>
+<style>
+*{ -webkit-tap-highlight-color:transparent; touch-action:manipulation }
+button, .navBtn, .chatRow, a{ touch-action:manipulation; cursor:pointer }
+button:active, .navBtn:active{ transform:scale(.96) !important; transition:transform .05s !important }
+button{ transition:transform .05s, background .15s, opacity .15s !important }
+img{ content-visibility:auto }
+.bottomNav{ backdrop-filter:none !important }
+</style>
+<script>
+// FAST TAP - Instant feedback, no 300ms delay, no double-tap lag
+document.addEventListener('touchstart', function(e){
+  var b = e.target.closest('button, .navBtn, .chatRow, a');
+  if(b){ b.style.opacity='0.6'; }
+}, {passive:true});
+document.addEventListener('touchend', function(e){
+  var b = e.target.closest('button, .navBtn, .chatRow, a');
+  if(b){ setTimeout(()=> b.style.opacity='1', 80); }
+}, {passive:true});
+// PREVENT DOUBLE SUBMIT - Stop slow double taps
+let lastTap = 0;
+document.addEventListener('click', function(e){
+  var b = e.target.closest('button[type="submit"], button[onclick*="signup"], button[onclick*="login"], button[onclick*="create"]');
+  if(!b) return;
+  var now = Date.now();
+  if(now - lastTap < 1200){ e.stopImmediatePropagation(); e.preventDefault(); return; }
+  lastTap = now;
+  var old = b.textContent;
+  b.disabled = true;
+  b.textContent = 'Please wait...';
+  setTimeout(()=>{ b.disabled=false; b.textContent=old; }, 3000);
+}, true);
+</script>
 </body>
 </html>

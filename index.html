@@ -936,6 +936,14 @@ window.showCountry = function(country) {
   if (mBtn) selectPlan('monthly', GOLD_PRICES[country].monthly, 'Monthly', mBtn);
 };
 function showToast(msg){var t=document.getElementById('toast');if(!t)return alert(msg);t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>{t.classList.remove('show');},2500);}
+// HEARTBEAT - Keep me Online
+setInterval(async function(){
+  var u = (await supabaseClient.auth.getUser()).data.user;
+  if(!u) return;
+  await supabaseClient.from('profiles').update({ 
+    last_seen: new Date().toISOString() 
+  }).eq('id', u.id);
+}, 60000);
 </script>
 <script>
 async function applyGoldCountry(){

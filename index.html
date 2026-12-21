@@ -454,8 +454,8 @@ if(window._originalGoPremium === undefined){
   };
 } 
 </script>
-<div id="bottomNav" class="bottomNav"><div class="navWrap"><button class="navBtn active" id="navDiscovery" onclick="goMenu('discovery')"><span>🔍</span><small>Discovery</small></button></div><div class="navWrap"><button class="navBtn" id="navMatches" onclick="goMenu('matches')"><span>❤️</span><small>Matches</small><div class="dot" id="dotLikes">!</div></button></div><div class="navWrap"><button class="navBtn" id="navMessages" onclick="goMenu('messages')"><span>💬</span><small>Messages</small><div class="dot" id="dotMsg">!</div></button></div><div class="navWrap"><button class="navBtn" id="navGold" onclick="goMenu('gold')"><span>👑</span><small>Gold</small></button></div><div class="navWrap"><button class="navBtn" id="navProfile" onclick="goMenu('profile')"><span>👤</span><small>Profile</small></button></div></div>
 
+<div id="bottomNav" class="bottomNav hidden"><div class="navWrap"><button class="navBtn active" id="navDiscovery" onclick="goMenu('discovery')"><span>🔍</span>Discovery</button></div><div class="navWrap"><button class="navBtn" id="navMatches" onclick="showMatches();document.querySelectorAll('.navBtn').forEach(b=>b.classList.remove('active'));this.classList.add('active')"><span>❤️</span>Matches<div class="dot" id="dotLikes">!</div></button></div><div class="navWrap"><button class="navBtn" id="navMessages" onclick="goMenu('messages')"><span>💬</span>Messages<div class="dot" id="dotMsg">!</div></button></div><div class="navWrap"><button class="navBtn" id="navGold" onclick="goMenu('gold')"><span>👑</span>Gold</button></div><div class="navWrap"><button class="navBtn" id="navProfile" onclick="goMenu('profile')"><span>👤</span>Profile</button></div></div>
 
 
                                

@@ -544,7 +544,25 @@ async function isPremium(){var u=(await supabaseClient.auth.getUser()).data.user
 async function updatePremiumUI(){var u=(await supabaseClient.auth.getUser()).data.user;var gold=false;if(u){var p=await supabaseClient.from('profiles').select('is_gold').eq('id',u.id).single();gold=p.data&&p.data.is_gold;}if((await isPremium())||gold){document.getElementById('premiumText').innerText='PROFESSIONAL';document.getElementById('myPremiumBadge').innerText=gold?'👑 GOLD - Women FREE':'👑 VIP';}else{document.getElementById('premiumText').innerText='FREE';document.getElementById('myPremiumBadge').innerText='';}updateMyPlanBox();}
  async function updateMyPlanBox(){var u=(await supabaseClient.auth.getUser()).data.user;var nameEl=document.getElementById('myPlanName');var untilEl=document.getElementById('myPlanUntil');var statusEl=document.getElementById('myPlanStatus');if(!nameEl) return;if(!u){nameEl.innerText='FREE';untilEl.innerText='';statusEl.innerText='FREE';return;}var d=await supabaseClient.from('profiles').select('is_vip,is_premium,is_gold,vip_until,premium_until').eq('id',u.id).single();var p=d.data||{};var isPaid=p.is_vip===true||p.is_premium===true||p.is_gold===true;var until=p.vip_until||p.premium_until||'';var plan='FREE';if(p.is_gold) plan='GOLD';else if(p.is_vip||p.is_premium) plan='VIP';nameEl.innerText=plan;if(isPaid&&until){var dt=new Date(until);untilEl.innerText='Valid until '+dt.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});statusEl.innerText='ACTIVE';statusEl.style.background='#D1FAE5';}else if(isPaid){untilEl.innerText='Unlimited access';statusEl.innerText='ACTIVE';statusEl.style.background='#D1FAE5';}else{untilEl.innerText='3 messages / day • Upgrade for unlimited';statusEl.innerText='FREE';statusEl.style.background='#E5E7EB';}}
 // *** SUPABASE PAYMENT - CLEAN - SAFE - PROFESSIONAL ***
-
+async function goPremium(method, voucherInfo){
+  if(await isPremium()) return alert("Already Premium!");
+  if(!method) method="MPAMBA";
+  method = method.toUpperCase();
+  var num = "0886702139";
+  if(method.indexOf('VOUCHER') === 0) num = voucherInfo || "";
+  if(method === "AIRTEL") num = "0982113701";
+  if(method === "HELLO PAISA") num = "0683015925";
+  var msg = "Confirm Your Payment\n\n";
+  if(method === "HELLO PAISA"){
+    msg += "Plan: "+selectedPlanName+" - "+selectedAmount+"\nPayment Method: Hello Paisa\nNumber: 0683015925\nAccount Name: Whosayn Twaha\n\nTap OK to confirm your payment.";
+  } else if(method.indexOf('VOUCHER') === 0){
+    var voucherType = method.replace('VOUCHER-','').replace('VOUCHER','Voucher');
+    if(voucherType === "" || voucherType === "Voucher") voucherType = "Voucher";
+    msg += "Plan: "+selectedPlanName+" - "+selectedAmount+"\nPayment Method: "+voucherType+"\nVoucher PIN: "+num+"\nAccount Name: Whosayn Twaha\n\nTap OK to confirm your payment.";
+  } else {
+    var payName = method === "MPAMBA" ? "TNM Mpamba" : method === "AIRTEL" ? "Airtel Money" : method;
+    msg += "Plan: "+selectedPlanName+" - "+selectedAmount+"\nPayment Method: "+payName+"\nMpamba: 0886702139\nAirtel: 0982113701\nAccount Name: Whosayn Twaha\n\nTap OK to confirm your payment.";
+  }
   if(!confirm(msg)) return;
   // FIX 1 - Thank You INSTANTLY, no waiting
   alert("🎉 Thank you! Payment SAVED !\nPlan: "+selectedPlanName+" - "+selectedAmount+"\nPaid via: "+method+" ("+num+")\nStatus: PENDING - Please wait for Admin to approve your payment.");

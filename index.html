@@ -549,7 +549,7 @@ async function goPremium(method, voucherInfo){
   if(!method) method="MPAMBA";
   method = method.toUpperCase();
   var num = "0886702139";
-  if(method.indexOf('VOUCHER') === 0) num = voucherInfo || "";
+   if(method.indexOf('VOUCHER') === 0) num = (voucherInfo || "").split("|")[0].trim();
   if(method === "AIRTEL") num = "0982113701";
   if(method === "HELLO PAISA") num = "0683015925";
   var msg = "Confirm Your Payment\n\n";

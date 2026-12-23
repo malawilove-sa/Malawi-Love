@@ -1009,6 +1009,30 @@ document.addEventListener('click', function(e){
   b.textContent = 'Please wait...';
   setTimeout(()=>{ b.disabled=false; b.textContent=old; }, 3000);
 }, true);
+/* ============ PHONE BACK BUTTON - Professional ============ */
+(function(){
+  // Keep app alive - push one history entry on load
+  if(window.history && window.history.state===null){
+    try{ history.pushState({app:'home'}, ''); }catch(e){}
+  }
+  window.addEventListener('popstate', function(){
+    // 1. If Story is open - close it, stay in app
+    var sv=document.getElementById('storyViewer');
+    if(sv){ sv.remove(); history.pushState({app:'home'}, ''); return; }
+    // 2. If Profile view is open - close it
+    var vp=document.getElementById('viewProfileCard');
+    if(vp && !vp.classList.contains('hidden')){ vp.classList.add('hidden'); history.pushState({app:'home'}, ''); return; }
+    // 3. If Chat is open - close chat if you have closeChat
+    try{ if(typeof closeChat==='function' && document.getElementById('chatCard') && !document.getElementById('chatCard').classList.contains('hidden')){ closeChat(); history.pushState({app:'home'}, ''); return; } }catch(e){}
+    // 4. If Filter is open - close it
+    var fb=document.getElementById('filterBox');
+    if(fb && fb.style.display==='block'){ fb.style.display='none'; history.pushState({app:'home'}, ''); return; }
+    // 5. Otherwise - go to Discovery / Home, don't close app
+    try{ if(typeof showView==='function') showView('discovery'); }catch(e){}
+    history.pushState({app:'home'}, '');
+  });
+})();
+/* ============ END BACK BUTTON ============ */
 </script>
 </body>
 </html>

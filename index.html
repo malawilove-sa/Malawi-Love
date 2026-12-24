@@ -119,7 +119,13 @@ button[onclick*="endAudioCall"],.decline,.pass-btn{background:#EF4444 !important
 <button onclick="document.getElementById('welcomeCard').style.display='none'" style="background:#ff4081;color:#fff;width:100%;padding:16px;border:none;border-radius:14px;font-weight:bold;font-size:18px;margin-top:15px">Get Started </button>
 <p style="font-size:12px;color:#999;margin-top:10px">By continuing you agree to our <span onclick="document.getElementById('policyModal').classList.remove('hidden');document.getElementById('policyText').innerHTML=document.getElementById('termsText').innerHTML" style="color:#ff4081;text-decoration:underline;cursor:pointer">Terms</span> & <span onclick="document.getElementById('policyModal').classList.remove('hidden');document.getElementById('policyText').innerHTML=document.getElementById('privacyText').innerHTML" style="color:#ff4081;text-decoration:underline;cursor:pointer">Privacy Policy</span></p>
 </div>                                                                                    
-
+<div id="policyModal" class="card hidden" style="position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:10000;width:90%;max-width:400px;max-height:80%;overflow:auto;background:#fff;padding:20px;text-align:left">
+<h2 style="margin:0">TANDI</h2>
+<div id="policyText"></div>
+<button onclick="document.getElementById('policyModal').classList.add('hidden')" style="background:#ff4081;color:#fff;width:100%;padding:12px;border:none;border-radius:10px;font-weight:bold;margin-top:10px">Close</button>
+</div>
+<div id="termsText" class="hidden"><h3>Terms of Service</h3><p>You must be 18+ to use TANDI.</p><p>Be respectful. No harassment, no fake profiles, no scams.</p><p>Do not share explicit content. We may remove accounts that break rules.</p><p>By using TANDI, you agree to use it for genuine connections.</p><p>Contact us on WhatsApp: +27683015925 - Spahu Dem keyz</p><p>You can also find us on Facebook @ TANDI</p></div>
+<div id="privacyText" class="hidden"><h3>Privacy Policy</h3><p>We protect your data. Your email and profile are only used to run TANDI.</p><p>We never sell your personal data.</p><p>Your chats are private between you and the person you chat with.</p><p>You can delete your account anytime by contacting us on WhatsApp: +27683015925 - Spahu Dem keyz</p><p>You can also find us on Facebook @ TANDI</p></div>
 <div id="authCard" class="card">
 <h2 style="margin:0;font-size:28px;font-weight:800;color:#111;letter-spacing:-0.5px;line-height:1.2">Welcome to<br>Malawi Love</h2>
 <p style="margin:8px 0 0;font-size:15px;color:#666;font-weight:400;line-height:1.4">Meet real people near you.</p>

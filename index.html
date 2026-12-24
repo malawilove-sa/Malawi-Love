@@ -1010,7 +1010,61 @@ document.addEventListener('click', function(e){
   setTimeout(()=>{ b.disabled=false; b.textContent=old; }, 3000);
 }, true);
 
+/* ============ PHONE BACK BUTTON - WhatsApp / Facebook Style ============ */
+let lastBackPress = 0;
+let currentViewName = 'discovery';
 
+// Track which view you are on
+const _origShowView2 = window.showView;
+if(_origShowView2){
+  window.showView = function(view){
+    currentViewName = view;
+    try{ history.pushState({app:view}, ''); }catch(e){}
+    return _origShowView2(view);
+  };
+}
+// Keep app alive on load
+try{ history.pushState({app:'discovery'}, ''); }catch(e){}
+
+window.addEventListener('popstate', function(){
+  // ALWAYS stay in app first
+  try{ history.pushState({app:currentViewName}, ''); }catch(e){}
+
+  // 1. Story open? Close Story
+  var sv=document.getElementById('storyViewer');
+  if(sv){ sv.remove(); return; }
+
+  // 2. Profile popup open? Close it -> back to Discovery
+  var vp=document.getElementById('viewProfileCard');
+  if(vp && !vp.classList.contains('hidden')){ vp.classList.add('hidden'); currentViewName='discovery'; return; }
+
+  // 3. Filter open? Close it
+  var fb=document.getElementById('filterBox');
+  if(fb && fb.style.display==='block'){ fb.style.display='none'; return; }
+
+  // 4. If you are NOT on Discovery -> Go to Discovery like Facebook
+  if(currentViewName !== 'discovery'){
+    currentViewName = 'discovery';
+    if(_origShowView2) _origShowView2('discovery');
+    return;
+  }
+
+  // 5. Already on Discovery -> Press Back Again to Exit (WhatsApp style)
+  let now = Date.now();
+  if(now - lastBackPress < 2000){
+    // Second press in 2 sec - exit app
+    history.back();
+  } else {
+    lastBackPress = now;
+    // Show toast
+    let t=document.createElement('div');
+    t.textContent='Press back again to exit';
+    t.style.cssText='position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 18px;border-radius:20px;z-index:9999;font-size:14px;';
+    document.body.appendChild(t);
+    setTimeout(()=>t.remove(), 2000);
+  }
+});
+/* ============ END BACK BUTTON ============ */
   
 </script>
 </body>

@@ -1,4 +1,124 @@
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F8F7F4">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<title>TANDI - Where Two Hearts Meet</title>
+<script src="https://unpkg.com/@supabase/supabase-js@2"></script>      
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+--pink:#FF3B6B;--pink2:#FF6B9D;--pink-soft:#FFF0F4;
+--text:#111827;--muted:#6B7280;--line:#F1F5F9;--bg:#F8FAFC;
+--card:#FFFFFF;--green:#10B981;--gold:#F59E0B;--radius:20px;
+--shadow:0 8px 30px rgba(0,0,0,.06);--shadow-lg:0 16px 40px rgba(0,0,0,.08)
+}
+.hidden{display:none !important}
+body{font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;min-height:100vh;padding-bottom:100px;-webkit-font-smoothing:antialiased}
+h1,h2,h3{letter-spacing:-.3px}
+.top,.header,.topbar{background:linear-gradient(135deg,#FF3B6B,#FF7A5C);color:#fff;border-radius:0 0 24px 24px;padding:18px 16px 14px;text-align:center;box-shadow:var(--shadow)}
+.topbar button,.header button{background:rgba(255,255,255,.2) !important;color:#fff !important;border:none !important;width:auto !important;padding:9px 14px !important;font-size:13px !important;border-radius:999px !important}
+.card{background:var(--card);padding:20px;border-radius:var(--radius);max-width:430px;margin:16px auto;box-shadow:var(--shadow);border:1px solid #F1F5F9}
+input,select,textarea{width:100%;padding:14px 16px;margin:8px 0;border:1.5px solid #E5E7EB;border-radius:14px;background:#fff;font-size:15px;outline:none;color:var(--text);transition:.2s}
+input:focus,select:focus,textarea:focus{border-color:var(--pink);box-shadow:0 0 0 4px var(--pink-soft)}
+button,.btn{width:100%;padding:15px;background:var(--text);color:#fff;border:none;border-radius:999px;font-weight:700;font-size:15px;margin-top:10px;cursor:pointer;transition:.2s}
+button:active{transform:scale(.98)}
+button.primary,.like-btn,.primary-btn,.call-btn{background:linear-gradient(135deg,var(--pink),#FF7A5C) !important;color:#fff !important;box-shadow:0 8px 20px rgba(255,59,107,.3) !important}
+.profile{background:#fff;border-radius:24px;margin:0 0 20px;overflow:hidden;box-shadow:var(--shadow)}
+.profile img{width:100%;height:420px;object-fit:cover;display:block}
+.profile-info{padding:16px}
+.profile-info h3{font-size:22px;margin:0;font-weight:800}
+.profile-info p{margin:6px 0;color:var(--muted);font-size:14px;line-height:1.5}
+.actions{display:flex;gap:10px;padding:0 14px 14px}
+.actions button{margin:0;border-radius:999px;flex:1;padding:14px}
+.actions button[onclick*="like"],.actions button[onclick*="Like"]{background:linear-gradient(135deg,var(--pink),#FF7A5C) !important;color:#fff !important;box-shadow:0 8px 20px rgba(255,59,107,.3) !important}
+.actions button[onclick*="chat"],.actions button[onclick*="Chat"]{background:#fff !important;color:var(--text) !important;border:1.5px solid #E5E7EB !important}
+.safeBtns{display:flex;gap:8px;padding:0 14px 14px}
+.safeBtns button{margin:0;font-size:13px;padding:10px;background:#F8FAFC !important;color:var(--text) !important;border:1px solid #E5E7EB !important}
+#profilesList{padding:12px 14px 130px;max-width:430px;margin:0 auto}
+#profilesList > div{background:#fff;border-radius:24px;overflow:hidden;margin-bottom:18px;box-shadow:var(--shadow)}
+#profilesList > div > img,#profilesList .profile > img{width:100%;height:420px;object-fit:cover;display:block}
+.interest,.tag,.pill{background:var(--pink-soft);color:#BE185D;border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:600;display:inline-block;margin:3px;border:none}
+.chatRow{display:flex;align-items:center;gap:12px;padding:12px;border-bottom:1px solid #F1F5F9;cursor:pointer;background:#fff;border-radius:18px;margin-bottom:8px;box-shadow:0 2px 10px rgba(0,0,0,.02)}
+.chatRow img{width:56px !important;height:56px !important;border-radius:50% !important;object-fit:cover;flex-shrink:0}
+.chatBox{background:#fff;padding:16px;border-radius:20px;max-height:420px;overflow-y:auto;border:1px solid #F1F5F9}
+.msg{padding:11px 14px;border-radius:18px;margin:8px 0;max-width:80%;font-size:15px;line-height:1.5}
+.mine,.msg-mine{background:linear-gradient(135deg,var(--pink),#FF7A5C) !important;color:#fff !important;margin-left:auto;border-bottom-right-radius:6px}
+.theirs,.msg-theirs{background:#F1F5F9 !important;color:var(--text) !important;margin-right:auto;border-bottom-left-radius:6px;border:none !important}
+#chatCard{position:fixed !important;top:0 !important;left:50% !important;transform:translateX(-50%) !important;bottom:72px !important;width:100% !important;max-width:480px !important;z-index:9999 !important;background:#fff !important;margin:0 !important;border-radius:0 !important;display:flex !important;flex-direction:column !important;overflow:hidden !important;padding:0 !important;height:auto !important}
+#chatCard.hidden{display:none !important}
+#chatCard #chatMessages{flex:1 !important;min-height:0 !important;overflow-y:auto !important;padding:14px !important;background:#F8FAFC !important;height:auto !important;max-height:none !important}
+#chatCard button{width:auto !important;margin-top:0 !important;padding:0 !important}
+#chatCard input{width:auto !important;margin:0 !important}
+#chatCard #chatInput{flex:1 !important;min-width:0 !important;border-radius:999px !important;background:#F1F5F9 !important;border:none !important;padding:12px 16px !important}
+#chatCard #chatTitle{white-space:nowrap !important;overflow:hidden !important;text-overflow:ellipsis !important}
+#chatHeader{display:flex !important;align-items:center !important;gap:10px !important;flex-wrap:nowrap !important;padding:12px 14px !important;background:#fff !important;border-bottom:1px solid #F1F5F9 !important}
+#chatHeader h3,#chatHeader div:first-child,#chatTitle{flex:1 !important;min-width:0 !important;white-space:nowrap !important;overflow:hidden !important;text-overflow:ellipsis !important;font-size:16px !important;font-weight:700 !important}
+#chatHeader button{width:auto !important;flex-shrink:0 !important;padding:8px 12px !important;font-size:13px !important;margin:0 !important;background:#111 !important}
+#chatHeader button:last-child{background:#111 !important}
+button[onclick*="call"],button[onclick*="Call"]{background:#111 !important}
+button[onclick*="endAudioCall"],.decline,.pass-btn{background:#EF4444 !important;color:#fff !important}
+.bottomNav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);display:flex;justify-content:space-around;box-shadow:0 -1px 0 #F1F5F9,0 -12px 30px rgba(0,0,0,.05);padding:8px 4px calc(12px + env(safe-area-inset-bottom));z-index:999;border-top:1px solid #F1F5F9}
+.navBtn{flex:1;background:none !important;border:none !important;color:#9CA3AF !important;font-size:10px !important;font-weight:700 !important;letter-spacing:.5px;text-transform:uppercase;padding:6px 2px !important;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;margin:0 !important;box-shadow:none !important;border-radius:12px}
+.navBtn span{font-size:22px;line-height:1;opacity:.6}
+.navBtn small{font-size:10px;font-weight:700;letter-spacing:.5px}
+.navBtn.active{color:var(--pink) !important}
+.navBtn.active span{opacity:1;transform:scale(1.12)}
+.navWrap{position:relative;flex:1;display:flex}
+.dot{position:absolute;top:2px;right:28%;background:#EF4444;color:#fff;font-size:10px;min-width:18px;height:18px;padding:0 4px;border-radius:999px;display:none;align-items:center;justify-content:center;font-weight:700;border:2px solid #fff}
+.filterBox,.filter-box,.filters,#filterBox{background:#fff;padding:16px;border-radius:20px;margin-bottom:14px;box-shadow:var(--shadow);border:1px solid #F1F5F9}
+#filterBox input,#filterBox select{background:#F8FAFC}
+.premiumBox{background:linear-gradient(135deg,#FFFBEB,#FEF3C7);border:1.5px solid #FDE68A;padding:16px;border-radius:18px;margin:12px 0;text-align:center}
+.verifyBox{background:#ECFDF5;border:1.5px solid #A7F3D0;padding:16px;border-radius:18px;margin:12px 0;text-align:center}
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:12px 18px;border-radius:999px;z-index:9999;font-size:14px;font-weight:600;display:none;max-width:90%;text-align:center;box-shadow:var(--shadow-lg)}
+.payBox{background:#fff;border:1.5px dashed #F59E0B;border-radius:16px;padding:14px;margin:10px 0;text-align:left}
+.planBtn{padding:13px;background:#fff !important;color:var(--text) !important;border:1.5px solid #E5E7EB !important;border-radius:14px;font-size:14px;margin-top:8px}
+.planBtn.selected{background:linear-gradient(135deg,#FEF3C7,#FDE68A) !important;border-color:var(--gold) !important;color:#111 !important}
+#profileCard{overflow-x:hidden;max-width:430px;margin:0 auto}
+#profileCard *{max-width:100%;box-sizing:border-box}
+.online-dot,.online{background:var(--green) !important}
+#swipeCard button:first-child{background:#fff !important;color:var(--text) !important;border:1.5px solid #E5E7EB !important}
 
+/* ============ STORY REPLY - Fixed Professional ============ */
+#storyViewer div:has(> input){
+  display:flex !important;
+  gap:8px !important;
+  align-items:center !important;
+  padding:10px !important;
+  width:100% !important;
+  box-sizing:border-box !important;
+}
+#storyViewer div:has(> input) input{
+  flex:1 !important;
+  height:44px !important;
+  background:#fff !important;
+  color:#000 !important;
+  border:none !important;
+  border-radius:22px !important;
+  padding:0 14px !important;
+  font-size:15px !important;
+}
+#storyViewer div:has(> input) button{
+  flex-shrink:0 !important;
+  width:auto !important;
+  padding:0 18px !important;
+  height:44px !important;
+  border-radius:22px !important;
+}
+
+</style>
+</head>
+<body>
+
+<div id="welcomeCard" style="position:fixed;top:0;left:0;right:0;bottom:0;z-index:9999;background-image:linear-gradient(to bottom, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.85) 75%, #fff 100%), url('welcome.jpg');background-size:cover;background-position:center;text-align:center;padding:40px 20px;margin:0;display:flex;flex-direction:column;justify-content:flex-end">
+<h1 style="font-size:32px;margin:0;color:#222">Welcome to TANDI</h1>
+<p style="font-size:16px;color:#555;margin:10px 0">Meet real people near you.</p>
+<p style="color:#666">Chat • Match • Connect</p>
+<button onclick="document.getElementById('welcomeCard').style.display='none'" style="background:#ff4081;color:#fff;width:100%;padding:16px;border:none;border-radius:14px;font-weight:bold;font-size:18px;margin-top:15px">Get Started </button>
+<p style="font-size:12px;color:#999;margin-top:10px">By continuing you agree to our <span onclick="document.getElementById('policyModal').classList.remove('hidden');document.getElementById('policyText').innerHTML=document.getElementById('termsText').innerHTML" style="color:#ff4081;text-decoration:underline;cursor:pointer">Terms</span> & <span onclick="document.getElementById('policyModal').classList.remove('hidden');document.getElementById('policyText').innerHTML=document.getElementById('privacyText').innerHTML" style="color:#ff4081;text-decoration:underline;cursor:pointer">Privacy Policy</span></p>
+</div>
   
 
 <div id="policyModal" class="card hidden" style="position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:10000;width:90%;max-width:400px;max-height:80%;overflow:auto;background:#fff;padding:20px;text-align:left">

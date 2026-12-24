@@ -1009,40 +1009,9 @@ document.addEventListener('click', function(e){
   b.textContent = 'Please wait...';
   setTimeout(()=>{ b.disabled=false; b.textContent=old; }, 3000);
 }, true);
-/* ============ PHONE BACK BUTTON - Like Real Apps ============ */
-let backHistory = ['discovery']; // start on Discovery
-let isGoingBack = false;
-const _origShowView = window.showView;
-if(_origShowView){
-  window.showView = function(view){
-    if(!isGoingBack){
-      backHistory.push(view);
-      try{ history.pushState({app:view}, ''); }catch(e){}
-    }
-    isGoingBack = false;
-    return _origShowView(view);
-  };
-}
-window.addEventListener('popstate', function(){
-  // 1. Story open? Close it
-  var sv=document.getElementById('storyViewer');
-  if(sv){ sv.remove(); history.pushState({app:'home'}, ''); return; }
-  // 2. Profile popup open? Close it
-  var vp=document.getElementById('viewProfileCard');
-  if(vp && !vp.classList.contains('hidden')){ vp.classList.add('hidden'); history.pushState({app:'home'}, ''); return; }
-  // 3. Go to PREVIOUS screen like real apps
-  if(backHistory.length > 1){
-    isGoingBack = true;
-    backHistory.pop(); // remove current
-    let prev = backHistory[backHistory.length-1];
-    if(_origShowView) _origShowView(prev);
-    history.pushState({app:prev}, '');
-  } else {
-    // 4. Already on Discovery - let phone close / exit like real apps
-    history.back();
-  }
-});
-/* ============ END BACK BUTTON ============ */
+
+
+  
 </script>
 </body>
 </html>

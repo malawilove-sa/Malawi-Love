@@ -1,7 +1,7 @@
-{
-  "name": "Malawi Love",
-  "short_name": "Malawi Love",
-  "description": "Find Love in Malawi 🇲🇼",
+ {
+  "name": "TANDI",
+  "short_name": "TANDI",
+  "description": "Find Your Loved One - Where Two Hearts Meet ❤️",
   "id": "/Malawi-Love/",
   "start_url": "/Malawi-Love/",
   "scope": "/Malawi-Love/",
@@ -23,4 +23,4 @@
       "purpose": "any maskable"
     }
   ]
-} 
+}

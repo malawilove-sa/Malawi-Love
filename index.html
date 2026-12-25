@@ -180,12 +180,7 @@ button[onclick*="endAudioCall"],.decline,.pass-btn{background:#EF4444 !important
 <div id="forgotBox" style="display:none;background:#FFF1E8;border:1px solid #EEE;border-radius:12px;padding:12px;margin-top:10px">
 <p style="font-size:13px;font-weight:700;margin:0 0 8px">Reset Password - Easy</p>
 <p style="font-size:12px;color:#666;margin:0 0 8px">Enter your phone number + choose a new password. Done.</p>
-<div style="display:flex;gap:8px">
-<select id="phoneCodeReset" style="width:110px;flex-shrink:0">
-<option value="+265">🇲🇼 +265</option>
-<option value="+27">🇿🇦 +27</option>
-<option value="+260">🇿🇲 +260</option>
-<option value="+263">🇿🇼 +263</option>
++263</option>
 <option value="+258">🇲🇿 +258</option>
 </select>
  <input id="phoneNumberReset" type="tel" placeholder="Your Phone Number">
@@ -488,7 +483,7 @@ var currentChatUser=null; var allProfiles=[]; var blockedIds=JSON.parse(localSto
 var selectedPlan='monthly'; var selectedAmount='MK 5000'; var selectedPlanName='Monthly';
 function togglePassword(){var p=document.getElementById('password');p.type=p.type==='password'?'text':'password';}
 function showToast(m){var t=document.getElementById('toast');t.innerText=m;t.style.display='block';setTimeout(function(){t.style.display='none'},4000);}
-function showTab(tab){var c=document.getElementById('tabCreate');var l=document.getElementById('tabLogin');if(c)c.classList.toggle('active',tab==='create');if(l)l.classList.toggle('active',tab==='login');['fullNameSignup','ageSignup','genderSignup','countrySignup','citySignup','photoSignup','photoError'].forEach(function(id){var el=document.getElementById(id);if(!el)return;var w=el.closest('div')||el;w.style.display=tab==='login'?'none':''});var btn=null;Array.from(document.querySelectorAll('button')).forEach(function(b){if(b.innerText.trim()==='Login'||b.innerText.trim()==='Create Account'||b.innerText.trim().includes('Create'))btn=b});if(btn){if(tab==='login'){btn.setAttribute('onclick','signIn()');btn.innerText='Login';}else{btn.setAttribute('onclick','signUp()');btn.innerText='Create Account';}}}
+function showTab(tab){var c=document.getElementById('tabCreate');var l=document.getElementById('tabLogin');if(c)c.classList.toggle('active',tab==='create');if(l)l.classList.toggle('active',tab==='login');var s=document.getElementById('signupFields');if(s)s.style.display=tab==='login'?'none':'';var b=document.getElementById('mainAuthBtn');if(b){if(tab==='login'){b.setAttribute('onclick','signIn()');b.innerText='Login';}else{b.setAttribute('onclick','signUp()');b.innerText='Create Account';}}var t=document.getElementById('toggleText');var lk=document.getElementById('toggleLink');if(t)t.innerText=tab==='login'?'No account yet?':'Already have an account?';if(lk){lk.innerText=tab==='login'?'Create Account':'Login';lk.setAttribute('onclick',tab==='login'?"showTab('create')":"showTab('login')");}}
    var currentCountry = 'MW';
 function showCountry(c){
   currentCountry = c;

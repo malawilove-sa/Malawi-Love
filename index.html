@@ -193,7 +193,87 @@ button[onclick*="endAudioCall"],.decline,.pass-btn{background:#EF4444 !important
 <input id="newPasswordReset" type="password" placeholder="New Password" style="margin-top:8px">
 </button>
   </div>
+<p id="authMsg"></p>
+</div>
+<div id="profileCard" class="card" style="border:none;box-shadow:0 8px 30px rgba(0,0,0,.08);border-radius:20px;overflow:hidden;padding:0">
+<div style="background:linear-gradient(135deg,#FF7A3D,#FF9A5C);padding:20px 18px 18px;color:#fff">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+<div style="display:flex;align-items:center;gap:12px">
+<div style="width:56px;height:56px;border-radius:50%;background:#fff;overflow:hidden;flex-shrink:0;border:2px solid rgba(255,255,255,.6)"><img id="profileAvatarTop" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+<div><h2 style="margin:0;font-size:20px;font-weight:800;letter-spacing:-.3px">Your Profile</h2><div style="font-size:12px;opacity:.85;margin-top:3px">Complete your profile to get more matches</div></div>
+</div>
+<button onclick="document.getElementById('profileCard').classList.add('hidden');document.getElementById('settingsCard').classList.remove('hidden');window.scrollTo(0,0);loadSettingsReal()" style="background:rgba(255,255,255,.18);color:#fff;border:none;border-radius:50%;width:38px;height:38px;font-size:18px;flex-shrink:0;cursor:pointer">⚙️</button>
+</div>
+<div style="display:flex;gap:6px;align-items:center;margin-top:12px;flex-wrap:wrap"><span id="myBadge"></span><span id="myPremiumBadge"></span></div>
+</div>
+<script>
+var _lastAvatar='';
+setInterval(function(){var a=document.getElementById('profileAvatarTop');if(!a)return;var p=document.getElementById('photoPreview');var u=document.getElementById('photo_url');var s='';if(p&&p.src&&p.src.indexOf('http')===0){s=p.src;}else if(u&&u.value){s=u.value;}if(s&&s!==_lastAvatar){_lastAvatar=s;a.src=s;}},1000);
+</script>
+<div style="padding:18px">
+<div id="myPlanBox" style="background:#F8FAFC;border:1px solid #E5E7EB;border-radius:14px;padding:14px;display:flex;justify-content:space-between;align-items:center;"><div><div style="font-size:11px;letter-spacing:1px;color:#6B7280;font-weight:700">MY PLAN</div><div id="myPlanName" style="font-weight:800;font-size:17px;margin-top:2px">FREE</div><div id="myPlanUntil" style="font-size:12px;color:#6B7280;"></div></div><div id="myPlanStatus" style="font-weight:700;font-size:12px;background:#E5E7EB;padding:7px 12px;border-radius:20px;">FREE</div></div>
+<details style="background:#F8FAFC;border:1px solid #E5E7EB;border-radius:14px;padding:13px;margin:14px 0">
+<summary style="cursor:pointer;font-weight:700;font-size:14px;list-style:none">Photo Verification ›</summary>
+<p style="font-size:13px;color:#6B7280;margin:8px 0" id="verifyText">Upload selfie holding ✌️</p>
+<div class="photoBox"><img id="verifyPreview"><input type="file" id="verifyFile" accept="image/*" onchange="previewPhoto('verifyFile','verifyPreview')"><button onclick="uploadVerifyPhoto()" style="background:#111">Upload Selfie</button><input id="verify_url" placeholder="Verification URL"></div>
+<button onclick="submitVerification()" style="background:#111">Submit for Verification</button>
+</details>
+<div style="font-size:11px;font-weight:800;letter-spacing:1px;color:#6B7280;margin:6px 0 8px">PERSONAL DETAILS</div>
+<input id="full_name" placeholder="Full Name *">
+<input id="age" type="number" placeholder="Age * 18+">
+<select id="gender"><option value="">Gender *</option><option>Male</option><option>Female</option></select>
+<select id="country"><option value="">Country *</option><option>Malawi</option><option>South Africa</option><option>Zambia</option><option>Zimbabwe</option><option>Mozambique</option><option>Other</option></select>
+<input id="city" placeholder="City *">
+<div style="font-size:11px;font-weight:800;letter-spacing:1px;color:#6B7280;margin:14px 0 8px">PREFERENCES</div>
+<select id="looking_for"><option value="">Looking For</option><option>Male</option><option>Female</option></select>
+<select id="relationship_type"><option value="">Relationship Type</option><option>Friendship</option><option>Dating</option><option>Serious</option><option>Marriage</option></select>
+<textarea id="bio" placeholder="About Me..."></textarea>
+<textarea id="looking_for_text" placeholder="What are you looking for?"></textarea>
+<div style="font-size:11px;font-weight:800;letter-spacing:1px;color:#6B7280;margin:14px 0 8px">PHOTOS</div>
+<p style="margin:0 0 6px;font-weight:700;font-size:14px">Main Photo * - Tap to change</p>
+
+<!-- MAIN PHOTO - BIG BOX, TAP TO CHANGE -->
+<label style="display:block;position:relative;width:100%;height:280px;border-radius:14px;overflow:hidden;background:#F3F4F6;cursor:pointer">
+<img id="photoPreview" style="width:100%;height:100%;object-fit:cover;display:block">
+<span style="position:absolute;bottom:10px;right:10px;background:rgba(0,0,0,0.6);color:#fff;font-size:12px;font-weight:700;padding:6px 12px;border-radius:20px">📷 Change</span>
+<input type="file" id="photoFile" accept="image/*" style="display:none" onchange="previewPhoto('photoFile','photoPreview');uploadPhoto('photoFile','photo_url')">
+</label>
+<input id="photo_url" type="hidden">
+
+<!-- 3 SMALL PHOTOS IN ONE ROW -->
+<div style="display:flex;gap:8px;margin-top:12px">
+
+<label style="flex:1;position:relative;height:110px;border-radius:12px;overflow:hidden;background:#F3F4F6;cursor:pointer;display:block">
+<img id="photoPreview2" style="width:100%;height:100%;object-fit:cover;display:block">
+<span style="position:absolute;bottom:6px;left:0;right:0;text-align:center"><span style="background:rgba(0,0,0,0.6);color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px">📷 Photo 2</span></span>
+<input type="file" id="photoFile2" accept="image/*" style="display:none" onchange="previewPhoto('photoFile2','photoPreview2');uploadPhoto('photoFile2','photo_url2')">
+</label>
+
+<label style="flex:1;position:relative;height:110px;border-radius:12px;overflow:hidden;background:#F3F4F6;cursor:pointer;display:block">
+<img id="photoPreview3" style="width:100%;height:100%;object-fit:cover;display:block">
+<span style="position:absolute;bottom:6px;left:0;right:0;text-align:center"><span style="background:rgba(0,0,0,0.6);color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px">📷 Photo 3</span></span>
+<input type="file" id="photoFile3" accept="image/*" style="display:none" onchange="previewPhoto('photoFile3','photo_url3')">
+</label>
+
+<label style="flex:1;position:relative;height:110px;border-radius:12px;overflow:hidden;background:#F3F4F6;cursor:pointer;display:block">
+<img id="photoPreview4" style="width:100%;height:100%;object-fit:cover;display:block">
+<span style="position:absolute;bottom:6px;left:0;right:0;text-align:center"><span style="background:rgba(0,0,0,0.6);color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px">📷 Photo 4</span></span>
+<input type="file" id="photoFile4" accept="image/*" style="display:none" onchange="previewPhoto('photoFile4','photoPreview4');uploadPhoto('photoFile4','photo_url4')">
+</label>
+
+</div>
+<input id="photo_url2" type="hidden">
+<input id="photo_url3" type="hidden">
+<input id="photo_url4" type="hidden">
+<p style="font-size:12px;color:#6B7280;margin:8px 0 0">Tap any photo to change it. It uploads automatically.</p> 
  
+ 
+
+<button onclick="saveProfile()" style="background:#111;margin-top:16px">Save Profile</button>
+<button onclick="signOut()" style="background:#F3F4F6;color:#111827">Logout</button>
+<button onclick="deleteMyAccount()" style="background:#fff;color:#DC2626;border:1px solid #FECACA">Delete My Account</button>
+</div>
+</div> 
 <div id="settingsCard" class="card hidden">
 <div style="display:flex;justify-content:space-between;align-items:center">
 <h2 style="margin:0">⚙️ App Settings</h2>

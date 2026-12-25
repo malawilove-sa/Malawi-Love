@@ -488,7 +488,8 @@ var currentChatUser=null; var allProfiles=[]; var blockedIds=JSON.parse(localSto
 var selectedPlan='monthly'; var selectedAmount='MK 5000'; var selectedPlanName='Monthly';
 function togglePassword(){var p=document.getElementById('password');p.type=p.type==='password'?'text':'password';}
 function showToast(m){var t=document.getElementById('toast');t.innerText=m;t.style.display='block';setTimeout(function(){t.style.display='none'},4000);}
-var currentCountry = 'MW';
+function showTab(tab){var c=document.getElementById('tabCreate');var l=document.getElementById('tabLogin');if(c)c.classList.toggle('active',tab==='create');if(l)l.classList.toggle('active',tab==='login');['fullNameSignup','ageSignup','genderSignup','countrySignup','citySignup','photoSignup','photoError'].forEach(function(id){var el=document.getElementById(id);if(!el)return;var w=el.closest('div')||el;w.style.display=tab==='login'?'none':''});var btn=document.querySelector('button[onclick*="signUp()"], button[onclick*="signIn()"]')||document.getElementById('authBtn')||document.getElementById('mainAuthBtn')||document.getElementById('signupBtn');if(btn){if(tab==='login'){btn.setAttribute('onclick','signIn()');btn.innerText='Login';}else{btn.setAttribute('onclick','signUp()');btn.innerText='Create Account';}}}
+   var currentCountry = 'MW';
 function showCountry(c){
   currentCountry = c;
   var mw = document.getElementById('payMW');
